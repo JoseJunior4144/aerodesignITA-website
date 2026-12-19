@@ -3,11 +3,13 @@
 
 /* ---------- Abertura ---------- */
 
-/* O fundo amarelo queimado e o texto centrado do site de 2024. O texto passou de branco para
-   azul: branco sobre este amarelo quase não se lê no celular. */
+/* O fundo amarelo queimado e o texto branco e centrado do site de 2024. Branco sobre este
+   amarelo tem pouco contraste: a sombra macia, num tom escuro do próprio amarelo, firma o
+   contorno das letras sem mudar a cara da abertura. */
 .abertura {
   padding-block: clamp(30px, 5vw, 60px) clamp(40px, 6vw, 76px);
   background: var(--amarelo-queimado);
+  color: #fff;
   text-align: center;
 }
 
@@ -15,13 +17,15 @@
   max-width: 15em;
   margin: 0 auto;
   font: 700 clamp(2.1rem, 5.6vw, 4.4rem) / 1.15 var(--titulo);
+  text-shadow: 0 2px 10px rgba(130, 84, 0, 0.4);
 }
 
 .aberturaTexto {
   max-width: 40em;
   margin: 16px auto 0;
-  font-size: clamp(1.02rem, 1.6vw, 1.25rem);
-  font-weight: 500;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  font-weight: 600;
+  text-shadow: 0 1px 4px rgba(130, 84, 0, 0.5);
 }
 
 .aberturaFoto {

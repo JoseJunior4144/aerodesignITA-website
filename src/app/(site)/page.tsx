@@ -64,13 +64,15 @@ export default function Home() {
 
   return (
     <main>
-      {/* Abertura do site de 2024: o fundo amarelo, o título e o texto de boas-vindas são os originais. */}
+      {/* Abertura do site de 2024: o fundo amarelo e o título são os originais. O texto de
+          boas-vindas é o original com um ajuste, combinado com o Gilvan em 19/12/2026. */}
       <section className={styles.abertura}>
         <div className={id.miolo}>
           <h1 className={styles.aberturaTitulo}>Explorando os céus com a AeroDesign ITA</h1>
           <p className={styles.aberturaTexto}>
-            Bem-vindos à Aero, uma equipe apaixonada de estudantes de engenharia prósperos em aeromodelismo. Nossa
-            jornada é de inovação, trabalho em equipe e pura determinação. Voe conosco!
+            Bem-vindos à Aero! Somos uma equipe de estudantes de engenharia do ITA, apaixonados por projetar,
+            construir e voar aviões. Nossa jornada é de inovação, trabalho em equipe e pura determinação. Voe
+            conosco!
           </p>
           <div className={`${id.foto} ${styles.aberturaFoto}`}>
             <Image
@@ -91,16 +93,18 @@ export default function Home() {
         <div className={styles.duasColunas}>
           <div>
             <p className={id.secaoTexto}>
-              A cada ano projetamos, construímos e testamos em voo um avião cargueiro radiocontrolado para a SAE
-              Brasil AeroDesign, a competição de engenharia aeronáutica entre universidades.
+              Nossa história na SAE Brasil AeroDesign começa em 2000. Desde então, a cada ano projetamos,
+              construímos e testamos em voo um avião cargueiro radiocontrolado para a competição, que reúne
+              equipes de universidades de todo o país.
             </p>
             <p className={id.secaoTexto}>
               Em 2026, em São José dos Campos, ficamos em 2º lugar entre as {EQUIPES_NA_CLASSE} equipes da classe
-              Regular e recebemos as menções de Maior Eficiência Estrutural e Maior Acuracidade.
+              Regular, com as menções de Maior Eficiência Estrutural e Maior Acuracidade. É o nosso melhor
+              resultado nessa classe desde o título de 2001.
             </p>
             {/* Uma frase com o peso e a carga do avião de 2026 entra aqui se a gestão da equipe liberar os números. */}
             <p className={id.secaoTexto}>
-              O resultado garantiu a vaga na SAE Aero Design East 2027, em Lakeland, na Flórida.
+              O resultado nos levou ao mundial: a SAE Aero Design East 2027, em Lakeland, na Flórida.
             </p>
           </div>
 
@@ -139,12 +143,12 @@ export default function Home() {
         <div className={styles.duasColunas}>
           <div>
             <p className={id.secaoTexto}>
-              Os títulos vieram na classe Regular, em {anosDe(titulosRegular)}, e na classe Aberta, hoje chamada
-              Advanced, em {anosDe(titulosAberta)}.
+              Os títulos brasileiros vieram em {anosDe(titulosRegular)}, na classe Regular, e em{" "}
+              {anosDe(titulosAberta)}, na classe Aberta, que hoje se chama Advanced.
             </p>
             <p className={id.secaoTexto}>
-              Nos Estados Unidos, na SAE Aero Design East, a equipe foi 2ª colocada em {anosDe(segundosEast)} e 3ª em{" "}
-              {anosDe(terceirosEast)}.
+              Nos Estados Unidos, na SAE Aero Design East, a equipe foi vice-campeã em {anosDe(segundosEast)} e
+              ficou em 3º lugar em {anosDe(terceirosEast)}.
             </p>
           </div>
 
@@ -167,9 +171,10 @@ export default function Home() {
           <h2 className={styles.faixaTitulo}>
             Rumo ao <span>mundial</span>
           </h2>
+          {/* As mesmas frases da página da vaquinha. */}
           <p className={styles.faixaTexto}>
-            De 5 a 7 de março de 2027 a equipe disputa a SAE Aero Design East, em Lakeland, na Flórida. A vaquinha
-            paga as passagens, a hospedagem e o transporte do avião.
+            Em março de 2027, vamos levar nosso avião para a SAE Aero Design East, em Lakeland, na Flórida. Para
+            essa viagem acontecer, precisamos de ajuda com passagens, hospedagem e o transporte do avião.
           </p>
           <p className={styles.faixaParcial}>
             <strong>{emReais.format(campanha.arrecadado)}</strong> de {emReais.format(campanha.meta)} arrecadados
