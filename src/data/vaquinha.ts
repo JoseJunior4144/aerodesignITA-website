@@ -14,14 +14,21 @@ export const campanha = {
   /** Total da viagem, em reais. */
   meta: 128000,
 
-  /** Quanto já entrou, em reais, até a data de `atualizadoEm`. Move a barra de progresso. */
-  arrecadado: 0,
+  /**
+   * Quanto já entrou, em reais, até a data de `atualizadoEm`. Move a barra de progresso.
+   * 9.984 são os 7,8 % da meta divulgados no post do Instagram. Segundo a equipe o valor
+   * real é maior; fica este até a atualização de 21/12/2026.
+   */
+  arrecadado: 9984,
 
-  /** Número de apoiadores até a data de `atualizadoEm`. `null` esconde o contador. */
-  apoiadores: 0 as number | null,
+  /**
+   * Número de apoiadores até a data de `atualizadoEm`. `null` esconde o contador.
+   * O único até aqui é a ITAEx, que pagou a inscrição da equipe (US$ 875).
+   */
+  apoiadores: 1 as number | null,
 
-  /** Meta de apoiadores: com ela o contador vira "0 de 20". `null` mostra só o número. */
-  metaDeApoiadores: 20 as number | null,
+  /** Meta de apoiadores: com ela o contador vira, por exemplo, "3 de 20". `null` mostra só o número. */
+  metaDeApoiadores: null as number | null,
 
   /** Data da última parcial, no formato "AAAA-MM-DD". `null` esconde a data. */
   atualizadoEm: "2026-12-17" as string | null,
