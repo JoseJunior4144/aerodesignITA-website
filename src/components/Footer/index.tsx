@@ -6,7 +6,7 @@ import iconeYoutube from "../../../public/logos/youtube.png";
 import logoBranco from "../../../public/vaquinha/logo-aerobranco.png";
 import styles from "./index.module.css";
 
-const EMAIL = "aerodesign.ita.br@gmail.com";
+const EMAIL = "aerodesign@ita.br";
 const MAPA = "https://www.google.com/maps/search/?api=1&query=Rua+H8A%2C+Campus+do+CTA%2C+S%C3%A3o+Jos%C3%A9+dos+Campos";
 
 const redes = [

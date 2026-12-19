@@ -131,6 +131,18 @@
   "altura": 1071,
   "largura": 1600
  },
+ "/anos/2016-leviata-asa-voadora.jpg": {
+  "altura": 800,
+  "largura": 1600
+ },
+ "/anos/2017-leviata-asa-voadora.jpg": {
+  "altura": 720,
+  "largura": 1280
+ },
+ "/anos/2017-leviata-motores.jpg": {
+  "altura": 720,
+  "largura": 1280
+ },
  "/anos/2017-montenegro-aviao.jpg": {
   "altura": 899,
   "largura": 1600
@@ -158,6 +170,30 @@
  "/anos/2019-premiacao.jpg": {
   "altura": 660,
   "largura": 1280
+ },
+ "/anos/2020-east-equipe.jpg": {
+  "altura": 720,
+  "largura": 1280
+ },
+ "/anos/2020-leviata-projeto.jpg": {
+  "altura": 900,
+  "largura": 1600
+ },
+ "/anos/2023-montenegro-acesso.jpg": {
+  "altura": 900,
+  "largura": 1600
+ },
+ "/anos/2024-montenegro-pista.jpg": {
+  "altura": 1067,
+  "largura": 1600
+ },
+ "/anos/2024-montenegro-voo.jpg": {
+  "altura": 900,
+  "largura": 1600
+ },
+ "/anos/2025-montenegro-asa-voadora.jpg": {
+  "altura": 900,
+  "largura": 1600
  },
  "/east/east2022.jpeg": {
   "altura": 1200,
@@ -202,6 +238,10 @@
  "/historia/tiamat-2016.jpg": {
   "altura": 1200,
   "largura": 1600
+ },
+ "/mtn/mtn.jpg": {
+  "altura": 899,
+  "largura": 1599
  },
  "/vaquinha/equipe-2026.jpg": {
   "altura": 1067,

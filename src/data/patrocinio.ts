@@ -13,7 +13,7 @@
 export const abertura =
   "Sua colaboração não somente ergue uma aeronave, mas proporciona aprendizado, experiência e uma melhor formação de futuros engenheiros.";
 
-export const contato = "aerodesign.ita.br@gmail.com";
+export const contato = "aerodesign@ita.br";
 
 export type FormaDeApoiar = {
   titulo: string;

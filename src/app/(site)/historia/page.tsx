@@ -89,6 +89,11 @@ export default function Historia() {
                           Mais sobre {ano}
                         </Link>
                       ))}
+                      {momento.video && (
+                        <a href={momento.video.href} target="_blank" rel="noopener noreferrer">
+                          {momento.video.rotulo}
+                        </a>
+                      )}
                     </p>
                   </div>
                   {momento.foto && !momento.outraFoto && <FotoDoMomento foto={momento.foto} />}

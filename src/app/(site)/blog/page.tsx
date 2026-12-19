@@ -10,19 +10,23 @@ import styles from "./page.module.css";
 const DESCRICAO =
   "O blog que a equipe de AeroDesign do ITA manteve de 2011 a 2018: competições, idas à SAE Aero Design East, bastidores e a série Resgate Histórico.";
 
-export const metadata: Metadata = {
-  title: "Blog | AeroDesign ITA",
-  description: DESCRICAO,
-  alternates: { canonical: "/blog" },
-  openGraph: {
-    title: "Blog | AeroDesign ITA",
-    description: DESCRICAO,
-    url: "/blog",
-    siteName: "AeroDesign ITA",
-    locale: "pt_BR",
-    type: "website",
-  },
-};
+// Com o blog fora do ar (src/data/publicado.ts) a rota mostra "página não encontrada", e o
+// cabeçalho da página não pode anunciar o blog: fica vazio, com o noindex do próprio Next.
+export const metadata: Metadata = NO_AR.blog
+  ? {
+      title: "Blog | AeroDesign ITA",
+      description: DESCRICAO,
+      alternates: { canonical: "/blog" },
+      openGraph: {
+        title: "Blog | AeroDesign ITA",
+        description: DESCRICAO,
+        url: "/blog",
+        siteName: "AeroDesign ITA",
+        locale: "pt_BR",
+        type: "website",
+      },
+    }
+  : {};
 
 export default function Blog() {
   if (!NO_AR.blog) notFound();

@@ -221,6 +221,11 @@ export const fotosPorAno: Record<number, FotoDoAno[]> = {
       "A Leviatã na SAE Aero Design East de 2016, no Texas.",
     ),
     foto(
+      "/anos/2016-leviata-asa-voadora.jpg",
+      "Asa voadora vermelha e amarela com o número 101, no chão de concreto, vista de cima",
+      "A asa voadora nº 101 da Leviatã, na competição de 2016.",
+    ),
+    foto(
       "/anos/2016-east-voo.jpg",
       "Avião de cauda verde e amarela em voo contra o céu azul",
       "O avião da Leviatã em voo na East de 2016.",
@@ -237,6 +242,16 @@ export const fotosPorAno: Record<number, FotoDoAno[]> = {
     ),
   ],
   2017: [
+    foto(
+      "/anos/2017-leviata-asa-voadora.jpg",
+      "Asa voadora azul, com as pontas amarelas, atravessada na cabeceira de uma pista",
+      "A asa voadora da Leviatã na pista, em setembro de 2017.",
+    ),
+    foto(
+      "/anos/2017-leviata-motores.jpg",
+      "A mesma asa azul vista de lado, com quatro pares de motores sob a asa",
+      "Os oito motores elétricos sob a asa de 2017.",
+    ),
     foto(
       "/anos/2017-montenegro-equipe.jpg",
       "Nove integrantes posam na pista da competição atrás do avião amarelo da Montenegro",
@@ -277,6 +292,18 @@ export const fotosPorAno: Record<number, FotoDoAno[]> = {
       "A Montenegro de 2019 com o biplano.",
     ),
   ],
+  2020: [
+    foto(
+      "/anos/2020-east-equipe.jpg",
+      "Equipe posa com a bandeira do Brasil e o avião, em frente a um caça F-14 exposto ao ar livre",
+      "A Leviatã na SAE Aero Design East de 2020, em Lakeland, na Flórida.",
+    ),
+    foto(
+      "/anos/2020-leviata-projeto.jpg",
+      "Desenho em computador de um avião de asa longa, com a estrutura interna à mostra",
+      "O projeto da Leviatã para a competição de 2020, disputada à distância.",
+    ),
+  ],
   2022: [
     foto(
       "/east/east2022.jpeg",
@@ -292,6 +319,39 @@ export const fotosPorAno: Record<number, FotoDoAno[]> = {
       "/east/east3.jpeg",
       "Ponta de asa azul com a bandeira do Brasil e o número 242",
       "O nº 242, o número do ITA na East de 2022.",
+    ),
+  ],
+  2023: [
+    foto(
+      "/anos/2023-montenegro-acesso.jpg",
+      "Dois integrantes medem com uma trena a envergadura do avião azul e amarelo, apoiado no chão",
+      "A Montenegro confere a envergadura do avião do torneio de acesso, em 2023.",
+    ),
+    // Esta foto já estava no repositório desde 2024, sem uso. É a IMG-20230930-WA0056 da Galeria
+    // do Drive (2023, pasta "MTN TA").
+    foto(
+      "/mtn/mtn.jpg",
+      "Avião azul e amarelo no chão de concreto, visto de cima, com a estrutura da asa aparente",
+      "O avião da Montenegro para o torneio de acesso de 2023.",
+    ),
+  ],
+  2024: [
+    foto(
+      "/anos/2024-montenegro-voo.jpg",
+      "Avião azul e amarelo com o número 51 na cauda, rente à pista, com os prédios da cidade ao fundo",
+      "O nº 51 da Montenegro rente à pista, na competição de 2024. Foto: Gerson Fujiki.",
+    ),
+    foto(
+      "/anos/2024-montenegro-pista.jpg",
+      "Dois integrantes de camiseta azul ao lado do avião nº 51, com os fiscais da competição em volta",
+      "A Montenegro e os fiscais da competição com o avião, em 2024. Foto: Gerson Fujiki.",
+    ),
+  ],
+  2025: [
+    foto(
+      "/anos/2025-montenegro-asa-voadora.jpg",
+      "Asa voadora azul com as derivas vermelhas nas pontas, em voo, com o trem de pouso à mostra",
+      "A asa voadora nº 18 da Montenegro em voo na competição de 2025. Foto: Caio Melo.",
     ),
   ],
   2026: [
@@ -324,6 +384,8 @@ export const videosPorAno: Record<number, Video[]> = {
       href: "https://www.youtube.com/watch?v=uyJBC6RmJa8",
     },
   ],
+  // "Body Freedom Flutter - AeroDesign ITA 2017", no canal da equipe no YouTube.
+  2017: [{ titulo: "O flutter da asa voadora de 2017", href: "https://www.youtube.com/watch?v=S1-OYP9_seQ" }],
 };
 
 /** Todos os anos em que o ITA esteve na competição, em ordem. */

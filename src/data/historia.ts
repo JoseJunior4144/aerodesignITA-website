@@ -5,11 +5,18 @@ import foto2007 from "../../public/anos/2007-regular.jpg";
 import foto2008 from "../../public/anos/2008-regular.jpg";
 import fotoAsaVoadora2009 from "../../public/anos/2009-asa-voadora.jpg";
 import foto2014Premiacao from "../../public/anos/2014-premiacao.jpg";
+import fotoAsaVoadora2017 from "../../public/anos/2017-leviata-asa-voadora.jpg";
 import fotoMontenegro2017 from "../../public/anos/2017-montenegro-equipe.jpg";
 import fotoAsaVoadora2018 from "../../public/anos/2018-leviata-asa-voadora.jpg";
 import fotoPremiacao2019 from "../../public/anos/2019-premiacao.jpg";
+import fotoEast2020 from "../../public/anos/2020-east-equipe.jpg";
+import fotoProjeto2020 from "../../public/anos/2020-leviata-projeto.jpg";
+import fotoMontenegro2023 from "../../public/anos/2023-montenegro-acesso.jpg";
+import fotoMontenegro2024 from "../../public/anos/2024-montenegro-voo.jpg";
+import fotoAsaVoadora2025 from "../../public/anos/2025-montenegro-asa-voadora.jpg";
 import foto2014Voo from "../../public/anos/2014-voo.jpg";
 import fotoEast2016 from "../../public/anos/2016-east-equipe.jpg";
+import fotoAsaVoadora2016 from "../../public/anos/2016-leviata-asa-voadora.jpg";
 import fotoEast2022 from "../../public/east/east2022.jpeg";
 import fotoAeroLovers from "../../public/historia/aerolovers-2001.jpg";
 import fotoEast2012 from "../../public/historia/east-2012.jpg";
@@ -18,7 +25,6 @@ import fotoLeviata2010 from "../../public/historia/leviata-2010.jpg";
 import fotoLeviata2013 from "../../public/historia/leviata-2013.jpg";
 import fotoLeviata2015 from "../../public/historia/leviata-2015.jpg";
 import foto15Bis from "../../public/historia/quinze-bis-2003.jpg";
-import fotoTiamat from "../../public/historia/tiamat-2016.jpg";
 import fotoEquipe2026 from "../../public/vaquinha/equipe-2026.jpg";
 import fotoVoo2026 from "../../public/vaquinha/voo-2026.jpg";
 
@@ -56,6 +62,8 @@ export type Momento = {
   foto?: Foto;
   /** Segunda foto do momento. Quando existe, as duas ficam lado a lado, embaixo do texto. */
   outraFoto?: Foto;
+  /** Vídeo que mostra o momento; o link aparece junto do "Mais sobre o ano". */
+  video?: { rotulo: string; href: string };
 };
 
 export type Capitulo = {
@@ -262,28 +270,36 @@ export const capitulos: Capitulo[] = [
         ano: "2016",
         titulo: "Texas",
         texto:
-          "Campeã de 2015, a Leviatã representa o Brasil na East, em Fort Worth, entre 72 equipes de 8 países, e termina em 8º lugar entre as 19 da classe Advanced. No Brasil, a Tiamat disputa o torneio de acesso com um biplano laminado em fibra de carbono, algo inédito na equipe.",
+          "Campeã de 2015, a Leviatã representa o Brasil na East, em Fort Worth, entre 72 equipes de 8 países, e termina em 8º lugar entre as 19 da classe Advanced. No Brasil, leva uma asa voadora à competição e fica em 4º lugar. A Tiamat disputa o torneio de acesso com um biplano laminado em fibra de carbono, algo inédito na equipe.",
         foto: {
           src: fotoEast2016,
           alt: "Equipe posa com o avião erguido em um aeródromo, com um lago ao fundo",
           legenda: "A Leviatã na SAE Aero Design East de 2016, no Texas.",
         },
+        // A foto da Tiamat, que ficava aqui, continua na página de 2016.
         outraFoto: {
-          src: fotoTiamat,
-          alt: "Sete integrantes da Tiamat na pista, com o biplano à frente",
-          legenda: "Tiamat nos voos do torneio de acesso, em 2016.",
+          src: fotoAsaVoadora2016,
+          alt: "Asa voadora vermelha e amarela com o número 101, no chão de concreto, vista de cima",
+          legenda: "A asa voadora nº 101 da Leviatã, na competição de 2016.",
         },
       },
       {
         ano: "2017",
         titulo: "A asa que deu flutter",
         texto:
-          "Desde 2016 a Leviatã compete com asas voadoras. A de 2017 dá flutter em voo, a vibração da asa que cresce sozinha, e vira história contada na equipe até hoje. O projeto leva o prêmio de Melhor Projeto, e a Leviatã termina em 4º lugar. No mesmo ano a Montenegro volta à classe Regular.",
+          "A asa voadora de 2017 leva oito motores elétricos e toma a largura inteira da pista. Em voo, dá flutter, a vibração da asa que cresce sozinha. O projeto leva o prêmio de Melhor Projeto, e a Leviatã termina em 4º lugar. No mesmo ano a Montenegro volta à classe Regular.",
         foto: {
+          src: fotoAsaVoadora2017,
+          alt: "Asa voadora azul, com as pontas amarelas, atravessada na cabeceira de uma pista",
+          legenda: "A asa voadora da Leviatã na pista, em setembro de 2017.",
+        },
+        outraFoto: {
           src: fotoMontenegro2017,
           alt: "Nove integrantes posam na pista da competição atrás do avião amarelo da Montenegro",
           legenda: "A Montenegro de volta à competição, em 2017.",
         },
+        // "Body Freedom Flutter - AeroDesign ITA 2017", no canal da equipe no YouTube.
+        video: { rotulo: "Ver o vídeo do flutter", href: "https://www.youtube.com/watch?v=S1-OYP9_seQ" },
       },
       {
         ano: "2018",
@@ -312,6 +328,16 @@ export const capitulos: Capitulo[] = [
         titulo: "East na Flórida e dois vices à distância",
         texto:
           "Com a vaga do título, a Leviatã vai à East de 2020, na Flórida, e fica em 7º lugar. Logo depois vem a pandemia. Em 2020 e 2021 a disputa no Brasil é a Competição de Projeto, com relatório e apresentação, e os aviões são projetados à distância. A Leviatã é vice-campeã nos dois anos.",
+        foto: {
+          src: fotoEast2020,
+          alt: "Equipe posa com a bandeira do Brasil e o avião, em frente a um caça F-14 exposto ao ar livre",
+          legenda: "A Leviatã na SAE Aero Design East de 2020, em Lakeland, na Flórida.",
+        },
+        outraFoto: {
+          src: fotoProjeto2020,
+          alt: "Desenho em computador de um avião de asa longa, com a estrutura interna à mostra",
+          legenda: "O projeto da Leviatã para a competição de 2020, disputada à distância.",
+        },
       },
       // 2022 fecha a fase da Leviatã, e não abre a da Regular: pedido do Gilvan em 19/12/2026.
       {
@@ -337,18 +363,33 @@ export const capitulos: Capitulo[] = [
         ano: "2023",
         titulo: "Recomeço pelo torneio de acesso",
         texto: "A Montenegro volta a competir e fica em 4º lugar no torneio de acesso.",
+        foto: {
+          src: fotoMontenegro2023,
+          alt: "Dois integrantes medem com uma trena a envergadura do avião azul e amarelo, apoiado no chão",
+          legenda: "A Montenegro confere a envergadura do avião do torneio de acesso, em 2023.",
+        },
       },
       {
         ano: "2024",
         titulo: "A Montenegro volta à Regular",
         texto:
           "Depois de cinco anos sem um avião do ITA na classe Regular, a Montenegro volta e fica em 18º lugar. Na Micro, a Bismarck leva a menção de Menor Volume de Caixa.",
+        foto: {
+          src: fotoMontenegro2024,
+          alt: "Avião azul e amarelo com o número 51 na cauda, rente à pista, com os prédios da cidade ao fundo",
+          legenda: "O nº 51 da Montenegro rente à pista, na competição de 2024. Foto: Gerson Fujiki.",
+        },
       },
       {
         ano: "2025",
         titulo: "A volta da asa voadora",
         texto:
           "Com a equipe toda em um só projeto, a Montenegro encara de novo o desafio de uma asa voadora e sobe do 18º para o 7º lugar. É o melhor resultado do ITA na classe Regular desde 2008.",
+        foto: {
+          src: fotoAsaVoadora2025,
+          alt: "Asa voadora azul com as derivas vermelhas nas pontas, em voo, com o trem de pouso à mostra",
+          legenda: "A asa voadora nº 18 da Montenegro em voo na competição de 2025. Foto: Caio Melo.",
+        },
       },
       {
         ano: "2026",
