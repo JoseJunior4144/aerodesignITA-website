@@ -64,34 +64,19 @@ export default function Home() {
 
   return (
     <main>
-      <section className={styles.hero}>
-        <div className={styles.heroDiagonal} aria-hidden="true" />
-        <div className={`${id.miolo} ${styles.heroGrade}`}>
-          <div>
-            <p className={id.selo}>Instituto Tecnológico de Aeronáutica</p>
-            <h1 className={styles.heroTitulo}>
-              A equipe de AeroDesign <span>do ITA</span>
-            </h1>
-            <p className={styles.heroTexto}>
-              Somos alunos de graduação do ITA. A cada ano projetamos, construímos e testamos em voo um avião
-              cargueiro radiocontrolado para a SAE Brasil AeroDesign, a competição de engenharia aeronáutica entre
-              universidades.
-            </p>
-            <div className={id.acoes}>
-              <Link href="/vaquinha" className={`${id.botao} ${id.botaoAmarelo}`}>
-                Rumo ao mundial
-              </Link>
-              <a href="#resultado-2026" className={`${id.botao} ${id.botaoContornoClaro}`}>
-                Resultado de 2026
-              </a>
-            </div>
-          </div>
-
-          <div className={id.foto}>
+      {/* Abertura do site de 2024: o fundo amarelo, o título e o texto de boas-vindas são os originais. */}
+      <section className={styles.abertura}>
+        <div className={id.miolo}>
+          <h1 className={styles.aberturaTitulo}>Explorando os céus com a AeroDesign ITA</h1>
+          <p className={styles.aberturaTexto}>
+            Bem-vindos à Aero, uma equipe apaixonada de estudantes de engenharia prósperos em aeromodelismo. Nossa
+            jornada é de inovação, trabalho em equipe e pura determinação. Voe conosco!
+          </p>
+          <div className={`${id.foto} ${styles.aberturaFoto}`}>
             <Image
               src={fotoEquipe}
               alt="Equipe AeroDesign ITA na pista da SAE Brasil AeroDesign 2026, com o avião erguido e a bandeira da equipe"
-              sizes="(min-width: 900px) 520px, 100vw"
+              sizes="(min-width: 1120px) 1060px, 100vw"
               placeholder="blur"
               priority
             />
@@ -106,9 +91,12 @@ export default function Home() {
         <div className={styles.duasColunas}>
           <div>
             <p className={id.secaoTexto}>
-              Na 28ª SAE Brasil AeroDesign, em São José dos Campos, ficamos em 2º lugar entre as {EQUIPES_NA_CLASSE}{" "}
-              equipes da classe Regular. Também recebemos as menções de Maior Eficiência Estrutural e Maior
-              Acuracidade.
+              A cada ano projetamos, construímos e testamos em voo um avião cargueiro radiocontrolado para a SAE
+              Brasil AeroDesign, a competição de engenharia aeronáutica entre universidades.
+            </p>
+            <p className={id.secaoTexto}>
+              Em 2026, em São José dos Campos, ficamos em 2º lugar entre as {EQUIPES_NA_CLASSE} equipes da classe
+              Regular e recebemos as menções de Maior Eficiência Estrutural e Maior Acuracidade.
             </p>
             {/* Uma frase com o peso e a carga do avião de 2026 entra aqui se a gestão da equipe liberar os números. */}
             <p className={id.secaoTexto}>
@@ -134,11 +122,16 @@ export default function Home() {
         <h2 className={id.secaoTitulo}>Títulos e pódios</h2>
         <div className={id.regua} />
 
+        {/* Cada número vai numa placa em camadas, a mesma do logo no topo. */}
         <ul className={styles.numeros}>
           {numeros.map((numero) => (
             <li key={numero.rotulo} className={styles.numero}>
-              <p className={styles.numeroValor}>{numero.valor}</p>
-              <p className={styles.numeroRotulo}>{numero.rotulo}</p>
+              <div className={styles.numeroMeio}>
+                <div className={styles.numeroFrente}>
+                  <p className={styles.numeroValor}>{numero.valor}</p>
+                  <p className={styles.numeroRotulo}>{numero.rotulo}</p>
+                </div>
+              </div>
             </li>
           ))}
         </ul>
@@ -193,30 +186,23 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={`${id.miolo} ${id.secao} ${id.secaoFinal}`}>
-        <h2 className={id.secaoTitulo}>Quem apoia a equipe</h2>
-        <div className={id.regua} />
+      <section className={`${id.miolo} ${id.secao} ${id.secaoFinal} ${styles.apoio}`}>
+        <h2 className={styles.apoioTitulo}>Quem apoia a nossa missão</h2>
 
         {apoio.map((grupo) => (
           <div key={grupo.titulo} className={styles.apoioGrupo}>
             <h3 className={id.rotulo}>{grupo.titulo}</h3>
             <ul className={styles.apoioLista}>
               {grupo.apoiadores.map((apoiador) => (
-                <li key={apoiador.nome} className={styles.apoioItem}>
-                  {apoiador.logo ? (
-                    <>
-                      {/* Com o nome escrito embaixo, o logo vira enfeite para o leitor de tela. */}
-                      <Image
-                        src={apoiador.logo}
-                        alt={apoiador.comNome ? "" : apoiador.nome}
-                        sizes="180px"
-                        className={styles.apoioLogo}
-                      />
-                      {apoiador.comNome && <span className={styles.apoioLegenda}>{apoiador.nome}</span>}
-                    </>
-                  ) : (
-                    <span className={styles.apoioNome}>{apoiador.nome}</span>
-                  )}
+                <li key={apoiador.nome}>
+                  <Image
+                    src={apoiador.logo}
+                    alt={apoiador.nome}
+                    sizes="260px"
+                    className={styles.apoioLogo}
+                    data-destaque={apoiador.destaque ? "sim" : undefined}
+                    data-comprido={apoiador.comprido ? "sim" : undefined}
+                  />
                 </li>
               ))}
             </ul>

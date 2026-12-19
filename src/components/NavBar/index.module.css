@@ -1,39 +1,103 @@
-/* Cabeçalho das páginas do site: filete azul, logo e menu.
-   As cores e as fontes vêm da moldura (src/styles/identidade.module.css). */
+/* Topo das páginas do site: foto da equipe, logo sobre a placa em camadas e barra do menu.
+   É o desenho do site de 2024, com as medidas trocadas de vw para clamp, para o logo e o menu
+   continuarem legíveis no celular. As cores e as fontes vêm da moldura
+   (src/styles/identidade.module.css). */
 
 .topo {
-  border-top: 10px solid var(--azul);
-  border-bottom: 2px solid var(--linha);
-  background: #fff;
+  position: relative;
+  background: var(--azul);
 }
 
-/* Em tela muito estreita o menu desce para a linha de baixo, em vez de espremer o logo. */
-.miolo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px 12px;
-  width: min(100% - 40px, 1080px);
-  margin-inline: auto;
-  padding-block: 10px;
+/* ---------- Foto e placa ---------- */
+
+.faixaFoto {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 5vw, 64px) 24px;
+  overflow: hidden;
+  background: var(--azul);
 }
 
-.marca {
-  display: block;
+.fundo {
+  object-fit: cover;
+  object-position: 100% 70%;
+  filter: blur(1.2px);
+  transform: scale(1.02);
+}
+
+/* A placa são três camadas, uma dentro da outra: a laranja embaixo, a amarela no meio e a azul
+   por cima. Cada camada de dentro escorrega um passo para baixo e para a direita, e sobra uma
+   beirada laranja e outra amarela em cima e à esquerda. */
+.placa3,
+.placa2,
+.placa1 {
+  --passo: clamp(6px, 1vw, 13px);
+
+  border-radius: 0 clamp(22px, 4vw, 51px) clamp(9px, 1.5vw, 19px) clamp(22px, 4vw, 51px);
+}
+
+.placa3 {
+  position: relative;
+  padding: var(--passo) 0 0 var(--passo);
+  background: var(--laranja);
+  box-shadow: 0 0 clamp(22px, 5vw, 64px) clamp(6px, 2vw, 26px) rgba(0, 0, 0, 0.65);
+}
+
+.placa2 {
+  margin: 0 calc(-1 * var(--passo)) calc(-1 * var(--passo)) 0;
+  padding: var(--passo) 0 0 var(--passo);
+  background: var(--amarelo);
+}
+
+.placa1 {
+  margin: 0 calc(-1 * var(--passo)) calc(-1 * var(--passo)) 0;
+  padding: calc(1.5 * var(--passo)) var(--passo) var(--passo) calc(1.5 * var(--passo));
+  background: var(--azul);
 }
 
 .logo {
   display: block;
+  width: clamp(200px, 35vw, 448px);
+  height: auto;
+}
+
+/* ---------- Barra do menu ---------- */
+
+.barra {
+  position: relative;
+  z-index: 1;
+  background: var(--azul);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.barraMiolo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  width: min(100% - 32px, 1180px);
+  min-height: 58px;
+  margin-inline: auto;
+}
+
+.ita {
+  display: block;
+  padding-block: 8px;
+}
+
+.itaLogo {
+  display: block;
   width: auto;
-  height: 34px;
+  height: 40px;
 }
 
 .menu {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 10px;
+  gap: 4px 18px;
 }
 
 .link,
@@ -41,26 +105,24 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font: 600 0.95rem/1.2 var(--titulo);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 700 1.2rem/1.2 var(--menu);
   text-decoration: none;
 }
 
 .link {
-  padding: 8px 6px;
-  border-bottom: 3px solid transparent;
-  color: var(--azul);
+  padding: 8px 4px;
+  color: #fff;
 }
 
-/* A página em que a pessoa está ganha a régua amarela embaixo. */
+/* A página em que a pessoa está fica em laranja e um pouco maior, como no site de 2024. */
 .link[aria-current="page"] {
-  border-bottom-color: var(--amarelo);
+  color: var(--laranja);
+  font-size: 1.45rem;
 }
 
 .destaque {
-  min-height: 40px;
-  padding: 8px 16px;
+  min-height: 38px;
+  padding: 6px 16px;
   border-radius: 999px;
   background: var(--amarelo);
   color: var(--azul);
@@ -68,41 +130,105 @@
 
 @media (hover: hover) {
   .link:hover {
-    border-bottom-color: var(--linha);
-  }
-
-  .link[aria-current="page"]:hover {
-    border-bottom-color: var(--amarelo);
+    color: var(--amarelo);
+    transform: scale(1.07);
   }
 
   .destaque:hover {
-    background: var(--azul);
-    color: #fff;
+    background: #fff;
+    transform: scale(1.07);
   }
 }
 
+/* ---------- Entrada ---------- */
+
+/* As camadas da placa descem uma depois da outra e a foto se aproxima, como no site de 2024. */
 @media (prefers-reduced-motion: no-preference) {
   .link,
   .destaque {
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .fundo {
+    animation: aproxima 1s linear;
+  }
+
+  .placa3 {
+    animation: desce 0.5s cubic-bezier(0.53, 0.44, 0.32, 0.97);
+  }
+
+  .placa2 {
+    animation: desce 1.5s cubic-bezier(0.53, 0.44, 0.32, 0.97);
+  }
+
+  .placa1 {
+    animation: desce 2s cubic-bezier(0.53, 0.44, 0.32, 0.97);
+  }
+}
+
+@keyframes desce {
+  from {
+    opacity: 0;
+    transform: translate(-10px, -28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes aproxima {
+  from {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+/* Em celular muito estreito tudo encolhe um pouco, para o brasão e o menu caberem na mesma linha. */
+@media (max-width: 359px) {
+  .itaLogo {
+    height: 32px;
+  }
+
+  .menu {
+    gap: 4px 12px;
+  }
+
+  .link,
+  .destaque {
+    font-size: 1.1rem;
+  }
+
+  .link[aria-current="page"] {
+    font-size: 1.25rem;
   }
 }
 
 @media (min-width: 760px) {
-  .miolo {
-    padding-block: 14px;
+  .barraMiolo {
+    min-height: 68px;
   }
 
-  .logo {
-    height: 44px;
+  .itaLogo {
+    height: 52px;
   }
 
   .menu {
-    gap: 4px 22px;
+    gap: 4px 28px;
   }
 
   .link,
   .destaque {
-    font-size: 1.05rem;
+    font-size: 1.45rem;
+  }
+
+  .link[aria-current="page"] {
+    font-size: 1.8rem;
   }
 }

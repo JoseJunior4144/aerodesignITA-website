@@ -9,7 +9,7 @@
   padding: 10px 16px;
   background: #ffe300;
   color: #2d328f;
-  font: 700 15px/1.3 var(--fonte-texto, Arial), Arial, "Liberation Sans", sans-serif;
+  font: 700 15px/1.3 var(--fonte-inter, Arial), Arial, "Liberation Sans", sans-serif;
   text-align: center;
   text-decoration: none;
 }

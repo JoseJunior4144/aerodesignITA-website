@@ -1,9 +1,9 @@
 /* Base visual das páginas do site: cores, fontes e as peças que se repetem.
-   Segue a identidade do AerodesignITA (Manual de Marketing): azul, amarelo, fundo branco,
-   Oswald nos títulos e Arimo no texto. Medidas em px, rem e clamp, pensadas primeiro para o celular.
 
-   Os valores são os mesmos da página da vaquinha (src/app/vaquinha/page.module.css), que ainda
-   guarda a sua cópia. Quando ela passar a usar este arquivo, a cópia sai de lá. */
+   A identidade é a do site de 2024: azul, amarelo e laranja do logo, o amarelo queimado como
+   fundo quente, a placa em camadas com o canto de "asa", foto com moldura azul deslocada,
+   Space Grotesk nos títulos e Inter no texto. O que mudou em 2026 foram as medidas, que eram
+   todas em vw e ficavam ilegíveis no celular: agora são px, rem e clamp. */
 
 .site {
   color-scheme: light;
@@ -11,19 +11,26 @@
   --azul: #2d328f;
   --amarelo: #ffe300;
   --amarelo-queimado: #f2bc0e;
+  --laranja: #ee9911;
+  --laranja-escuro: #f15c19;
   --linha: #e2e4f0;
   --texto-suave: #5b5fa8;
-  --fundo-suave: #f6f7fc;
 
-  --texto: var(--fonte-texto), Arial, "Liberation Sans", sans-serif;
-  --titulo: var(--fonte-titulo), "DejaVu Sans Condensed", "Arial Narrow", sans-serif;
+  --texto: var(--fonte-inter), Arial, "Liberation Sans", sans-serif;
+  --titulo: var(--fonte-grotesk), "Trebuchet MS", Arial, sans-serif;
+  --menu: var(--fonte-titulo), "Arial Narrow", sans-serif;
+
+  /* Canto de "asa": o desenho das placas do site. Só o canto de cima à esquerda fica vivo. */
+  --asa: 0 28px 11px 28px;
+  --asa-pequena: 0 14px 6px 14px;
+  --sombra: 0 10px 28px rgba(20, 22, 70, 0.3);
 
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   background: #fff;
   color: var(--azul);
-  font: 400 16px/1.55 var(--texto);
+  font: 400 16px/1.6 var(--texto);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -51,7 +58,7 @@
 }
 
 .site :focus-visible {
-  outline: 3px solid var(--amarelo-queimado);
+  outline: 3px solid var(--laranja-escuro);
   outline-offset: 3px;
 }
 
@@ -67,19 +74,18 @@
 
 /* ---------- Botões ---------- */
 
+/* O botão amarelo com sombra macia do site de 2024, agora com o canto de asa. */
 .botao {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 52px;
-  padding: 12px 22px;
+  min-height: 50px;
+  padding: 12px 24px;
   border: 2px solid transparent;
-  border-radius: 12px;
-  font: 600 1.05rem/1.2 var(--titulo);
-  letter-spacing: 0.06em;
+  border-radius: var(--asa-pequena);
+  box-shadow: 0 4px 10px rgba(20, 22, 70, 0.18);
+  font: 700 1.05rem/1.2 var(--titulo);
   text-align: center;
-  text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
 }
@@ -89,46 +95,38 @@
   color: var(--azul);
 }
 
-.botaoContornoClaro {
-  background: transparent;
-  border-color: #fff;
-  color: #fff;
-}
-
 .botaoAzul {
   background: var(--azul);
   color: #fff;
 }
 
-.botaoContorno {
-  background: #fff;
-  border-color: var(--azul);
-  color: var(--azul);
+.botaoContornoClaro {
+  background: transparent;
+  border-color: #fff;
+  box-shadow: none;
+  color: #fff;
 }
 
 /* Só onde existe mouse: no toque o :hover fica preso depois do clique. */
 @media (hover: hover) {
-  .botaoAmarelo:hover {
-    background: #fff;
+  .botao:hover {
+    box-shadow: 0 8px 18px rgba(20, 22, 70, 0.28);
+    transform: scale(1.04);
   }
 
   .botaoContornoClaro:hover {
     background: #fff;
     color: var(--azul);
   }
+}
 
-  .botaoAzul:hover {
-    background: #23286f;
-  }
-
-  .botaoContorno:hover {
-    background: var(--fundo-suave);
-  }
+.botao:active {
+  transform: scale(0.97);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .botao {
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
   }
 }
 
@@ -142,27 +140,13 @@
 /* No celular os botões dividem a linha; em tela larga cada um fica do seu tamanho. */
 .acoes .botao {
   flex: 1 1 auto;
-  padding-inline: 16px;
 }
 
 /* ---------- Texto ---------- */
 
-.selo {
-  display: inline-block;
-  padding: 7px 16px;
-  border-radius: 999px;
-  background: var(--amarelo);
-  color: var(--azul);
-  font: 600 0.85rem/1.2 var(--titulo);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .rotulo {
   color: var(--texto-suave);
-  font: 600 0.8rem/1.2 var(--titulo);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font: 600 0.95rem/1.3 var(--titulo);
 }
 
 .secao {
@@ -178,41 +162,43 @@
 .secaoTitulo {
   margin: 0;
   color: var(--azul);
-  font: 700 clamp(1.8rem, 6.5vw, 2.4rem) / 1.1 var(--titulo);
-  text-transform: uppercase;
+  font: 700 clamp(1.7rem, 5vw, 2.5rem) / 1.15 var(--titulo);
 }
 
 /* Rótulo logo acima do título: um respiro entre os dois. */
 .rotulo + .secaoTitulo {
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
+/* Traço sob o título: o degradê amarelo e laranja da asa do logo. */
 .regua {
-  width: 96px;
-  height: 6px;
+  width: 84px;
+  height: 8px;
   margin: 14px 0 22px;
-  background: var(--amarelo);
+  border-radius: 0 8px 3px 8px;
+  background: linear-gradient(90deg, var(--amarelo), var(--laranja));
 }
 
 .secaoTexto {
   max-width: 38em;
-  margin-bottom: 20px;
-  font-size: 1.08rem;
+  margin-bottom: 18px;
+  font-size: 1.05rem;
 }
 
-/* ---------- Foto e card ---------- */
+/* ---------- Foto ---------- */
 
-/* Toda foto senta sobre uma sombra amarela chapada, deslocada para baixo e para a direita. */
+/* A moldura das fotos do site: um bloco azul que aparece em cima e à esquerda, e sombra macia. */
 .foto {
   position: relative;
-  margin: 0 14px 14px 0;
+  margin: 12px 0 0 12px;
 }
 
 .foto::before {
   content: "";
   position: absolute;
-  inset: 14px -14px -14px 14px;
-  background: var(--amarelo);
+  inset: -12px 12px 12px -12px;
+  background: var(--azul);
+  box-shadow: var(--sombra);
 }
 
 .foto img {
@@ -220,6 +206,7 @@
   display: block;
   width: 100%;
   height: auto;
+  box-shadow: var(--sombra);
 }
 
 .figura {
@@ -227,27 +214,31 @@
 }
 
 .figura figcaption {
-  margin-top: 22px;
+  margin-top: 12px;
   color: var(--texto-suave);
   font-size: 0.9rem;
-}
-
-.cartao {
-  padding: 22px;
-  border: 2px solid var(--linha);
-  border-radius: 14px;
-  background: #fff;
 }
 
 @media (min-width: 760px) {
   .acoes .botao {
     flex: 0 1 auto;
-    padding-inline: 22px;
+  }
+
+  .foto {
+    margin: 18px 0 0 18px;
+  }
+
+  .foto::before {
+    inset: -18px 18px 18px -18px;
   }
 }
 
 @media (min-width: 900px) {
   .secao {
-    padding-top: 72px;
+    padding-top: 76px;
+  }
+
+  .secaoFinal {
+    padding-bottom: 80px;
   }
 }
