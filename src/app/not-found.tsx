@@ -1,15 +1,12 @@
-import Footer from "@/components/Footer";
-import NavBar from "@/components/NavBar";
+import PaginaNaoEncontrada from "@/components/PaginaNaoEncontrada";
+import SiteShell from "@/components/SiteShell";
 
-export default function NotFound(){
-    return(
-        <>
-            <NavBar/>
-            <div>
-                <h1> ERRO 404 </h1>
-                <h2> Página não encontrada </h2>
-            </div>
-            <Footer/>
-        </>
-    )
+// Reserva: os endereços que não existem são atendidos por (site)/[...resto], que mostra a mesma
+// página já dentro da moldura do site. Este arquivo só entra em cena se um erro 404 nascer fora dela.
+export default function NotFound() {
+  return (
+    <SiteShell>
+      <PaginaNaoEncontrada />
+    </SiteShell>
+  );
 }

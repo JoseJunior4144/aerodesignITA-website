@@ -1,83 +1,79 @@
-.footer{
-    display: grid;
-    grid-template-areas: 'aero location contact'
-                         'line line line'
-                         'copyright copyright developer';
-    padding: 0 5vw;
-    background-color: var(--primary-blue);
-    box-shadow: 0 0 2vw 0.5vw rgba(0, 0, 0, 0.5);
+/* Rodapé das páginas do site. As cores e as fontes vêm da moldura
+   (src/styles/identidade.module.css). */
+
+.rodape {
+  padding-block: 40px 28px;
+  background: var(--azul);
+  color: #fff;
+  font-size: 0.98rem;
 }
 
-.aero{
-    display: flex;
-    grid-area: aero;
-    font-family: var(--logo-font);
-    font-weight: bold;
-    font-size: 1.5vw;
-    color: #fff;
-    justify-content: start;
-    align-items: center;
-    width: 20vw;
-    height: auto;
+.miolo {
+  width: min(100% - 40px, 1080px);
+  margin-inline: auto;
 }
 
-.location{
-    display: flex;
-    flex-direction: column;
-    grid-area: location;
-    font-family: var(--text-font-terthiary);
-    font-weight: 400;
-    font-size: 1.3vw;
-    color: #fff;
-    align-items: center;
-    justify-content: center;
+.grade {
+  display: grid;
+  gap: 28px;
 }
 
-.contact{
-    grid-area: contact;
-    font-family: var(--text-font-secondary);
-    font-weight: bold;
-    font-size: 1.5vw;
-    color: #fff;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5vw;
-    align-items: center;
-    text-align: center;
-    padding: 0.5vw;
+.logo {
+  display: block;
+  width: auto;
+  height: 40px;
 }
 
-.contactInfo{
-    font-family: var(--text-font-terthiary);
-    font-size: 1vw;
-    font-weight: 400;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.3vw;
+.sobre {
+  max-width: 22em;
+  margin-top: 20px;
 }
 
-.contactMedia{
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
-    width: 100%;
-    align-items: center;
+.rotulo {
+  margin-bottom: 8px;
+  color: var(--amarelo-queimado);
+  font: 600 0.8rem/1.2 var(--titulo);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-.line{
-    grid-area: line;
-    border: 0.1vw solid #fff;
-    opacity: 0.2;
+.rodape a {
+  color: #fff;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
-.developer{
-    grid-area: developer;
-    font-size: 1vw;
-    color: #fff;
-    font-family: var(--text-font);
-    font-weight: 400;
-    display: flex;
-    justify-content: end;
-    align-items: center;
+.email {
+  overflow-wrap: anywhere;
+}
+
+.redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Área de toque folgada para os links das redes no celular. */
+.redes a {
+  display: inline-block;
+  padding-block: 8px;
+  font-weight: 700;
+}
+
+.credito {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+@media (min-width: 760px) {
+  .grade {
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 48px;
+  }
 }

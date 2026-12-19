@@ -1,42 +1,61 @@
-import Image from 'next/image';
-import Link from 'next/link';
-import styles from './index.module.css';
+import Image from "next/image";
+import Link from "next/link";
+import logoBranco from "../../../public/vaquinha/logo-aerobranco.png";
+import styles from "./index.module.css";
+
+const EMAIL = "aerodesign.ita.br@gmail.com";
+const MAPA = "https://www.google.com/maps/search/?api=1&query=Rua+H8A%2C+Campus+do+CTA%2C+S%C3%A3o+Jos%C3%A9+dos+Campos";
+
+const redes = [
+  { nome: "Instagram", href: "https://www.instagram.com/ita_aerodesign/" },
+  { nome: "Facebook", href: "https://www.facebook.com/AeroDesignITA/" },
+  { nome: "YouTube", href: "https://www.youtube.com/channel/UCm3-bYUmhmTEV3QufvYOdlA" },
+];
 
 export default function Footer() {
-    return(
-        <footer className={styles.footer}>
-            <div className={styles.aero}>
-                <Link href="/">
-                    <Image src="/logos/aerobranco.png" alt="AeroDesign" sizes="100vw" width={0} height={0} style={{width:'100%',height:'auto'}}/>
-                </Link>
-            </div>
-            <div className={styles.location}>
-                <Link target="_blank" href="https://www.google.com/maps/place/R.+H8A+-+Campus+do+CTA,+S%C3%A3o+Jos%C3%A9+dos+Campos+-+SP,+12228-460/data=!4m2!3m1!1s0x94cc4a50ca7dbf13:0x10d27606a481a11c?sa=X&ved=2ahUKEwiBqJ68gpWEAxXgJ7kGHUuiAmMQ8gF6BAgPEAA" style={{textDecoration:'none', color:'white'}}>
-                    <div>Rua H8A - Campus do CTA </div>
-                    <div>São José dos Campos - SP, 12228-460</div> 
-                </Link>
-            </div>
-            <div className={styles.contact}>
-                <div>Entre em contato</div>
-                <div className={styles.contactInfo}>
-                    <div>aerodesign.ita.br@gmail.com</div>
-                    <div className={styles.contactMedia}>
-                        <Link target="_blank" href="https://www.instagram.com/ita_aerodesign/">
-                            <Image src="/logos/instagram.png" alt="Instagram" sizes="100vw" width={0} height={0} style={{width:'2.5vw',height:'auto'}}/>
-                        </Link>
-                        <Link target="_blank" href="https://www.facebook.com/AeroDesignITA/?locale=pt_BR">
-                            <Image src="/logos/facebook.png" alt="Facebook" sizes="100vw" width={0} height={0} style={{width:'2.5vw',height:'auto'}}/>
-                        </Link>
-                        <Link target="_blank" href="https://www.youtube.com/channel/UCm3-bYUmhmTEV3QufvYOdlA">
-                            <Image src="/logos/youtube.png" alt="Youtube" sizes="100vw" width={0} height={0} style={{width:'2.5vw',height:'auto'}}/>
-                        </Link>
-                    </div>
-                </div>
-            </div>
-            <div className={styles.line}/>
-            <div className={styles.developer}>
-                <p> Desenvolvido por Gilvan Jr.</p>
-            </div>
-        </footer>
-    )
+  return (
+    <footer className={styles.rodape}>
+      <div className={styles.miolo}>
+        <div className={styles.grade}>
+          <div>
+            <Link href="/" aria-label="AeroDesign ITA, página inicial">
+              <Image src={logoBranco} alt="AeroDesign ITA" className={styles.logo} />
+            </Link>
+            <p className={styles.sobre}>Equipe de AeroDesign do Instituto Tecnológico de Aeronáutica.</p>
+          </div>
+
+          <div>
+            <p className={styles.rotulo}>Onde estamos</p>
+            <p>
+              <a href={MAPA} target="_blank" rel="noopener noreferrer">
+                Rua H8A, Campus do CTA
+                <br />
+                São José dos Campos, SP · 12228-460
+              </a>
+            </p>
+          </div>
+
+          <div>
+            <p className={styles.rotulo}>Contato</p>
+            <p>
+              <a href={`mailto:${EMAIL}`} className={styles.email}>
+                {EMAIL}
+              </a>
+            </p>
+            <ul className={styles.redes}>
+              {redes.map((rede) => (
+                <li key={rede.nome}>
+                  <a href={rede.href} target="_blank" rel="noopener noreferrer">
+                    {rede.nome}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <p className={styles.credito}>Desenvolvido por Gilvan Jr.</p>
+      </div>
+    </footer>
+  );
 }

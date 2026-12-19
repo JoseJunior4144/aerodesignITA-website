@@ -1,0 +1,253 @@
+/* Base visual das páginas do site: cores, fontes e as peças que se repetem.
+   Segue a identidade do AerodesignITA (Manual de Marketing): azul, amarelo, fundo branco,
+   Oswald nos títulos e Arimo no texto. Medidas em px, rem e clamp, pensadas primeiro para o celular.
+
+   Os valores são os mesmos da página da vaquinha (src/app/vaquinha/page.module.css), que ainda
+   guarda a sua cópia. Quando ela passar a usar este arquivo, a cópia sai de lá. */
+
+.site {
+  color-scheme: light;
+
+  --azul: #2d328f;
+  --amarelo: #ffe300;
+  --amarelo-queimado: #f2bc0e;
+  --linha: #e2e4f0;
+  --texto-suave: #5b5fa8;
+  --fundo-suave: #f6f7fc;
+
+  --texto: var(--fonte-texto), Arial, "Liberation Sans", sans-serif;
+  --titulo: var(--fonte-titulo), "DejaVu Sans Condensed", "Arial Narrow", sans-serif;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #fff;
+  color: var(--azul);
+  font: 400 16px/1.55 var(--texto);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Links para uma seção da mesma página descem deslizando, em vez de pular. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.site) {
+    scroll-behavior: smooth;
+  }
+}
+
+.site *,
+.site *::before,
+.site *::after {
+  box-sizing: border-box;
+}
+
+/* :where mantém a especificidade baixa, para as classes das páginas poderem dar margem. */
+.site :where(p) {
+  margin: 0;
+}
+
+.site img {
+  max-width: 100%;
+}
+
+.site :focus-visible {
+  outline: 3px solid var(--amarelo-queimado);
+  outline-offset: 3px;
+}
+
+/* O conteúdo ocupa a altura que sobrar, para o rodapé ficar no pé da tela em página curta. */
+.conteudo {
+  flex: 1;
+}
+
+.miolo {
+  width: min(100% - 40px, 1080px);
+  margin-inline: auto;
+}
+
+/* ---------- Botões ---------- */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 22px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font: 600 1.05rem/1.2 var(--titulo);
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.botaoAmarelo {
+  background: var(--amarelo);
+  color: var(--azul);
+}
+
+.botaoContornoClaro {
+  background: transparent;
+  border-color: #fff;
+  color: #fff;
+}
+
+.botaoAzul {
+  background: var(--azul);
+  color: #fff;
+}
+
+.botaoContorno {
+  background: #fff;
+  border-color: var(--azul);
+  color: var(--azul);
+}
+
+/* Só onde existe mouse: no toque o :hover fica preso depois do clique. */
+@media (hover: hover) {
+  .botaoAmarelo:hover {
+    background: #fff;
+  }
+
+  .botaoContornoClaro:hover {
+    background: #fff;
+    color: var(--azul);
+  }
+
+  .botaoAzul:hover {
+    background: #23286f;
+  }
+
+  .botaoContorno:hover {
+    background: var(--fundo-suave);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .botao {
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* No celular os botões dividem a linha; em tela larga cada um fica do seu tamanho. */
+.acoes .botao {
+  flex: 1 1 auto;
+  padding-inline: 16px;
+}
+
+/* ---------- Texto ---------- */
+
+.selo {
+  display: inline-block;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--amarelo);
+  color: var(--azul);
+  font: 600 0.85rem/1.2 var(--titulo);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rotulo {
+  color: var(--texto-suave);
+  font: 600 0.8rem/1.2 var(--titulo);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.secao {
+  padding-top: 56px;
+  scroll-margin-top: 8px;
+}
+
+/* Última seção de uma página: deixa um respiro antes do rodapé. */
+.secaoFinal {
+  padding-bottom: 64px;
+}
+
+.secaoTitulo {
+  margin: 0;
+  color: var(--azul);
+  font: 700 clamp(1.8rem, 6.5vw, 2.4rem) / 1.1 var(--titulo);
+  text-transform: uppercase;
+}
+
+/* Rótulo logo acima do título: um respiro entre os dois. */
+.rotulo + .secaoTitulo {
+  margin-top: 8px;
+}
+
+.regua {
+  width: 96px;
+  height: 6px;
+  margin: 14px 0 22px;
+  background: var(--amarelo);
+}
+
+.secaoTexto {
+  max-width: 38em;
+  margin-bottom: 20px;
+  font-size: 1.08rem;
+}
+
+/* ---------- Foto e card ---------- */
+
+/* Toda foto senta sobre uma sombra amarela chapada, deslocada para baixo e para a direita. */
+.foto {
+  position: relative;
+  margin: 0 14px 14px 0;
+}
+
+.foto::before {
+  content: "";
+  position: absolute;
+  inset: 14px -14px -14px 14px;
+  background: var(--amarelo);
+}
+
+.foto img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.figura {
+  margin: 0;
+}
+
+.figura figcaption {
+  margin-top: 22px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.cartao {
+  padding: 22px;
+  border: 2px solid var(--linha);
+  border-radius: 14px;
+  background: #fff;
+}
+
+@media (min-width: 760px) {
+  .acoes .botao {
+    flex: 0 1 auto;
+    padding-inline: 22px;
+  }
+}
+
+@media (min-width: 900px) {
+  .secao {
+    padding-top: 72px;
+  }
+}

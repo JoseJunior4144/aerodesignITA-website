@@ -1,236 +1,108 @@
-.navbar{
-    display: flex;
-    flex-direction: column;;
-    width: 100%;
+/* Cabeçalho das páginas do site: filete azul, logo e menu.
+   As cores e as fontes vêm da moldura (src/styles/identidade.module.css). */
+
+.topo {
+  border-top: 10px solid var(--azul);
+  border-bottom: 2px solid var(--linha);
+  background: #fff;
 }
 
-.top{
-    position: relative;
-    height: auto;
-    width: 100%;
-    background-color: var(--primary-blue);
-    overflow: hidden;
-    z-index: 1;
+/* Em tela muito estreita o menu desce para a linha de baixo, em vez de espremer o logo. */
+.miolo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  width: min(100% - 40px, 1080px);
+  margin-inline: auto;
+  padding-block: 10px;
 }
 
-.topBackground{
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 2;
-    animation: fadeIn2 1s linear;
-    filter: blur(0.1vw);
-    transform: translate3d(0, 0, 0);
+.marca {
+  display: block;
 }
 
-.topLogoContainer{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    padding: 5vw;  
+.logo {
+  display: block;
+  width: auto;
+  height: 34px;
 }
 
-.topLogoLayout1{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5vw 1vw 1vw 1.5vw;
-    margin: 0 -1vw -1vw 0;
-    border-radius: 0 4vw 1.5vw 4vw;
-    background-color: var(--primary-blue); 
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
 }
 
-.topLogoLayout2{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1vw 0vw 0vw 1vw;
-    margin: 0 -1vw -1vw 0;
-    border-radius: 0 4vw 1.5vw 4vw;
-    background-color: var(--primary-yellow);
+.link,
+.destaque {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 600 0.95rem/1.2 var(--titulo);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
 }
 
-.topLogoLayout3{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1vw 0vw 0vw 1vw;
-    border-radius: 0 4vw 1.5vw 4vw;
-    background-color: var(--primary-orange);
-    box-shadow: 0 0 5vw 2vw rgba(0, 0, 0, 0.8);
-    z-index: 3; 
+.link {
+  padding: 8px 6px;
+  border-bottom: 3px solid transparent;
+  color: var(--azul);
 }
 
-.topLogoLayout1{
-    animation: fadeIn1 2s cubic-bezier(.53,.44,.32,.97) 0s 1 normal none running;
+/* A página em que a pessoa está ganha a régua amarela embaixo. */
+.link[aria-current="page"] {
+  border-bottom-color: var(--amarelo);
 }
 
-.topLogoLayout2{
-    animation: fadeIn1 1.5s cubic-bezier(.53,.44,.32,.97) 0s 1 normal none running;
+.destaque {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--amarelo);
+  color: var(--azul);
 }
 
-.topLogoLayout3{
-    animation: fadeIn1 0.5s cubic-bezier(.53,.44,.32,.97) 0s 1 normal none running;
+@media (hover: hover) {
+  .link:hover {
+    border-bottom-color: var(--linha);
+  }
+
+  .link[aria-current="page"]:hover {
+    border-bottom-color: var(--amarelo);
+  }
+
+  .destaque:hover {
+    background: var(--azul);
+    color: #fff;
+  }
 }
 
-.topLogo{
-    width: 35vw;
-    transition: all 0.3s ease-in-out;
-    cursor: pointer;
+@media (prefers-reduced-motion: no-preference) {
+  .link,
+  .destaque {
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
 }
 
-.topLogo:hover{
-    transform: scale(1.00);
-    transition: all 0.3s ease-in-out;
-}
+@media (min-width: 760px) {
+  .miolo {
+    padding-block: 14px;
+  }
 
-.topLogo:active{
-    transform: scale(0.95);
-    transition: all 0.2s ease-in-out;
-}
-    
-.bottom{
-    display: grid;
-    grid-template-areas: 'logo navicons';
-    grid-template-rows: 1fr;
-    grid-template-columns: auto 5fr;
-    background-color: var(--primary-blue);
-    border-radius: 0 0 0.2vw 0.2vw;
-    box-shadow: 0 1vw 2vw 0.5vw rgba(0, 0, 0, 0.5);
-    align-items: center;
-    z-index: 0;
-    padding: 0 2vw 0 0;
-}
+  .logo {
+    height: 44px;
+  }
 
-.bottomLogoContainer{
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    grid-area: logo;
-    width: 100%;
-    height: 5vw;
-    padding: 0.5vw 0 0.5vw 0.5vw;
-}
+  .menu {
+    gap: 4px 22px;
+  }
 
-.bottomLogo{
-    display: flex;
-    align-items: center;
-    height: 80%;
-    width: auto;
-}
-
-.bottomNav{
-    grid-area: navicons;
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
-}
-
- .bottomNavIcons{
-    display: flex;
-    font-family: var(--text-font);
-    font-size: 2vw;
-    color: var(--primary-white);
-    font-weight: bold;
-    text-align: center;
-    align-items: center;
-    margin-left: auto;
-    cursor: pointer;
-    text-decoration: none;
-    transition: font-size 0.1s ease-in;
-}
-
-.bottomNavIcons:hover{
-    color: var(--primary-yellow);
-    text-shadow: 0vw 0vw 1vw rgb(0, 0, 0, 0.5);
-    transform: scale(1.07);
-    transition: all 0.3s ease;
-}
-
-.bottomNavIcons:active{
-    color: var(--primary-orange);
-    transition: all 0.2s ease;
-}
-
-.bottomNavIconsActual{
-    display: flex;
-    font-family: var(--text-font);
-    border-radius: 4vw;
-    padding: 0.5vw;
-    font-size: 3vw;
-    color: var(--primary-orange);
-    font-weight: bolder;
-    text-align: center;
-    align-items: center;
-    margin-left: auto;
-    cursor: pointer;
-    text-decoration: none;
-    transition: font-size 0.01s ease-in;
-}
-
-/* Aba da campanha: pílula amarela para se destacar das outras. */
-.bottomNavDestaque{
-    display: flex;
-    font-family: var(--text-font);
-    font-size: 2vw;
-    font-weight: bold;
-    color: var(--primary-blue);
-    background-color: var(--primary-yellow);
-    border-radius: 4vw;
-    padding: 0.3vw 1.2vw;
-    line-height: 1.3;
-    text-align: center;
-    align-items: center;
-    align-self: center;
-    margin-left: auto;
-    cursor: pointer;
-    text-decoration: none;
-    transition: all 0.3s ease;
-}
-
-.bottomNavDestaque:hover{
-    background-color: var(--primary-white);
-    transform: scale(1.07);
-}
-
-.bottom{
-    animation: fadeIn3 1s ease 1.5s backwards;
-}
-
-@keyframes fadeIn1 {
-    from {
-      opacity: 0;
-      transform: translateY(-3vw)  translateX(-1vw)
-    }
-    to {
-      opacity: 1;
-      transform:  translateY(0) translateX(0);
-    }
-}
- 
-@keyframes fadeIn2 {
-    0% {
-        opacity: 0.5;
-        transform: scale(1.2);
-        filter: blur(0);
-    }
-    100% {
-        opacity: 1.0;
-        transform: scale(1.0);
-        filter: blur(0.1vw);
-    }
-}
-
-@keyframes fadeIn3 {
-    from {
-        opacity: 1.0;
-        transform: translateY(-5vw);
-    }
-    to {
-        opacity: 1.0;
-        transform: translateY(0);
-    }
+  .link,
+  .destaque {
+    font-size: 1.05rem;
+  }
 }

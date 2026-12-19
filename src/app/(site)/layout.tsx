@@ -1,20 +1,11 @@
-import CampaignBar from "@/components/CampaignBar";
-import Footer from "@/components/Footer";
-import NavBar from "@/components/NavBar";
+import SiteShell from "@/components/SiteShell";
 
-// Moldura das páginas do site (menu e rodapé). A página da vaquinha fica fora
-// deste grupo porque tem cabeçalho próprio, pensado para o celular.
+// As páginas deste grupo ganham a moldura do site (faixa da campanha, menu e rodapé).
+// A página da vaquinha fica fora dele porque tem cabeçalho próprio.
 export default function SiteLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
-    <>
-      <CampaignBar />
-      <NavBar />
-      {children}
-      <Footer />
-    </>
-  );
+  return <SiteShell>{children}</SiteShell>;
 }

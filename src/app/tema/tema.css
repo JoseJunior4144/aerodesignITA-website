@@ -1,7 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Oswald&display=swap'); /*Oswald*/
-@import url('https://fonts.googleapis.com/css2?family=Rajdhani&display=swap'); /*Rajdhani */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap'); /* Inter & SpaceGrotesk */
-@import url('https://fonts.googleapis.com/css2?family=Outfit&display=swap');
+/* Tema de 2024. As páginas novas usam src/styles/identidade.module.css, com as fontes servidas
+   pelo próprio site (src/fonts). As quatro fontes que vinham do Google saíram em 19/12/2026:
+   nenhuma página no ar as usava, e o pedido ao Google atrasava a abertura de todas, inclusive
+   da vaquinha. As variáveis abaixo só restam para o componente Button, que hoje ninguém usa. */
 
 :root{
     --primary-blue: #2d328f;

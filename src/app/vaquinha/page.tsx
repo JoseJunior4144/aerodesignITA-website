@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import Image from "next/image";
 import Link from "next/link";
 import QRCode from "qrcode";
@@ -8,6 +7,7 @@ import CopyButton from "@/components/vaquinha/CopyButton";
 import ShareButton from "@/components/vaquinha/ShareButton";
 import { bancos } from "@/data/bancos";
 import { campanha, doadores } from "@/data/vaquinha";
+import { arimo, oswald } from "@/fonts";
 import { pixCopiaECola } from "@/lib/pix";
 import { enderecoDoSite } from "@/lib/site";
 import logoItaex from "../../../public/patrocinio/itaex.png";
@@ -16,21 +16,6 @@ import logoAzul from "../../../public/vaquinha/logo-aeroazul.png";
 import logoBranco from "../../../public/vaquinha/logo-aerobranco.png";
 import fotoVoo from "../../../public/vaquinha/voo-2026.jpg";
 import styles from "./page.module.css";
-
-// Identidade da equipe: Oswald nos títulos e números, Arimo no texto corrido.
-// Os arquivos ficam em src/fonts (fontes variáveis, licença OFL), sem depender do Google no build.
-const arimo = localFont({
-  src: "../../fonts/arimo-latin-wght-normal.woff2",
-  weight: "400 700",
-  variable: "--fonte-texto",
-  display: "swap",
-});
-const oswald = localFont({
-  src: "../../fonts/oswald-latin-wght-normal.woff2",
-  weight: "200 700",
-  variable: "--fonte-titulo",
-  display: "swap",
-});
 
 const CAMINHO = "/vaquinha";
 const INSTAGRAM = "https://www.instagram.com/ita_aerodesign/";
