@@ -6,7 +6,7 @@ import BankPicker from "@/components/vaquinha/BankPicker";
 import CopyButton from "@/components/vaquinha/CopyButton";
 import ShareButton from "@/components/vaquinha/ShareButton";
 import { bancos } from "@/data/bancos";
-import { campanha, doadores } from "@/data/vaquinha";
+import { campanha, comprovante, doadores } from "@/data/vaquinha";
 import { arimo, oswald } from "@/fonts";
 import { pixCopiaECola } from "@/lib/pix";
 import { enderecoDoSite } from "@/lib/site";
@@ -61,7 +61,7 @@ function IconeAviao({ tamanho = 28 }: { tamanho?: number }) {
 }
 
 export default async function Vaquinha() {
-  const { meta, arrecadado, apoiadores, metaDeApoiadores, atualizadoEm, proximaAtualizacao, pix } = campanha;
+  const { meta, arrecadado, atualizadoEm, proximaAtualizacao, pix } = campanha;
 
   const codigoPix = pixCopiaECola(pix);
   const qrCode = await QRCode.toString(codigoPix, {
@@ -158,18 +158,7 @@ export default async function Vaquinha() {
                     </div>
                   </div>
 
-                  {(apoiadores !== null || atualizadoEm) && (
-                    <p className={styles.parcial}>
-                      {apoiadores !== null && (
-                        <>
-                          <strong>{metaDeApoiadores !== null ? `${apoiadores} de ${metaDeApoiadores}` : apoiadores}</strong>{" "}
-                          {(metaDeApoiadores ?? apoiadores) === 1 ? "apoiador" : "apoiadores"}
-                        </>
-                      )}
-                      {apoiadores !== null && atualizadoEm && " · "}
-                      {atualizadoEm && <>atualizado em {dataPorExtenso(atualizadoEm)}</>}
-                    </p>
-                  )}
+                  {atualizadoEm && <p className={styles.parcial}>Atualizado em {dataPorExtenso(atualizadoEm)}</p>}
                   {proximaAtualizacao && (
                     <p className={styles.proxima}>Próxima atualização em {dataPorExtenso(proximaAtualizacao)}.</p>
                   )}
@@ -264,6 +253,25 @@ export default async function Vaquinha() {
               O Pix cai na conta da ITAEx, a associação de ex-alunos do ITA que administra os recursos da equipe. Se o
               nome dela aparecer na confirmação do pagamento, está certo.
             </p>
+          </div>
+
+          {/* O Pix cai na conta da ITAEx, e a equipe não recebe a lista de quem doou. Quem quer se
+              identificar manda o comprovante: o destino fica em src/data/vaquinha.ts. */}
+          <div className={`${styles.cartao} ${styles.identificar}`}>
+            <div>
+              <p className={styles.rotulo}>Já doou?</p>
+              <p className={styles.cartaoTexto}>
+                A equipe não vê quem fez cada Pix. Se quiser se identificar, envie o comprovante para a gente.
+              </p>
+            </div>
+            <div>
+              <a href={comprovante.href} className={`${styles.botao} ${styles.botaoContorno} ${styles.botaoLargo}`}>
+                Enviar comprovante
+              </a>
+              <p className={styles.cartaoDica}>
+                Abre o seu e-mail, já endereçado a {comprovante.email}. É só anexar o comprovante.
+              </p>
+            </div>
           </div>
         </section>
 

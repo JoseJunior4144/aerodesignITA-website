@@ -21,14 +21,8 @@ export const campanha = {
    */
   arrecadado: 9984,
 
-  /**
-   * Número de apoiadores até a data de `atualizadoEm`. `null` esconde o contador.
-   * O único até aqui é a ITAEx, que pagou a inscrição da equipe (US$ 875).
-   */
-  apoiadores: 1 as number | null,
-
-  /** Meta de apoiadores: com ela o contador vira, por exemplo, "3 de 20". `null` mostra só o número. */
-  metaDeApoiadores: null as number | null,
+  // A página não conta apoiadores: o Pix cai na conta da ITAEx, e a equipe não recebe a lista de
+  // quem doou (decisão do Gilvan em 19/12/2026). Quem quer se identificar manda o comprovante.
 
   /** Data da última parcial, no formato "AAAA-MM-DD". `null` esconde a data. */
   atualizadoEm: "2026-12-17" as string | null,
@@ -46,7 +40,26 @@ export const campanha = {
 };
 
 /**
- * Quem doou. A seção "Quem já embarcou" só aparece quando houver alguém aqui.
- * Exemplo de linha: { nome: "Fulano de Tal", turma: "T24" },
+ * Para onde vai o comprovante de quem doou e quer se identificar. Hoje é o e-mail da equipe, que
+ * já abre com o assunto e as perguntas preenchidos; a pessoa só anexa o comprovante.
+ * Para trocar por um formulário, basta pôr o endereço dele em `href`.
+ */
+const assunto = "Comprovante de doação: Rumo ao mundial";
+const mensagem = [
+  "Olá! Segue em anexo o comprovante da minha doação para a campanha Rumo ao mundial.",
+  "",
+  "Nome:",
+  "Turma do ITA (se for iteano):",
+  "A equipe pode divulgar meu nome: sim / não",
+].join("\n");
+
+export const comprovante = {
+  email: "aerodesign@ita.br",
+  href: `mailto:aerodesign@ita.br?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(mensagem)}`,
+};
+
+/**
+ * Quem doou, mandou o comprovante e deixou divulgar o nome. A seção "Quem já embarcou" só aparece
+ * quando houver alguém aqui. Exemplo de linha: { nome: "Fulano de Tal", turma: "T24" },
  */
 export const doadores: Doador[] = [];

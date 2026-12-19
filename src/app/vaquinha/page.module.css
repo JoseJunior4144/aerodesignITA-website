@@ -555,6 +555,22 @@
   margin-top: 2px;
 }
 
+/* "Já doou?": o texto de um lado e o botão de enviar o comprovante do outro. */
+.identificar {
+  display: grid;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.identificar .cartaoTexto {
+  margin-bottom: 0;
+}
+
+.identificar .cartaoDica {
+  margin-top: 10px;
+  font-size: 0.85rem;
+}
+
 /* ---------- Quem embarca ---------- */
 
 .embarcaGrade {
@@ -797,6 +813,12 @@
   .nota {
     flex-direction: row;
     gap: 14px;
+  }
+
+  .identificar {
+    grid-template-columns: 1fr minmax(260px, 320px);
+    align-items: center;
+    gap: 28px;
   }
 
   /* linha do tempo deitada, com o trilho passando pelos três marcos */
