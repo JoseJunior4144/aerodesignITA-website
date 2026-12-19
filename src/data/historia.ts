@@ -87,7 +87,7 @@ export const capitulos: Capitulo[] = [
         ano: "2000",
         titulo: "Estreia com título",
         texto:
-          "O pessoal da turma 01 leva o ITA ao AeroDesign pela primeira vez. A Aer-2001 vence a classe Regular logo na estreia.",
+          "O pessoal da turma 01 levou o ITA ao AeroDesign pela primeira vez. A Aer-2001 venceu a classe Regular logo na estreia.",
         foto: {
           src: foto2000,
           alt: "Avião branco sobre uma mesa, com integrantes da equipe ao redor, na inspeção da competição",
@@ -109,7 +109,7 @@ export const capitulos: Capitulo[] = [
         ano: "2002",
         titulo: "Pódio na Flórida",
         texto:
-          "O título de 2001 vale a vaga na East. Inscrita como Bandeirante, a equipe fica em 3º lugar. No Brasil, a Herdeiros de Prandtl termina em 5º entre cerca de 50 equipes.",
+          "Com o título de 2001, a equipe foi à East inscrita como Bandeirante e ficou em 3º lugar. No Brasil, a Herdeiros de Prandtl terminou em 5º entre cerca de 50 equipes.",
         foto: {
           src: fotoHerdeiros,
           alt: "Avião da Herdeiros de Prandtl na pista, com integrantes da equipe ao lado",
@@ -120,7 +120,7 @@ export const capitulos: Capitulo[] = [
         ano: "2003",
         titulo: "A primeira capitã",
         texto:
-          "A 15-Bis é a primeira equipe do ITA com uma capitã. No mesmo ano a Leviatã estreia na classe Aberta e já sobe ao pódio, em 3º lugar.",
+          "A 15-Bis foi a primeira equipe do ITA com uma capitã. No mesmo ano a Leviatã estreou na classe Aberta e já ficou em 3º lugar.",
         foto: {
           src: foto15Bis,
           alt: "Equipe 15-Bis reunida na pista ao pôr do sol, com o avião à frente",
@@ -130,7 +130,7 @@ export const capitulos: Capitulo[] = [
       {
         ano: "2004",
         titulo: "O primeiro título da Leviatã",
-        texto: "A Leviatã vence a classe Aberta. Com a vaga, fica em 4º lugar na East de 2005.",
+        texto: "A Leviatã venceu a classe Aberta e, com a vaga, ficou em 4º lugar na East de 2005.",
         foto: {
           src: foto2004,
           alt: "Avião branco de cauda azul sobre a grama, junto a um alambrado",
@@ -149,7 +149,7 @@ export const capitulos: Capitulo[] = [
         ano: "2007",
         titulo: "O melhor projeto da competição",
         texto:
-          "A Hovergama fica em 7º lugar na classe Regular. A 100 Limites termina longe do pódio, mas leva o prêmio de Melhor Projeto.",
+          "A Hovergama ficou em 7º lugar na classe Regular. A 100 Limites terminou longe do pódio, mas levou o prêmio de Melhor Projeto.",
         citacao: {
           texto: "A então jovem equipe 100 Limites obteve o melhor projeto de todos os aviões da competição.",
           fonte: "site da equipe, 2012",
@@ -163,7 +163,7 @@ export const capitulos: Capitulo[] = [
       {
         ano: "2008",
         titulo: "De volta ao pódio",
-        texto: "A 100 Limites conquista o 3º lugar na classe Regular.",
+        texto: "A 100 Limites ficou em 3º lugar na classe Regular.",
         foto: {
           src: foto2008,
           alt: "Avião vermelho com o número 51 sobre a grama",
@@ -174,7 +174,7 @@ export const capitulos: Capitulo[] = [
         ano: "2009",
         titulo: "A primeira asa voadora",
         texto:
-          "O ITA leva quatro equipes à competição. A 100 Limites aparece com a primeira asa voadora da equipe e recebe as menções de Projeto Inovador e Ousadia. Os voos não saem como esperado, mas a No Limite garante o 3º lugar na classe Micro, que estreava naquele ano.",
+          "O ITA levou quatro equipes à competição. A 100 Limites foi com a primeira asa voadora da equipe e recebeu as menções de Projeto Inovador e Ousadia. Os voos não saíram como esperado, mas a No Limite ficou em 3º lugar na classe Micro, que estreava naquele ano.",
         citacao: {
           texto: "Com destaque para o projeto da 100 Limites, que levou uma asa voadora para a competição.",
           fonte: "site da equipe, 2012",
@@ -197,7 +197,7 @@ export const capitulos: Capitulo[] = [
         ano: "2010 e 2011",
         titulo: "Bicampeã",
         texto:
-          "A Leviatã vence a classe Aberta dois anos seguidos, e cada título vale uma ida à East. Na de 2011 fica em 5º lugar, com o 3º melhor relatório de projeto.",
+          "A Leviatã venceu a classe Aberta dois anos seguidos, e cada título valeu uma ida à East. Na de 2011 ficou em 5º lugar, com o 3º melhor relatório de projeto.",
         foto: {
           src: fotoLeviata2010,
           alt: "Equipe do ITA posa em frente às tendas da competição, com um avião grande e laranja no chão à frente",
@@ -207,7 +207,7 @@ export const capitulos: Capitulo[] = [
       {
         ano: "2012",
         titulo: "Dessa vez com caneco",
-        texto: "Na East, na Geórgia, a Leviatã fica em 3º lugar na classe Advanced.",
+        texto: "Na East, na Geórgia, a Leviatã ficou em 3º lugar na classe Advanced.",
         citacao: {
           texto:
             "A equipe Leviatã retornou ao Brasil na terça-feira da semana passada, dessa vez com troféu de terceiro lugar em mãos, e ele foi mais do que merecido.",
@@ -223,7 +223,7 @@ export const capitulos: Capitulo[] = [
         ano: "2013",
         titulo: "O monstro de 5 metros",
         texto:
-          "A Leviatã leva um gigante à competição. O avião não valida nenhum voo de classificação, e mesmo assim a equipe termina em 2º lugar, com o melhor projeto e a melhor apresentação.",
+          "A Leviatã levou um avião de 5 metros à competição. Ele não validou nenhum voo de classificação, e mesmo assim a equipe terminou em 2º lugar, com o melhor projeto e a melhor apresentação.",
         citacao: {
           texto: "O desafio era carregar alguns litros de água, nós queríamos carregar uma caixa d'água!",
           fonte: "blog da equipe, 2013",
@@ -238,7 +238,7 @@ export const capitulos: Capitulo[] = [
         ano: "2014",
         titulo: "Quebra o jejum, voa e emociona",
         texto:
-          "Regulamento novo, peso vazio limitado a 3 kg. Nos corredores da competição, o apelido era “avião de regular com motorzão”. A Leviatã volta a voar e fica em 3º lugar.",
+          "O regulamento novo limitou o peso vazio a 3 kg. Nos corredores da competição, o apelido era “avião de regular com motorzão”. A Leviatã voltou a voar e ficou em 3º lugar.",
         citacao: {
           texto:
             "A equipe conseguiu um 3º Lugar, mas o maior prêmio foi a formação de um grupo muito unido, que vai entrar em 2015 com tudo!",
@@ -259,7 +259,7 @@ export const capitulos: Capitulo[] = [
         ano: "2015",
         titulo: "Vitória!",
         texto:
-          "A Leviatã entra em 2015 com tudo: Melhor Projeto, Maior Acuracidade e Maior Peso Carregado, com 14,1 kg em um avião de 3 kg, e o 1º lugar na classe Advanced.",
+          "A Leviatã entrou em 2015 com tudo: Melhor Projeto, Maior Acuracidade, Maior Peso Carregado (14,1 kg em um avião de 3 kg) e o 1º lugar na classe Advanced.",
         foto: {
           src: fotoLeviata2015,
           alt: "Equipe Leviatã sob o pórtico da SAE Brasil AeroDesign, com o avião no chão à frente",
@@ -270,7 +270,7 @@ export const capitulos: Capitulo[] = [
         ano: "2016",
         titulo: "Texas",
         texto:
-          "Campeã de 2015, a Leviatã representa o Brasil na East, em Fort Worth, entre 72 equipes de 8 países, e termina em 8º lugar entre as 19 da classe Advanced. No Brasil, leva uma asa voadora à competição e fica em 4º lugar. A Tiamat disputa o torneio de acesso com um biplano laminado em fibra de carbono, algo inédito na equipe.",
+          "Com o título de 2015, a Leviatã foi à East, em Fort Worth. Eram 72 equipes de 8 países, e ela terminou em 8º lugar entre as 19 da classe Advanced. No Brasil, competiu com uma asa voadora e ficou em 4º lugar. A Tiamat disputou o torneio de acesso com um biplano laminado em fibra de carbono, algo inédito na equipe.",
         foto: {
           src: fotoEast2016,
           alt: "Equipe posa com o avião erguido em um aeródromo, com um lago ao fundo",
@@ -287,7 +287,7 @@ export const capitulos: Capitulo[] = [
         ano: "2017",
         titulo: "A asa que deu flutter",
         texto:
-          "A asa voadora da Leviatã, com oito motores elétricos, dá flutter em voo. O projeto leva o prêmio de Melhor Projeto e a equipe termina em 4º lugar. No mesmo ano a Montenegro volta à classe Regular.",
+          "A asa voadora de 2017 tinha oito motores elétricos e ficou conhecida pelo flutter. O projeto levou o prêmio de Melhor Projeto, e a Leviatã terminou em 4º lugar. No mesmo ano, a Montenegro voltou à classe Regular.",
         foto: {
           src: fotoAsaVoadora2017,
           alt: "Asa voadora azul, com as pontas amarelas, atravessada na cabeceira de uma pista",
@@ -305,7 +305,7 @@ export const capitulos: Capitulo[] = [
         ano: "2018",
         titulo: "Nasce a Bismarck",
         texto:
-          "A equipe da classe Micro é montada só com quem estava entrando no AeroDesign naquele ano. Disputa o torneio de acesso e estreia na competição em 2019. A Leviatã, de novo com uma asa voadora, fica em 3º lugar.",
+          "A equipe da classe Micro foi montada só com quem estava entrando no AeroDesign naquele ano. Disputou o torneio de acesso e estreou na competição em 2019. A Leviatã foi de asa voadora de novo e ficou em 3º lugar.",
         foto: {
           src: fotoAsaVoadora2018,
           alt: "Asa voadora azul e amarela, com a hélice na frente, correndo na pista",
@@ -316,7 +316,7 @@ export const capitulos: Capitulo[] = [
         ano: "2019",
         titulo: "Três equipes e mais um título",
         texto:
-          "O ITA vai à competição com três equipes, uma em cada classe. A Leviatã vence a Advanced, com a Melhor Apresentação Oral, e a Bismarck estreia na Micro.",
+          "O ITA foi à competição com três equipes, uma em cada classe. A Leviatã venceu a Advanced e levou a Melhor Apresentação Oral. A Bismarck estreou na Micro.",
         foto: {
           src: fotoPremiacao2019,
           alt: "Integrantes das equipes do ITA no palco da premiação, com o troféu à frente e um avião erguido",
@@ -327,7 +327,7 @@ export const capitulos: Capitulo[] = [
         ano: "2020 e 2021",
         titulo: "East na Flórida e dois vices à distância",
         texto:
-          "Com a vaga do título, a Leviatã vai à East de 2020, na Flórida, e fica em 7º lugar. Logo depois vem a pandemia. Em 2020 e 2021 a disputa no Brasil é a Competição de Projeto, com relatório e apresentação, e os aviões são projetados à distância. A Leviatã é vice-campeã nos dois anos.",
+          "Com a vaga do título, a Leviatã foi à East de 2020, na Flórida, e ficou em 7º lugar. Logo depois veio a pandemia. Em 2020 e 2021 a disputa no Brasil foi a Competição de Projeto, só com relatório e apresentação, e os aviões foram projetados à distância. A Leviatã foi vice-campeã nos dois anos.",
         foto: {
           src: fotoEast2020,
           alt: "Equipe posa com a bandeira do Brasil e o avião, em frente a um caça F-14 exposto ao ar livre",
@@ -344,7 +344,7 @@ export const capitulos: Capitulo[] = [
         ano: "2022",
         titulo: "A última temporada da Leviatã",
         texto:
-          "A campeã da Advanced de 2021 também tinha vencido a Regular e só podia ir à East por uma das classes. Foi pela Regular, e a vaga da Advanced ficou com a vice-campeã, a Leviatã. No Texas, a equipe fica em 9º lugar, com o 3º melhor desempenho de missão. No Brasil, termina em 5º lugar.",
+          "A campeã da Advanced de 2021 também tinha vencido a Regular e só podia ir à East por uma das classes. Foi pela Regular, e a vaga da Advanced ficou com a Leviatã, que tinha sido vice. No Texas, a equipe ficou em 9º lugar, com o 3º melhor desempenho de missão. No Brasil, terminou em 5º lugar.",
         foto: {
           src: fotoEast2022,
           alt: "Equipe Leviatã com o avião e a bandeira do Brasil, em um gramado à beira de um lago",
@@ -362,7 +362,7 @@ export const capitulos: Capitulo[] = [
       {
         ano: "2023",
         titulo: "Recomeço pelo torneio de acesso",
-        texto: "A Montenegro volta a competir e fica em 4º lugar no torneio de acesso.",
+        texto: "A Montenegro voltou a competir e ficou em 4º lugar no torneio de acesso.",
         foto: {
           src: fotoMontenegro2023,
           alt: "Dois integrantes medem com uma trena a envergadura do avião azul e amarelo, apoiado no chão",
@@ -373,7 +373,7 @@ export const capitulos: Capitulo[] = [
         ano: "2024",
         titulo: "A Montenegro volta à Regular",
         texto:
-          "Depois de cinco anos sem um avião do ITA na classe Regular, a Montenegro volta e fica em 18º lugar. Na Micro, a Bismarck leva a menção de Menor Volume de Caixa.",
+          "Depois de cinco anos sem um avião do ITA na classe Regular, a Montenegro voltou e ficou em 18º lugar. Na Micro, a Bismarck levou a menção de Menor Volume de Caixa.",
         foto: {
           src: fotoMontenegro2024,
           alt: "Avião azul e amarelo com o número 51 na cauda, rente à pista, com os prédios da cidade ao fundo",
@@ -384,7 +384,7 @@ export const capitulos: Capitulo[] = [
         ano: "2025",
         titulo: "A volta da asa voadora",
         texto:
-          "Com a equipe toda em um só projeto, a Montenegro encara de novo o desafio de uma asa voadora e sobe do 18º para o 7º lugar. É o melhor resultado do ITA na classe Regular desde 2008.",
+          "Com a equipe toda em um só projeto, a Montenegro voltou a fazer uma asa voadora e subiu do 18º para o 7º lugar. Foi o melhor resultado do ITA na classe Regular desde 2008.",
         foto: {
           src: fotoAsaVoadora2025,
           alt: "Asa voadora azul com as derivas vermelhas nas pontas, em voo, com o trem de pouso à mostra",
@@ -395,7 +395,7 @@ export const capitulos: Capitulo[] = [
         ano: "2026",
         titulo: "Vice-campeã, rumo ao mundial",
         texto:
-          "A Montenegro fica em 2º lugar entre 61 equipes e leva duas menções: Maior Acuracidade e Maior Eficiência Estrutural. É o melhor resultado na classe Regular desde o título de 2001 e vale a vaga na SAE Aero Design East 2027.",
+          "A Montenegro ficou em 2º lugar entre 61 equipes e levou duas menções: Maior Acuracidade e Maior Eficiência Estrutural. Foi o melhor resultado na classe Regular desde o título de 2001 e valeu a vaga na SAE Aero Design East 2027.",
         foto: {
           src: fotoEquipe2026,
           alt: "Equipe AeroDesign ITA na pista da SAE Brasil AeroDesign 2026, com o avião erguido e a bandeira da equipe",

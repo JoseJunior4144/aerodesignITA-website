@@ -6,7 +6,7 @@ import BankPicker from "@/components/vaquinha/BankPicker";
 import CopyButton from "@/components/vaquinha/CopyButton";
 import ShareButton from "@/components/vaquinha/ShareButton";
 import { bancos } from "@/data/bancos";
-import { campanha, comprovante, doadores } from "@/data/vaquinha";
+import { GRUPOS_DO_MURAL, anonimos, campanha, comprovante, mural } from "@/data/vaquinha";
 import { arimo, oswald } from "@/fonts";
 import { pixCopiaECola } from "@/lib/pix";
 import { enderecoDoSite } from "@/lib/site";
@@ -255,13 +255,13 @@ export default async function Vaquinha() {
             </p>
           </div>
 
-          {/* O Pix cai na conta da ITAEx, e a equipe não recebe a lista de quem doou. Quem quer se
-              identificar manda o comprovante: o destino fica em src/data/vaquinha.ts. */}
+          {/* O Pix cai na conta da ITAEx, e a equipe não recebe a lista de quem doou. Quem quer
+              aparecer no mural manda o comprovante: o destino fica em src/data/vaquinha.ts. */}
           <div className={`${styles.cartao} ${styles.identificar}`}>
             <div>
               <p className={styles.rotulo}>Já doou?</p>
               <p className={styles.cartaoTexto}>
-                A equipe não vê quem fez cada Pix. Se quiser se identificar, envie o comprovante para a gente.
+                Envie o comprovante para aparecer no <a href="#apoiou">mural de quem já apoiou</a>.
               </p>
             </div>
             <div>
@@ -416,20 +416,56 @@ export default async function Vaquinha() {
           </div>
         </section>
 
-        {doadores.length > 0 && (
-          <section className={`${styles.miolo} ${styles.secao}`}>
-            <h2 className={styles.secaoTitulo}>Quem já embarcou</h2>
-            <div className={styles.regua} />
-            <ul className={styles.doadores}>
-              {doadores.map((doador, i) => (
-                <li key={`${doador.nome}-${i}`}>
-                  {doador.nome}
-                  {doador.turma && <span className={styles.turma}>{doador.turma}</span>}
+        {/* O mural de quem já apoiou: instituições, ex-alunos e doadores que mandaram o comprovante.
+            As linhas ficam em src/data/vaquinha.ts. */}
+        <section id="apoiou" className={`${styles.miolo} ${styles.secao}`}>
+          <h2 className={styles.secaoTitulo}>Quem já apoiou</h2>
+          <div className={styles.regua} />
+
+          {GRUPOS_DO_MURAL.filter((grupo) => mural.some((apoio) => apoio.grupo === grupo)).map((grupo) => (
+            <div key={grupo} className={styles.muralGrupo}>
+              <p className={styles.rotulo}>{grupo}</p>
+              <ul className={styles.mural}>
+                {mural
+                  .filter((apoio) => apoio.grupo === grupo)
+                  .map((apoio, i) => (
+                    <li key={`${apoio.nome}-${i}`}>
+                      <span className={styles.muralNome}>
+                        {apoio.nome}
+                        {apoio.turma && <span className={styles.turma}>{apoio.turma}</span>}
+                      </span>
+                      {apoio.detalhe && <span className={styles.muralDetalhe}>{apoio.detalhe}</span>}
+                      {apoio.valor !== undefined && (
+                        <span className={styles.muralValor}>{emReais.format(apoio.valor)}</span>
+                      )}
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))}
+
+          {anonimos && (
+            <div className={styles.muralGrupo}>
+              <ul className={styles.mural}>
+                <li>
+                  <span className={styles.muralNome}>Doadores anônimos</span>
+                  {anonimos.quantos !== undefined && (
+                    <span className={styles.muralDetalhe}>
+                      {anonimos.quantos} {anonimos.quantos === 1 ? "pessoa" : "pessoas"}
+                    </span>
+                  )}
+                  {anonimos.valor !== undefined && (
+                    <span className={styles.muralValor}>{emReais.format(anonimos.valor)}</span>
+                  )}
                 </li>
-              ))}
-            </ul>
-          </section>
-        )}
+              </ul>
+            </div>
+          )}
+
+          <p className={styles.muralConvite}>
+            Doou e quer aparecer aqui? <a href={comprovante.href}>Envie o comprovante</a>.
+          </p>
+        </section>
       </main>
 
       <footer className={styles.fecho}>

@@ -713,23 +713,55 @@
 
 /* ---------- Quem já embarcou ---------- */
 
-.doadores {
-  display: flex;
-  flex-wrap: wrap;
+/* O mural de quem já apoiou: um grupo por tipo de apoiador, uma linha por nome. */
+.muralGrupo + .muralGrupo {
+  margin-top: 20px;
+}
+
+.mural {
+  display: grid;
   gap: 10px;
-  margin: 0;
+  margin: 8px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.doadores li {
+.mural li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 12px 16px;
+  border: 2px solid var(--linha);
+  border-radius: 14px;
+}
+
+.muralNome {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 9px 14px;
-  border: 2px solid var(--linha);
-  border-radius: 999px;
   font-weight: 700;
+}
+
+.muralDetalhe {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+/* O valor, quando existe, vai para a ponta direita da linha. */
+.muralValor {
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.muralConvite {
+  margin-top: 18px;
+}
+
+.muralConvite a {
+  color: var(--azul);
+  font-weight: 700;
+  text-underline-offset: 3px;
 }
 
 .turma {
@@ -819,6 +851,10 @@
     grid-template-columns: 1fr minmax(260px, 320px);
     align-items: center;
     gap: 28px;
+  }
+
+  .mural {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   /* linha do tempo deitada, com o trilho passando pelos três marcos */
