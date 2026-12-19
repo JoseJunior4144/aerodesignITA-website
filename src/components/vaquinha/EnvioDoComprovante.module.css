@@ -1,0 +1,114 @@
+/* Formulário de envio do comprovante. As cores e as fontes vêm da página da vaquinha (.pagina). */
+
+.formulario {
+  display: grid;
+  gap: 20px;
+  max-width: 520px;
+}
+
+.campo {
+  display: grid;
+  gap: 6px;
+}
+
+.campo label {
+  color: var(--texto-suave);
+  font: 600 0.8rem/1.2 var(--titulo);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.campo input[type="text"] {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 2px solid var(--linha);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--azul);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.campo input[type="text"]:focus-visible {
+  border-color: var(--azul);
+}
+
+.campo input[type="text"]::placeholder {
+  color: var(--texto-suave);
+  opacity: 0.6;
+}
+
+.campo input[type="file"] {
+  width: 100%;
+  padding: 12px;
+  border: 2px dashed var(--linha);
+  border-radius: 12px;
+  background: var(--fundo-suave);
+  color: var(--azul);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.campo input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 9px 14px;
+  border: 2px solid var(--azul);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--azul);
+  font: 600 0.85rem/1.2 var(--titulo);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.dica {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.formulario button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* O aviso só ocupa espaço quando tem texto. A barra laranja é a cor de alerta da identidade. */
+.aviso {
+  padding-left: 12px;
+  border-left: 4px solid #f15c19;
+  font-weight: 700;
+}
+
+.aviso:empty {
+  display: none;
+}
+
+/* Fora da tela, mas ainda no formulário. */
+.isca {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.recebido {
+  display: grid;
+  gap: 10px;
+  max-width: 520px;
+  padding: 22px;
+  border: 2px solid var(--linha);
+  border-radius: 14px;
+}
+
+.recebidoTitulo {
+  font: 700 1.5rem/1.2 var(--titulo);
+  text-transform: uppercase;
+}
+
+.recebido a {
+  color: var(--azul);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}

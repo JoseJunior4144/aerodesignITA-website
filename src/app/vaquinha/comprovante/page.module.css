@@ -1,0 +1,7 @@
+/* A página de envio do comprovante usa a base da vaquinha (../page.module.css). Aqui fica só o
+   espaço em volta do formulário. */
+
+.envio {
+  padding-block: 36px 72px;
+  min-height: 70vh;
+}
