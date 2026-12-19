@@ -38,7 +38,8 @@ import fotoVoo2026 from "../../public/vaquinha/voo-2026.jpg";
 //   As frases estão como foram publicadas; a fonte de cada uma diz o ano do post.
 // - Onde o site antigo e o arquivo oficial divergiam, vale o oficial. Exemplo: o site antigo dava
 //   2001 como o ano do primeiro título; a classificação oficial de 2000 já traz o ITA em 1º.
-// - Vêm do relato do Gilvan, de 19/12/2026: a asa de 2017 que deu flutter, a asa voadora de 2009
+// - Vêm do relato do Gilvan, de 19/12/2026: a asa de 2017 que deu flutter, com 6 m de envergadura
+//   (maior que o avião de 5 m de 2013) e uma das maiores da competição, a asa voadora de 2009
 //   como a primeira da equipe, os aviões de 2020 e 2021 projetados à distância e a volta da asa
 //   voadora em 2025, com a equipe toda em um só projeto. O relato é a pista; o texto conta o fato
 //   com o que os resultados e as fotos mostram, sem repetir as palavras dele.
@@ -223,7 +224,7 @@ export const capitulos: Capitulo[] = [
         ano: "2013",
         titulo: "O monstro de 5 metros",
         texto:
-          "A Leviatã levou um avião de 5 metros à competição. Ele não validou nenhum voo de classificação, e mesmo assim a equipe terminou em 2º lugar, com o melhor projeto e a melhor apresentação.",
+          "A Leviatã levou um avião de 5 metros de envergadura à competição. Ele não validou nenhum voo de classificação, e mesmo assim a equipe terminou em 2º lugar, com o melhor projeto e a melhor apresentação.",
         citacao: {
           texto: "O desafio era carregar alguns litros de água, nós queríamos carregar uma caixa d'água!",
           fonte: "blog da equipe, 2013",
@@ -287,7 +288,7 @@ export const capitulos: Capitulo[] = [
         ano: "2017",
         titulo: "A asa que deu flutter",
         texto:
-          "A asa voadora de 2017 tinha oito motores elétricos e ficou conhecida pelo flutter. O projeto levou o prêmio de Melhor Projeto, e a Leviatã terminou em 4º lugar. No mesmo ano, a Montenegro voltou à classe Regular.",
+          "A asa voadora de 2017 tinha 6 metros de envergadura (1 metro a mais que o avião de 2013) e foi uma das maiores aeronaves da história da competição. Tinha oito motores elétricos e ficou conhecida pelo flutter. O projeto levou o prêmio de Melhor Projeto, e a Leviatã terminou em 4º lugar. No mesmo ano, a Montenegro voltou à classe Regular.",
         foto: {
           src: fotoAsaVoadora2017,
           alt: "Asa voadora azul, com as pontas amarelas, atravessada na cabeceira de uma pista",

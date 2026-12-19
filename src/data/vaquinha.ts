@@ -42,8 +42,8 @@ const assunto = "Comprovante de doação: Rumo ao mundial";
 const mensagem = [
   "Olá! Segue em anexo o comprovante da minha doação para a campanha Rumo ao mundial.",
   "",
-  "Como quero aparecer no mural (nome ou instituição):",
-  "Turma do ITA (se for ex-aluno):",
+  "Turma do ITA (para o ranking das turmas):",
+  "Como quero aparecer no mural (nome ou instituição; em branco para não aparecer):",
 ].join("\n");
 
 export const comprovante = {
@@ -62,8 +62,10 @@ export type Apoio = {
   turma?: string;
   /** O que o apoio foi, quando não é uma doação pelo Pix. Ex.: "Inscrição da equipe no mundial". */
   detalhe?: string;
-  /** Valor em reais. Opcional: quando existe, aparece ao lado do nome, e o mural vira um balanço. */
+  /** Valor do apoio. Opcional: quando existe, aparece ao lado do nome, e o mural vira um balanço. */
   valor?: number;
+  /** Moeda do valor. Sem ela, vale reais. */
+  moeda?: "BRL" | "USD";
 };
 
 /**
@@ -73,7 +75,9 @@ export type Apoio = {
  *   { nome: "Empresa X", grupo: "Instituições", valor: 2000 },
  */
 export const mural: Apoio[] = [
-  { nome: "ITAEx", grupo: "Instituições", detalhe: "Inscrição da equipe no mundial" },
+  // US$ 1.850, o valor da inscrição, confirmado pelo Gilvan em 19/12/2026. Quando chegar o
+  // comprovante com a cotação do dia, dá para trocar pelo valor em reais.
+  { nome: "ITAEx", grupo: "Instituições", detalhe: "Inscrição da equipe no mundial", valor: 1850, moeda: "USD" },
 ];
 
 /**
@@ -82,3 +86,19 @@ export const mural: Apoio[] = [
  * Exemplo: { quantos: 12, valor: 3450 }
  */
 export const anonimos: { quantos?: number; valor?: number } | null = null;
+
+/**
+ * Ranking das turmas: a turma do ITA que mais doar batiza o avião (ideia do grupo dos ex-alunos,
+ * 19/12/2026). A ITAEx não informa quem doou; quem quer contar para a turma manda o comprovante
+ * com a turma, a equipe confere um por um e soma aqui.
+ */
+export const ranking = {
+  /** Data da última soma, no formato "AAAA-MM-DD". `null` esconde a data. */
+  atualizadoEm: null as string | null,
+
+  /**
+   * Uma linha por turma, em qualquer ordem: a página ordena pelo valor, em reais.
+   * Exemplo: { turma: "T98", valor: 1500, doadores: 4 },
+   */
+  turmas: [] as { turma: string; valor: number; doadores?: number }[],
+};
