@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import "./tema/globals.css";
-import NavBar from "@/components/NavBar";
-import Footer from "@/components/Footer";
-
+import { enderecoDoSite } from "@/lib/site";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(enderecoDoSite),
   title: "AeroDesign ITA",
   description: "Equipe de aerodesign do ITA",
 };
@@ -16,11 +15,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <body>
-        <NavBar/>
-        {children}
-        <Footer/>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

@@ -171,6 +171,31 @@
     transition: font-size 0.01s ease-in;
 }
 
+/* Aba da campanha: pílula amarela para se destacar das outras. */
+.bottomNavDestaque{
+    display: flex;
+    font-family: var(--text-font);
+    font-size: 2vw;
+    font-weight: bold;
+    color: var(--primary-blue);
+    background-color: var(--primary-yellow);
+    border-radius: 4vw;
+    padding: 0.3vw 1.2vw;
+    line-height: 1.3;
+    text-align: center;
+    align-items: center;
+    align-self: center;
+    margin-left: auto;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.bottomNavDestaque:hover{
+    background-color: var(--primary-white);
+    transform: scale(1.07);
+}
+
 .bottom{
     animation: fadeIn3 1s ease 1.5s backwards;
 }

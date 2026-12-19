@@ -71,18 +71,6 @@
     opacity: 0.2;
 }
 
-.copyright{
-    grid-area: copyright;
-    font-size: 1.3vw;
-    color: #fff;
-    font-family: var(--text-font);
-    font-weight: 400;
-    display: flex;
-    justify-content: start;
-    gap: 1vw;
-    align-items: center;
-}
-
 .developer{
     grid-area: developer;
     font-size: 1vw;

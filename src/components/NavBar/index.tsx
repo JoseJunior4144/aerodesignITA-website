@@ -50,6 +50,7 @@ export default function NavBar() {
                     <Link href='/patrocinio' className={`${pathname === '/patrocinio' ? styles.bottomNavIconsActual : styles.bottomNavIcons}`}>Apoio/Patrocínio</Link>
                     <Link href='/blog' className={`${pathname === '/blog' ? styles.bottomNavIconsActual : styles.bottomNavIcons}`}>Blog</Link>
                     <Link href='/contato' className={`${pathname === '/contato' ? styles.bottomNavIconsActual : styles.bottomNavIcons}`}>Contato</Link>
+                    <Link href='/vaquinha' className={styles.bottomNavDestaque}>Vaquinha</Link>
                 </div>
             </div>
         </nav>

@@ -1,0 +1,884 @@
+/* Página da vaquinha. Cores e fontes vêm da identidade do AerodesignITA
+   (Manual de Marketing): azul, amarelo, fundo branco, Oswald e Arimo.
+   Medidas em px, rem e clamp, pensadas primeiro para o celular. */
+
+.pagina {
+  color-scheme: light;
+
+  --azul: #2d328f;
+  --amarelo: #ffe300;
+  --amarelo-queimado: #f2bc0e;
+  --linha: #e2e4f0;
+  --texto-suave: #5b5fa8;
+  --fundo-suave: #f6f7fc;
+
+  --texto: var(--fonte-texto), Arial, "Liberation Sans", sans-serif;
+  --titulo: var(--fonte-titulo), "DejaVu Sans Condensed", "Arial Narrow", sans-serif;
+
+  background: #fff;
+  color: var(--azul);
+  font: 400 16px/1.55 var(--texto);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* "Quero doar" desce deslizando até o Pix, em vez de pular. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.pagina) {
+    scroll-behavior: smooth;
+  }
+}
+
+.pagina *,
+.pagina *::before,
+.pagina *::after {
+  box-sizing: border-box;
+}
+
+/* :where mantém a especificidade baixa, para as classes abaixo poderem dar margem. */
+.pagina :where(p) {
+  margin: 0;
+}
+
+.pagina img {
+  max-width: 100%;
+}
+
+.pagina :focus-visible {
+  outline: 3px solid var(--amarelo-queimado);
+  outline-offset: 3px;
+}
+
+.miolo {
+  width: min(100% - 40px, 1080px);
+  margin-inline: auto;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.filete {
+  height: 10px;
+  background: var(--azul);
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 14px;
+}
+
+.topoLogo {
+  display: block;
+  width: auto;
+  height: 40px;
+}
+
+.topoLink {
+  color: var(--azul);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+
+/* ---------- Botões ---------- */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 22px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font: 600 1.05rem/1.2 var(--titulo);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.botao svg {
+  flex: none;
+}
+
+.botaoAmarelo {
+  background: var(--amarelo);
+  color: var(--azul);
+}
+
+.botaoContornoClaro {
+  background: transparent;
+  border-color: #fff;
+  color: #fff;
+}
+
+.botaoAzul {
+  background: var(--azul);
+  color: #fff;
+}
+
+.botaoContorno {
+  background: #fff;
+  border-color: var(--azul);
+  color: var(--azul);
+}
+
+.botaoLargo {
+  width: 100%;
+}
+
+/* Só onde existe mouse: no toque o :hover fica preso depois do clique. */
+@media (hover: hover) {
+  .botaoAmarelo:hover {
+    background: #fff;
+  }
+
+  .botaoContornoClaro:hover {
+    background: #fff;
+    color: var(--azul);
+  }
+
+  .botaoAzul:hover {
+    background: #23286f;
+  }
+
+  .botaoContorno:hover {
+    background: var(--fundo-suave);
+  }
+}
+
+.botao[data-estado="copiado"] {
+  background: var(--amarelo);
+  border-color: var(--amarelo);
+  color: var(--azul);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .botao {
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* No celular os dois botões dividem a mesma linha, para o progresso subir na tela. */
+.acoes .botao {
+  flex: 1 1 auto;
+  padding-inline: 16px;
+}
+
+/* ---------- Abertura ---------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: 28px 40px;
+  background: var(--azul);
+  color: #fff;
+}
+
+.heroDiagonal {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(70vw, 760px);
+  height: 460px;
+  background: #fff;
+  opacity: 0.06;
+  clip-path: polygon(45% 0, 100% 0, 100% 100%, 0 100%);
+  /* some aos poucos para baixo, sem deixar uma borda reta atrás do bilhete */
+  -webkit-mask-image: linear-gradient(#000 35%, transparent);
+  mask-image: linear-gradient(#000 35%, transparent);
+  pointer-events: none;
+}
+
+.heroGrade {
+  position: relative;
+  display: grid;
+  gap: 28px;
+}
+
+.selo {
+  display: inline-block;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--amarelo);
+  color: var(--azul);
+  font: 600 0.85rem/1.2 var(--titulo);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.heroTitulo {
+  margin: 16px 0 0;
+  font: 700 clamp(2.6rem, 11vw, 4.4rem) / 1.03 var(--titulo);
+  text-transform: uppercase;
+}
+
+.heroTitulo span {
+  display: block;
+  color: var(--amarelo);
+}
+
+.heroTexto {
+  max-width: 34em;
+  margin-top: 16px;
+  font-size: clamp(1.05rem, 2.6vw, 1.2rem);
+}
+
+/* Toda foto senta sobre uma sombra amarela chapada, deslocada para baixo e para a direita. */
+.foto {
+  position: relative;
+  margin: 0 14px 14px 0;
+}
+
+.foto::before {
+  content: "";
+  position: absolute;
+  inset: 14px -14px -14px 14px;
+  background: var(--amarelo);
+}
+
+.foto img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.heroFoto {
+  margin-top: 32px;
+}
+
+/* ---------- Cartão de embarque com o progresso ---------- */
+
+.bilhete {
+  position: relative;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--azul);
+}
+
+.bilhetePrincipal {
+  padding: 22px 22px 20px;
+}
+
+.rotulo {
+  color: var(--texto-suave);
+  font: 600 0.8rem/1.2 var(--titulo);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.progressoTopo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.porcento {
+  font: 700 1.9rem/1 var(--titulo);
+}
+
+.bilheteValor {
+  margin-top: 6px;
+  font: 700 clamp(2.3rem, 12vw, 3.4rem) / 1.05 var(--titulo);
+  white-space: nowrap;
+}
+
+.bilheteMeta {
+  margin-top: 2px;
+  font-size: 1.05rem;
+}
+
+/* A barra é a rota: sai de SJK, chega em LAL, e o avião marca onde a arrecadação está. */
+.rota {
+  margin-top: 18px;
+}
+
+.barra {
+  position: relative;
+  height: 28px;
+  margin-block: 7px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--azul);
+}
+
+.barraCheia {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--amarelo);
+}
+
+.barraAviao {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 3px solid var(--azul);
+  border-radius: 50%;
+  background: var(--amarelo);
+  color: var(--azul);
+  transform: translate(-50%, -50%);
+}
+
+.rotaPontas {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.rotaPontas p:last-child {
+  text-align: right;
+}
+
+.rotaPontas strong {
+  display: block;
+  color: var(--azul);
+  font: 600 1.05rem/1.2 var(--titulo);
+  letter-spacing: 0.08em;
+}
+
+.parcial {
+  margin-top: 14px;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.parcial strong {
+  color: var(--azul);
+}
+
+.proxima {
+  margin-top: 2px;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+/* Linha picotada com os dois recortes na borda do bilhete. */
+.picote {
+  position: relative;
+  margin-inline: 18px;
+  border-top: 3px dashed var(--linha);
+}
+
+.picote::before,
+.picote::after {
+  content: "";
+  position: absolute;
+  top: -14px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--azul);
+}
+
+.picote::before {
+  left: -31px;
+}
+
+.picote::after {
+  right: -31px;
+}
+
+.canhoto {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 22px 18px;
+}
+
+.canhotoIcone {
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.canhotoTexto {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  color: var(--texto-suave);
+  font: 500 0.8rem/1.3 var(--titulo);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.canhotoTexto strong {
+  color: var(--azul);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.codigoDeBarras {
+  flex: none;
+  width: 64px;
+  height: 40px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--azul) 0 2px,
+    transparent 2px 4px,
+    var(--azul) 4px 7px,
+    transparent 7px 9px,
+    var(--azul) 9px 10px,
+    transparent 10px 13px,
+    var(--azul) 13px 17px,
+    transparent 17px 19px
+  );
+}
+
+/* ---------- Seções ---------- */
+
+.secao {
+  padding-top: 56px;
+  scroll-margin-top: 8px;
+}
+
+.secaoTitulo {
+  margin: 0;
+  color: var(--azul);
+  font: 700 clamp(1.8rem, 6.5vw, 2.4rem) / 1.1 var(--titulo);
+  text-transform: uppercase;
+}
+
+.regua {
+  width: 96px;
+  height: 6px;
+  margin: 14px 0 22px;
+  background: var(--amarelo);
+}
+
+.secaoTexto {
+  max-width: 38em;
+  margin-bottom: 20px;
+  font-size: 1.08rem;
+}
+
+.cartao {
+  padding: 22px;
+  border: 2px solid var(--linha);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.cartaoTexto {
+  margin: 8px 0 16px;
+}
+
+.cartaoTexto:last-child {
+  margin-bottom: 0;
+}
+
+.cartaoTexto a {
+  color: var(--azul);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.cartaoDica {
+  margin-top: 12px;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+/* ---------- Pix ---------- */
+
+.pixGrade,
+.pixColuna {
+  display: grid;
+  gap: 20px;
+}
+
+.chave {
+  margin: 6px 0 16px;
+  font: 700 clamp(1.05rem, 4.6vw, 1.5rem) / 1.3 var(--texto);
+  -webkit-user-select: all;
+  user-select: all;
+}
+
+.qr {
+  text-align: center;
+}
+
+.qrCodigo {
+  width: min(100%, 240px);
+  margin: 12px auto;
+}
+
+.qrCodigo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.qrLegenda {
+  margin-bottom: 16px;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.nota {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--fundo-suave);
+  font-size: 0.95rem;
+}
+
+.notaLogo {
+  flex: none;
+  width: auto;
+  height: 28px;
+  margin-top: 2px;
+}
+
+/* ---------- Quem embarca ---------- */
+
+.embarcaGrade {
+  display: grid;
+  gap: 28px;
+}
+
+.colocacao {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.colocacaoNumero {
+  font: 700 clamp(4.5rem, 20vw, 6.5rem) / 0.95 var(--titulo);
+}
+
+.colocacaoTexto {
+  display: grid;
+  gap: 6px;
+  padding-left: 18px;
+  border-left: 4px solid var(--amarelo);
+}
+
+.colocacaoTexto strong {
+  font: 600 clamp(1.5rem, 6vw, 2rem) / 1.1 var(--titulo);
+  text-transform: uppercase;
+}
+
+.colocacaoTexto span {
+  color: var(--texto-suave);
+  font: 500 0.85rem/1.3 var(--titulo);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.figura {
+  margin: 0;
+}
+
+.figura figcaption {
+  margin-top: 22px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+/* ---------- A rota até o mundial ---------- */
+
+.marcos {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.marco {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 16px;
+  padding-bottom: 28px;
+}
+
+.marco:last-child {
+  padding-bottom: 0;
+}
+
+/* trilho que liga um marco ao seguinte */
+.marco:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 56px;
+  bottom: 0;
+  left: 26px;
+  width: 4px;
+  background: var(--linha);
+}
+
+.marcoNo {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 3px solid var(--azul);
+  border-radius: 50%;
+  background: var(--azul);
+  color: #fff;
+}
+
+.marco[data-estado="agora"] .marcoNo {
+  background: var(--amarelo);
+  color: var(--azul);
+}
+
+.marcoTitulo {
+  margin: 4px 0;
+  font: 600 1.35rem/1.15 var(--titulo);
+  text-transform: uppercase;
+}
+
+/* ---------- Custo da viagem ---------- */
+
+.destinos {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.destinos li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 2px solid var(--linha);
+  border-radius: 14px;
+  font: 600 1.15rem/1.2 var(--titulo);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.destinoIcone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--azul);
+  color: #fff;
+}
+
+.avisos {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* ---------- Quem já embarcou ---------- */
+
+.doadores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doadores li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border: 2px solid var(--linha);
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.turma {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--amarelo-queimado);
+  color: var(--azul);
+  font: 600 0.8rem/1.3 var(--titulo);
+  letter-spacing: 0.06em;
+}
+
+/* ---------- Fecho e rodapé ---------- */
+
+.fecho {
+  margin-top: 64px;
+  padding-block: 48px 32px;
+  background: var(--azul);
+  color: #fff;
+}
+
+.fechoTitulo {
+  margin: 0;
+  font: 700 clamp(1.8rem, 7vw, 2.6rem) / 1.1 var(--titulo);
+  text-transform: uppercase;
+}
+
+.fechoTitulo span {
+  color: var(--amarelo);
+}
+
+.fechoTexto {
+  max-width: 34em;
+  margin-top: 14px;
+  font-size: 1.08rem;
+}
+
+.fechoObrigado {
+  margin-top: 28px;
+  font-weight: 700;
+}
+
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 0.95rem;
+}
+
+.rodapeLogo {
+  display: block;
+  width: auto;
+  height: 36px;
+}
+
+.rodape a {
+  color: #fff;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Telas largas ---------- */
+
+@media (min-width: 760px) {
+  .acoes .botao {
+    flex: 0 1 auto;
+    padding-inline: 22px;
+  }
+
+  .destinos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .avisos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .nota {
+    flex-direction: row;
+    gap: 14px;
+  }
+
+  /* linha do tempo deitada, com o trilho passando pelos três marcos */
+  .marcos {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .marco {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding-bottom: 0;
+  }
+
+  .marco:not(:last-child)::before {
+    top: 26px;
+    right: -28px;
+    bottom: auto;
+    left: 56px;
+    width: auto;
+    height: 4px;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    padding-block: 52px 60px;
+  }
+
+  .heroGrade {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 56px;
+  }
+
+  .bilhetePrincipal {
+    padding: 28px 30px 24px;
+  }
+
+  .picote {
+    margin-inline: 24px;
+  }
+
+  .picote::before {
+    left: -37px;
+  }
+
+  .picote::after {
+    right: -37px;
+  }
+
+  .canhoto {
+    padding: 18px 30px 22px;
+  }
+
+  .codigoDeBarras {
+    width: 96px;
+  }
+
+  /* foto da equipe em faixa larga abaixo do título e do cartão */
+  .heroFoto {
+    margin-top: 48px;
+  }
+
+  .heroFoto img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .secao {
+    padding-top: 72px;
+  }
+
+  .pixGrade {
+    grid-template-columns: 1.3fr 0.7fr;
+    align-items: start;
+    gap: 28px;
+  }
+
+  .embarcaGrade {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 56px;
+  }
+}

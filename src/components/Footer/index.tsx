@@ -20,7 +20,6 @@ export default function Footer() {
                 <Link href="/contato" style={{textDecoration:'none', color:'white'}}>Entre em contato</Link>
                 <div className={styles.contactInfo}>
                     <div>aerodesign.ita.br@gmail.com</div>
-                    <div>+55 12 9999-9999</div>
                     <div className={styles.contactMedia}>
                         <Link target="_blank" href="https://www.instagram.com/ita_aerodesign/">
                             <Image src="/logos/instagram.png" alt="Instagram" sizes="100vw" width={0} height={0} style={{width:'2.5vw',height:'auto'}}/>
@@ -35,12 +34,6 @@ export default function Footer() {
                 </div>
             </div>
             <div className={styles.line}/>
-            <div className={styles.copyright}>
-                <p> &copy; Copyright 2024 ITA Júnior - Todos os direitos reservados - Feito por ITA Júnior</p>
-                <Link target="_blank" href="https://itajunior.com.br">
-                    <Image src="/logos/itajr.png" alt="ITA Jr." sizes="100vw" width={0} height={0} style={{width:'3vw',height:'auto'}}/>
-                </Link>
-            </div>
             <div className={styles.developer}>
                 <p> Desenvolvido por Gilvan Jr.</p>
             </div>

@@ -34,3 +34,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# material bruto exportado do WordPress antigo: tem dados pessoais e é pesado,
+# e este repositório é público. Fica só no computador de quem está migrando.
+/migracao-wordpress/
