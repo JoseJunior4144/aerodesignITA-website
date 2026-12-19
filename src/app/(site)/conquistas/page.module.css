@@ -1,0 +1,227 @@
+/* Página de conquistas. A abertura, o título de seção e o índice vêm de
+   src/styles/identidade.module.css, e as linhas de resultado, de src/components/Resultados.
+   Aqui ficam o quadro de troféus e menções, o apanhado por categoria e a seção da East. */
+
+/* ---------- Quadro de conquistas ---------- */
+
+.quadro {
+  display: grid;
+  gap: 30px;
+  margin-top: 26px;
+}
+
+/* Duas listas na mesma coluna: o 3º lugar e, embaixo, o 4º e o 5º da Regular. */
+.pilha {
+  display: grid;
+  align-content: start;
+  gap: 26px;
+}
+
+/* O título de cada coluna é a plaquinha de canto de asa: amarela no 1º lugar, azul no resto do
+   pódio e só de contorno nos outros troféus e nas menções. */
+.quadroTitulo {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 7px 17px;
+  border: 2px solid var(--azul);
+  border-radius: var(--asa-pequena);
+  background: var(--azul);
+  color: #fff;
+  font: 700 1.25rem/1.2 var(--titulo);
+}
+
+.quadroTitulo[data-tipo="titulo"] {
+  border-color: var(--amarelo);
+  background: var(--amarelo);
+  box-shadow: 4px 4px 0 var(--laranja);
+  color: var(--azul);
+}
+
+.quadroTitulo[data-tipo="trofeu"] {
+  background: #fff;
+  color: var(--azul);
+}
+
+.quadroLista {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quadroLista li {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  gap: 10px;
+  align-items: baseline;
+  line-height: 1.4;
+}
+
+/* O ano leva à página dele: o traço amarelo embaixo avisa. */
+.quadroLista a {
+  color: inherit;
+  font: 700 1.1rem/1.4 var(--titulo);
+  text-decoration: underline;
+  text-decoration-color: var(--amarelo-queimado);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+/* Menções honrosas: uma tabelinha. O nome da menção abre o bloco; embaixo, uma linha por
+   categoria, com os anos. */
+.mencoes {
+  width: 100%;
+  border-bottom: 2px solid var(--linha);
+  border-collapse: collapse;
+}
+
+/* O título da tabela já está na plaquinha de cima; a legenda fica só para leitor de tela. */
+.mencoes caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.mencoes tbody {
+  border-top: 2px solid var(--linha);
+}
+
+.mencoes th {
+  padding: 9px 0 2px;
+  font: 700 1.02rem/1.35 var(--titulo);
+  text-align: left;
+}
+
+.mencoes td {
+  padding: 2px 0;
+  line-height: 1.4;
+  vertical-align: baseline;
+}
+
+.mencoes td:first-child {
+  width: 5.6rem;
+  color: var(--texto-suave);
+  font: 600 0.9rem/1.4 var(--titulo);
+}
+
+.mencoes td:last-child {
+  font-weight: 600;
+}
+
+.mencoes tbody tr:last-child td {
+  padding-bottom: 9px;
+}
+
+/* ---------- Por categoria ---------- */
+
+.categorias {
+  display: grid;
+  gap: 34px;
+  margin-top: 26px;
+}
+
+/* Cada categoria abre com um traço azul em cima, sem caixa em volta. */
+.categoria {
+  padding-top: 16px;
+  border-top: 4px solid var(--azul);
+}
+
+.categoriaNome {
+  margin: 0;
+  font: 700 1.3rem/1.25 var(--titulo);
+}
+
+.categoriaTexto {
+  margin-top: 8px;
+}
+
+.ficha {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+
+.ficha div {
+  display: grid;
+  grid-template-columns: 6.6rem 1fr;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.ficha dt {
+  color: var(--texto-suave);
+  font: 600 0.9rem/1.4 var(--titulo);
+}
+
+.ficha dd {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Valor em várias linhas (as menções da categoria): uma por linha. */
+.ficha dd span {
+  display: block;
+}
+
+.ficha dd span + span {
+  margin-top: 4px;
+}
+
+/* ---------- East ---------- */
+
+.quadroDaEast {
+  display: grid;
+  gap: 26px;
+  margin-top: 28px;
+}
+
+.fotoDaEast {
+  max-width: 520px;
+  margin-top: 34px;
+}
+
+.subtitulo {
+  margin: 0;
+  font: 700 1.3rem/1.25 var(--titulo);
+}
+
+/* ---------- Telas largas ---------- */
+
+@media (hover: hover) {
+  .quadroLista a:hover {
+    text-decoration-color: var(--laranja-escuro);
+  }
+}
+
+@media (min-width: 520px) {
+  .quadroDaEast {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 640px) {
+  .quadro {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px 40px;
+  }
+}
+
+@media (min-width: 900px) {
+  .categorias {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+}
+
+@media (min-width: 1000px) {
+  /* 1º, 2º e 3º lugar lado a lado, e as menções honrosas à direita. */
+  .quadro {
+    grid-template-columns: repeat(3, 1fr) 1.3fr;
+    gap: 28px;
+  }
+}

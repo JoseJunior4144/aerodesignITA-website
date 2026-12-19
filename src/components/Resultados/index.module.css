@@ -1,0 +1,134 @@
+/* Linhas de resultado: a tabela completa de /conquistas e os resultados da página de cada ano. */
+
+.anos {
+  display: grid;
+  margin: 14px 0 0;
+  padding: 0;
+  border-top: 2px solid var(--linha);
+  list-style: none;
+}
+
+/* Cada ano é uma linha: o ano à esquerda, as equipes daquele ano à direita. */
+.ano {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr;
+  gap: 4px 14px;
+  padding-block: 12px;
+  border-bottom: 2px solid var(--linha);
+}
+
+.anoNumero {
+  font: 700 1.25rem/1.5 var(--titulo);
+}
+
+/* O ano é um link para a página dele: o traço amarelo embaixo avisa. */
+.anoNumero a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--amarelo-queimado);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+.linhas {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.equipe {
+  display: grid;
+  line-height: 1.35;
+}
+
+.equipe strong {
+  font: 700 1.02rem/1.35 var(--titulo);
+}
+
+.equipe span {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.equipe .mencoes {
+  color: var(--azul);
+  font-weight: 600;
+}
+
+.posicao {
+  flex: none;
+  color: var(--texto-suave);
+  font: 600 0.98rem/1.2 var(--titulo);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Troféu: a colocação vai na plaquinha de canto de asa. O título é amarelo; o 2º e o 3º, azuis;
+   o 4º e o 5º da Regular, só de contorno. */
+.posicao[data-destaque] {
+  padding: 5px 11px;
+  border: 2px solid var(--azul);
+  border-radius: var(--asa-pequena);
+  background: var(--azul);
+  color: #fff;
+}
+
+.posicao[data-destaque="titulo"] {
+  border-color: var(--amarelo);
+  background: var(--amarelo);
+  box-shadow: 3px 3px 0 var(--laranja);
+  color: var(--azul);
+}
+
+.posicao[data-destaque="trofeu"] {
+  background: #fff;
+  color: var(--azul);
+}
+
+@media (hover: hover) {
+  .anoNumero a:hover {
+    text-decoration-color: var(--laranja-escuro);
+  }
+}
+
+@media (min-width: 760px) {
+  .ano {
+    grid-template-columns: 5rem 1fr;
+    padding-block: 14px;
+  }
+
+  .anoNumero {
+    font-size: 1.4rem;
+  }
+}
+
+@media (min-width: 900px) {
+  /* A lista completa em duas colunas: a primeira metade dos anos à esquerda, o resto à direita.
+     Cada ano leva a linha de cima e a de baixo, sobrepostas à do vizinho, para que as duas
+     colunas comecem e terminem com linha. */
+  .anos[data-colunas="duas"] {
+    display: block;
+    column-count: 2;
+    column-gap: 56px;
+    border-top: 0;
+  }
+
+  .anos[data-colunas="duas"] .ano {
+    break-inside: avoid;
+    margin-top: -2px;
+    border-top: 2px solid var(--linha);
+  }
+
+  .anos[data-colunas="duas"] .ano:first-child {
+    margin-top: 0;
+  }
+}

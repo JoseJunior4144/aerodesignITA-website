@@ -1,0 +1,180 @@
+/* Página de patrocínio. A abertura, os títulos e os botões vêm de
+   src/styles/identidade.module.css, e os logos, de src/components/Apoiadores. */
+
+/* ---------- Quem apoia ---------- */
+
+.grupo {
+  margin-top: 34px;
+}
+
+.grupo:first-of-type {
+  margin-top: 6px;
+}
+
+.grupo h3 {
+  margin: 0;
+}
+
+.apoiadores {
+  display: grid;
+  margin: 10px 0 0;
+  padding: 0;
+  border-top: 2px solid var(--linha);
+  list-style: none;
+}
+
+/* Cada apoiador é uma linha: o logo de um lado e, do outro, o nome, o que o apoio é e o site. */
+.apoiador {
+  display: grid;
+  gap: 16px;
+  padding-block: 22px;
+  border-bottom: 2px solid var(--linha);
+  scroll-margin-top: 16px;
+}
+
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+.logos a,
+.logos span {
+  display: block;
+}
+
+.logo {
+  display: block;
+  width: auto;
+  max-width: 200px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.logo[data-comprido] {
+  max-width: 170px;
+}
+
+/* A patrocinadora principal aparece com o logo maior e a plaquinha amarela. */
+.apoiador[data-principal] .logo {
+  max-width: 260px;
+  height: 72px;
+}
+
+.principal {
+  justify-self: start;
+  margin-bottom: 4px;
+  padding: 5px 13px;
+  border-radius: var(--asa-pequena);
+  background: var(--amarelo);
+  box-shadow: 3px 3px 0 var(--laranja);
+  color: var(--azul);
+  font: 700 0.95rem/1.2 var(--titulo);
+}
+
+.sobre {
+  display: grid;
+  gap: 6px;
+}
+
+.nome {
+  margin: 0;
+  font: 700 1.2rem/1.25 var(--titulo);
+}
+
+.sites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.sites a {
+  padding-block: 4px;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--amarelo-queimado);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .logos a:hover {
+    transform: scale(1.04);
+  }
+
+  .sites a:hover {
+    text-decoration-color: var(--laranja-escuro);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logos a {
+    transition: transform 0.2s ease;
+  }
+}
+
+/* ---------- Como apoiar ---------- */
+
+.formas {
+  display: grid;
+  gap: 34px;
+  margin-top: 6px;
+}
+
+/* Cada forma de apoiar abre com um traço azul em cima, sem caixa em volta. */
+.forma {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 4px solid var(--azul);
+}
+
+.formaTitulo {
+  margin: 0;
+  font: 700 1.3rem/1.25 var(--titulo);
+}
+
+.acao {
+  justify-self: start;
+  margin-top: 4px;
+}
+
+.email {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--amarelo-queimado);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 760px) {
+  /* Em tela larga o logo fica em uma coluna fixa, à esquerda do texto. */
+  .apoiador {
+    grid-template-columns: 280px 1fr;
+    align-items: center;
+    gap: 44px;
+    padding-block: 28px;
+  }
+
+  .logo {
+    height: 54px;
+  }
+
+  .apoiador[data-principal] .logo {
+    height: 84px;
+  }
+
+  .sobre {
+    max-width: 40em;
+  }
+
+  .formas {
+    grid-template-columns: 1fr 1fr;
+    gap: 44px 56px;
+  }
+}

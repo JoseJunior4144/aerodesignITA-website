@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { apoio } from "@/data/apoiadores";
+import Apoiadores from "@/components/Apoiadores";
 import { podiosEast, podiosNacionais, titulosNacionais, type Resultado } from "@/data/resultados";
 import { campanha } from "@/data/vaquinha";
 import id from "@/styles/identidade.module.css";
@@ -66,10 +66,10 @@ export default function Home() {
     <main>
       {/* Abertura do site de 2024: o fundo amarelo e o título são os originais. O texto de
           boas-vindas é o original com um ajuste, combinado com o Gilvan em 19/12/2026. */}
-      <section className={styles.abertura}>
+      <section className={id.abertura}>
         <div className={id.miolo}>
-          <h1 className={styles.aberturaTitulo}>Explorando os céus com a AeroDesign ITA</h1>
-          <p className={styles.aberturaTexto}>
+          <h1 className={id.aberturaTitulo}>Explorando os céus com a AeroDesign ITA</h1>
+          <p className={id.aberturaTexto}>
             Bem-vindos à Aero! Somos uma equipe de estudantes de engenharia do ITA, apaixonados por projetar,
             construir e voar aviões. Nossa jornada é de inovação, trabalho em equipe e pura determinação. Voe
             conosco!
@@ -90,7 +90,7 @@ export default function Home() {
         <h2 className={id.secaoTitulo}>Vice-campeã brasileira em 2026</h2>
         <div className={id.regua} />
 
-        <div className={styles.duasColunas}>
+        <div className={id.duasColunas}>
           <div>
             <p className={id.secaoTexto}>
               Nossa história na SAE Brasil AeroDesign começa em 2000. Desde então, a cada ano projetamos,
@@ -140,7 +140,7 @@ export default function Home() {
           ))}
         </ul>
 
-        <div className={styles.duasColunas}>
+        <div className={id.duasColunas}>
           <div>
             <p className={id.secaoTexto}>
               Os títulos brasileiros vieram em {anosDe(titulosRegular)}, na classe Regular, e em{" "}
@@ -150,6 +150,14 @@ export default function Home() {
               Nos Estados Unidos, na SAE Aero Design East, a equipe foi vice-campeã em {anosDe(segundosEast)} e
               ficou em 3º lugar em {anosDe(terceirosEast)}.
             </p>
+            <div className={id.acoes}>
+              <Link href="/historia" className={`${id.botao} ${id.botaoAzul}`}>
+                Conheça a nossa história
+              </Link>
+              <Link href="/conquistas" className={`${id.botao} ${id.botaoAmarelo}`}>
+                Ver as conquistas
+              </Link>
+            </div>
           </div>
 
           <figure className={id.figura}>
@@ -191,28 +199,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={`${id.miolo} ${id.secao} ${id.secaoFinal} ${styles.apoio}`}>
-        <h2 className={styles.apoioTitulo}>Quem apoia a nossa missão</h2>
-
-        {apoio.map((grupo) => (
-          <div key={grupo.titulo} className={styles.apoioGrupo}>
-            <h3 className={id.rotulo}>{grupo.titulo}</h3>
-            <ul className={styles.apoioLista}>
-              {grupo.apoiadores.map((apoiador) => (
-                <li key={apoiador.nome}>
-                  <Image
-                    src={apoiador.logo}
-                    alt={apoiador.nome}
-                    sizes="260px"
-                    className={styles.apoioLogo}
-                    data-destaque={apoiador.destaque ? "sim" : undefined}
-                    data-comprido={apoiador.comprido ? "sim" : undefined}
-                  />
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+      <section className={`${id.miolo} ${id.secao} ${id.secaoFinal}`}>
+        <Apoiadores titulo="Quem apoia a nossa missão" />
       </section>
     </main>
   );

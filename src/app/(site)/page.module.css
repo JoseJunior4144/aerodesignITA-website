@@ -3,40 +3,8 @@
 
 /* ---------- Abertura ---------- */
 
-/* O fundo amarelo queimado e o texto branco e centrado do site de 2024. Branco sobre este
-   amarelo tem pouco contraste: a sombra macia, num tom escuro do próprio amarelo, firma o
-   contorno das letras sem mudar a cara da abertura. */
-.abertura {
-  padding-block: clamp(30px, 5vw, 60px) clamp(40px, 6vw, 76px);
-  background: var(--amarelo-queimado);
-  color: #fff;
-  text-align: center;
-}
-
-.aberturaTitulo {
-  max-width: 15em;
-  margin: 0 auto;
-  font: 700 clamp(2.1rem, 5.6vw, 4.4rem) / 1.15 var(--titulo);
-  text-shadow: 0 2px 10px rgba(130, 84, 0, 0.4);
-}
-
-.aberturaTexto {
-  max-width: 40em;
-  margin: 16px auto 0;
-  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
-  font-weight: 600;
-  text-shadow: 0 1px 4px rgba(130, 84, 0, 0.5);
-}
-
 .aberturaFoto {
   margin-top: clamp(34px, 5vw, 64px);
-}
-
-/* ---------- Texto ao lado da foto ---------- */
-
-.duasColunas {
-  display: grid;
-  gap: 26px;
 }
 
 /* ---------- Títulos e pódios ---------- */
@@ -128,55 +96,6 @@
   font: 700 1.5rem/1.2 var(--titulo);
 }
 
-/* ---------- Quem apoia ---------- */
-
-/* Os logos soltos sobre o branco, centrados, como no site de 2024. */
-.apoio {
-  text-align: center;
-}
-
-.apoioTitulo {
-  margin: 0;
-  font: 500 clamp(1.25rem, 2.6vw, 1.6rem) / 1.3 var(--titulo);
-}
-
-.apoioGrupo {
-  margin-top: 30px;
-}
-
-.apoioGrupo h3 {
-  margin: 0;
-}
-
-.apoioLista {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 26px 36px;
-  margin: 16px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Altura igual para todos; o logo comprido encolhe para caber na largura, sem distorcer. */
-.apoioLogo {
-  display: block;
-  width: auto;
-  max-width: 190px;
-  height: 44px;
-  object-fit: contain;
-}
-
-.apoioLogo[data-destaque] {
-  max-width: 230px;
-  height: 60px;
-}
-
-.apoioLogo[data-comprido] {
-  max-width: 170px;
-}
-
 /* ---------- Telas largas ---------- */
 
 @media (min-width: 760px) {
@@ -192,24 +111,6 @@
     gap: 6px;
     padding: 20px 24px 22px;
   }
-
-  .apoioLista {
-    gap: 30px 64px;
-  }
-
-  .apoioLogo {
-    max-width: 250px;
-    height: 58px;
-  }
-
-  .apoioLogo[data-destaque] {
-    max-width: 300px;
-    height: 78px;
-  }
-
-  .apoioLogo[data-comprido] {
-    max-width: 210px;
-  }
 }
 
 @media (min-width: 900px) {
@@ -218,12 +119,6 @@
     aspect-ratio: 2 / 1;
     object-fit: cover;
     object-position: 50% 62%;
-  }
-
-  .duasColunas {
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-    gap: 56px;
   }
 
   .faixa {

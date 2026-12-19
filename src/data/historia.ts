@@ -1,0 +1,371 @@
+import type { StaticImageData } from "next/image";
+import foto2000 from "../../public/anos/2000.jpg";
+import foto2004 from "../../public/anos/2004-aberta.jpg";
+import foto2007 from "../../public/anos/2007-regular.jpg";
+import foto2008 from "../../public/anos/2008-regular.jpg";
+import fotoAsaVoadora2009 from "../../public/anos/2009-asa-voadora.jpg";
+import foto2014Premiacao from "../../public/anos/2014-premiacao.jpg";
+import fotoMontenegro2017 from "../../public/anos/2017-montenegro-equipe.jpg";
+import fotoAsaVoadora2018 from "../../public/anos/2018-leviata-asa-voadora.jpg";
+import fotoPremiacao2019 from "../../public/anos/2019-premiacao.jpg";
+import foto2014Voo from "../../public/anos/2014-voo.jpg";
+import fotoEast2016 from "../../public/anos/2016-east-equipe.jpg";
+import fotoEast2022 from "../../public/east/east2022.jpeg";
+import fotoAeroLovers from "../../public/historia/aerolovers-2001.jpg";
+import fotoEast2012 from "../../public/historia/east-2012.jpg";
+import fotoHerdeiros from "../../public/historia/herdeiros-2002.jpg";
+import fotoLeviata2010 from "../../public/historia/leviata-2010.jpg";
+import fotoLeviata2013 from "../../public/historia/leviata-2013.jpg";
+import fotoLeviata2015 from "../../public/historia/leviata-2015.jpg";
+import foto15Bis from "../../public/historia/quinze-bis-2003.jpg";
+import fotoTiamat from "../../public/historia/tiamat-2016.jpg";
+import fotoEquipe2026 from "../../public/vaquinha/equipe-2026.jpg";
+import fotoVoo2026 from "../../public/vaquinha/voo-2026.jpg";
+
+// A história da equipe (página /historia): a linha do tempo, contada pelos momentos de cada fase.
+// As conquistas (pódios, menções, categorias e a tabela completa) ficam na página /conquistas.
+//
+// De onde vem cada coisa:
+// - As colocações e as menções são as de src/data/resultados.ts, conferidas nos arquivos oficiais.
+// - Os fatos de bastidor e as frases entre aspas vêm do site antigo da equipe (WordPress, 2011 a
+//   2018): a página "Histórico", os posts "Resgate Histórico" #1 a #3 e os posts de cada temporada.
+//   As frases estão como foram publicadas; a fonte de cada uma diz o ano do post.
+// - Onde o site antigo e o arquivo oficial divergiam, vale o oficial. Exemplo: o site antigo dava
+//   2001 como o ano do primeiro título; a classificação oficial de 2000 já traz o ITA em 1º.
+// - Vêm do relato do Gilvan, de 19/12/2026: a asa de 2017 que deu flutter, a asa voadora de 2009
+//   como a primeira da equipe, os aviões de 2020 e 2021 projetados à distância e a volta da asa
+//   voadora em 2025, com a equipe toda em um só projeto. O relato é a pista; o texto conta o fato
+//   com o que os resultados e as fotos mostram, sem repetir as palavras dele.
+// - A East de um ano se disputa com a vaga conquistada no Brasil no ano anterior. A de 2022 veio
+//   com o vice de 2021: a mesma escola venceu a Regular e a Advanced (classificações oficiais de
+//   2021) e, segundo o Gilvan, só podia ir por uma das classes; foi pela Regular.
+// - Em 2020 e 2021 a competição brasileira foi a "Etapa Competição de Projeto": a classificação
+//   oficial de 2021 só tem notas de relatório e de apresentação, e o comunicado SAEMS008-20
+//   anuncia os vencedores da etapa de projeto de 2020.
+// - Por decisão da equipe (19/12/2026), só os dois integrantes da AeroLovers são citados pelo nome.
+
+export type Foto = { src: StaticImageData; alt: string; legenda: string };
+
+export type Momento = {
+  /** Ano ou anos do momento, como aparecem na página: "2001", "2010 e 2011". */
+  ano: string;
+  titulo: string;
+  texto: string;
+  /** Frase do site antigo da equipe, como foi publicada. */
+  citacao?: { texto: string; fonte: string };
+  foto?: Foto;
+  /** Segunda foto do momento. Quando existe, as duas ficam lado a lado, embaixo do texto. */
+  outraFoto?: Foto;
+};
+
+export type Capitulo = {
+  /** Âncora do capítulo na página: /historia#leviata. */
+  id: string;
+  titulo: string;
+  /** Primeiro e último ano da fase. */
+  inicio: number;
+  fim: number;
+  momentos: Momento[];
+};
+
+export const capitulos: Capitulo[] = [
+  {
+    id: "inicio",
+    titulo: "O início",
+    inicio: 2000,
+    fim: 2005,
+    momentos: [
+      {
+        ano: "2000",
+        titulo: "Estreia com título",
+        texto:
+          "O pessoal da turma 01 leva o ITA ao AeroDesign pela primeira vez. A Aer-2001 vence a classe Regular logo na estreia.",
+        foto: {
+          src: foto2000,
+          alt: "Avião branco sobre uma mesa, com integrantes da equipe ao redor, na inspeção da competição",
+          legenda: "O avião de 2000, na inspeção da competição.",
+        },
+      },
+      {
+        ano: "2001",
+        titulo: "Uma equipe de dois",
+        texto:
+          "A AeroLovers tinha só dois integrantes, o casal de namorados Izabelle Soares e Mateus Frois, e ganhou a competição nacional. Meses antes, a Aer-2001 tinha levado o título de 2000 à SAE Aero Design East, nos Estados Unidos, e voltado vice-campeã.",
+        foto: {
+          src: fotoAeroLovers,
+          alt: "Montagem de duas fotos: os dois integrantes da AeroLovers segurando a asa do avião, e os dois na competição ao lado do avião de número 26",
+          legenda: "Izabelle Soares e Mateus Frois, a AeroLovers de 2001.",
+        },
+      },
+      {
+        ano: "2002",
+        titulo: "Pódio na Flórida",
+        texto:
+          "O título de 2001 vale a vaga na East. Inscrita como Bandeirante, a equipe fica em 3º lugar. No Brasil, a Herdeiros de Prandtl termina em 5º entre cerca de 50 equipes.",
+        foto: {
+          src: fotoHerdeiros,
+          alt: "Avião da Herdeiros de Prandtl na pista, com integrantes da equipe ao lado",
+          legenda: "Herdeiros de Prandtl, em 2002.",
+        },
+      },
+      {
+        ano: "2003",
+        titulo: "A primeira capitã",
+        texto:
+          "A 15-Bis é a primeira equipe do ITA com uma capitã. No mesmo ano a Leviatã estreia na classe Aberta e já sobe ao pódio, em 3º lugar.",
+        foto: {
+          src: foto15Bis,
+          alt: "Equipe 15-Bis reunida na pista ao pôr do sol, com o avião à frente",
+          legenda: "Equipe 15-Bis, em 2003.",
+        },
+      },
+      {
+        ano: "2004",
+        titulo: "O primeiro título da Leviatã",
+        texto: "A Leviatã vence a classe Aberta. Com a vaga, fica em 4º lugar na East de 2005.",
+        foto: {
+          src: foto2004,
+          alt: "Avião branco de cauda azul sobre a grama, junto a um alambrado",
+          legenda: "O avião da Leviatã campeã de 2004.",
+        },
+      },
+    ],
+  },
+  {
+    id: "excelencia",
+    titulo: "Busca por excelência",
+    inicio: 2006,
+    fim: 2009,
+    momentos: [
+      {
+        ano: "2007",
+        titulo: "O melhor projeto da competição",
+        texto:
+          "A Hovergama fica em 7º lugar na classe Regular. A 100 Limites termina longe do pódio, mas leva o prêmio de Melhor Projeto.",
+        citacao: {
+          texto: "A então jovem equipe 100 Limites obteve o melhor projeto de todos os aviões da competição.",
+          fonte: "site da equipe, 2012",
+        },
+        foto: {
+          src: foto2007,
+          alt: "Avião azul-claro com o número 16 sobre a grama",
+          legenda: "O avião nº 16 da 100 Limites, em 2007.",
+        },
+      },
+      {
+        ano: "2008",
+        titulo: "De volta ao pódio",
+        texto: "A 100 Limites conquista o 3º lugar na classe Regular.",
+        foto: {
+          src: foto2008,
+          alt: "Avião vermelho com o número 51 sobre a grama",
+          legenda: "O avião nº 51 da 100 Limites, em 2008.",
+        },
+      },
+      {
+        ano: "2009",
+        titulo: "A primeira asa voadora",
+        texto:
+          "O ITA leva quatro equipes à competição. A 100 Limites aparece com a primeira asa voadora da equipe e recebe as menções de Projeto Inovador e Ousadia. Os voos não saem como esperado, mas a No Limite garante o 3º lugar na classe Micro, que estreava naquele ano.",
+        citacao: {
+          texto: "Com destaque para o projeto da 100 Limites, que levou uma asa voadora para a competição.",
+          fonte: "site da equipe, 2012",
+        },
+        foto: {
+          src: fotoAsaVoadora2009,
+          alt: "Asa voadora verde de pontas amarelas, com o número 43, no chão da área das equipes",
+          legenda: "A asa voadora nº 43 da 100 Limites, em 2009.",
+        },
+      },
+    ],
+  },
+  {
+    id: "leviata",
+    titulo: "A era da Leviatã",
+    inicio: 2010,
+    fim: 2022,
+    momentos: [
+      {
+        ano: "2010 e 2011",
+        titulo: "Bicampeã",
+        texto:
+          "A Leviatã vence a classe Aberta dois anos seguidos, e cada título vale uma ida à East. Na de 2011 fica em 5º lugar, com o 3º melhor relatório de projeto.",
+        foto: {
+          src: fotoLeviata2010,
+          alt: "Equipe do ITA posa em frente às tendas da competição, com um avião grande e laranja no chão à frente",
+          legenda: "Equipe do ITA na SAE Brasil AeroDesign de 2010.",
+        },
+      },
+      {
+        ano: "2012",
+        titulo: "Dessa vez com caneco",
+        texto: "Na East, na Geórgia, a Leviatã fica em 3º lugar na classe Advanced.",
+        citacao: {
+          texto:
+            "A equipe Leviatã retornou ao Brasil na terça-feira da semana passada, dessa vez com troféu de terceiro lugar em mãos, e ele foi mais do que merecido.",
+          fonte: "blog da equipe, 2012",
+        },
+        foto: {
+          src: fotoEast2012,
+          alt: "Equipe Leviatã no gramado, com a bandeira do Brasil e o avião erguido acima das cabeças",
+          legenda: "Leviatã na SAE Aero Design East de 2012.",
+        },
+      },
+      {
+        ano: "2013",
+        titulo: "O monstro de 5 metros",
+        texto:
+          "A Leviatã leva um gigante à competição. O avião não valida nenhum voo de classificação, e mesmo assim a equipe termina em 2º lugar, com o melhor projeto e a melhor apresentação.",
+        citacao: {
+          texto: "O desafio era carregar alguns litros de água, nós queríamos carregar uma caixa d'água!",
+          fonte: "blog da equipe, 2013",
+        },
+        foto: {
+          src: fotoLeviata2013,
+          alt: "Avião grande, vermelho e amarelo, parado na pista",
+          legenda: "O avião da Leviatã de 2013.",
+        },
+      },
+      {
+        ano: "2014",
+        titulo: "Quebra o jejum, voa e emociona",
+        texto:
+          "Regulamento novo, peso vazio limitado a 3 kg. Nos corredores da competição, o apelido era “avião de regular com motorzão”. A Leviatã volta a voar e fica em 3º lugar.",
+        citacao: {
+          texto:
+            "A equipe conseguiu um 3º Lugar, mas o maior prêmio foi a formação de um grupo muito unido, que vai entrar em 2015 com tudo!",
+          fonte: "blog da equipe, 2014",
+        },
+        foto: {
+          src: foto2014Voo,
+          alt: "Avião vermelho e amarelo em voo",
+          legenda: "O avião da Leviatã em voo, em 2014.",
+        },
+        outraFoto: {
+          src: foto2014Premiacao,
+          alt: "Equipe comemora no palco da premiação, com troféus erguidos",
+          legenda: "A equipe na premiação de 2014.",
+        },
+      },
+      {
+        ano: "2015",
+        titulo: "Vitória!",
+        texto:
+          "A Leviatã entra em 2015 com tudo: Melhor Projeto, Maior Acuracidade e Maior Peso Carregado, com 14,1 kg em um avião de 3 kg, e o 1º lugar na classe Advanced.",
+        foto: {
+          src: fotoLeviata2015,
+          alt: "Equipe Leviatã sob o pórtico da SAE Brasil AeroDesign, com o avião no chão à frente",
+          legenda: "Leviatã na SAE Brasil AeroDesign de 2015.",
+        },
+      },
+      {
+        ano: "2016",
+        titulo: "Texas",
+        texto:
+          "Campeã de 2015, a Leviatã representa o Brasil na East, em Fort Worth, entre 72 equipes de 8 países, e termina em 8º lugar entre as 19 da classe Advanced. No Brasil, a Tiamat disputa o torneio de acesso com um biplano laminado em fibra de carbono, algo inédito na equipe.",
+        foto: {
+          src: fotoEast2016,
+          alt: "Equipe posa com o avião erguido em um aeródromo, com um lago ao fundo",
+          legenda: "A Leviatã na SAE Aero Design East de 2016, no Texas.",
+        },
+        outraFoto: {
+          src: fotoTiamat,
+          alt: "Sete integrantes da Tiamat na pista, com o biplano à frente",
+          legenda: "Tiamat nos voos do torneio de acesso, em 2016.",
+        },
+      },
+      {
+        ano: "2017",
+        titulo: "A asa que deu flutter",
+        texto:
+          "Desde 2016 a Leviatã compete com asas voadoras. A de 2017 dá flutter em voo, a vibração da asa que cresce sozinha, e vira história contada na equipe até hoje. O projeto leva o prêmio de Melhor Projeto, e a Leviatã termina em 4º lugar. No mesmo ano a Montenegro volta à classe Regular.",
+        foto: {
+          src: fotoMontenegro2017,
+          alt: "Nove integrantes posam na pista da competição atrás do avião amarelo da Montenegro",
+          legenda: "A Montenegro de volta à competição, em 2017.",
+        },
+      },
+      {
+        ano: "2018",
+        titulo: "Nasce a Bismarck",
+        texto:
+          "A equipe da classe Micro é montada só com quem estava entrando no AeroDesign naquele ano. Disputa o torneio de acesso e estreia na competição em 2019. A Leviatã, de novo com uma asa voadora, fica em 3º lugar.",
+        foto: {
+          src: fotoAsaVoadora2018,
+          alt: "Asa voadora azul e amarela, com a hélice na frente, correndo na pista",
+          legenda: "A asa voadora da Leviatã em voo de teste, em outubro de 2018. Foto: Saulo Zonfrilli.",
+        },
+      },
+      {
+        ano: "2019",
+        titulo: "Três equipes e mais um título",
+        texto:
+          "O ITA vai à competição com três equipes, uma em cada classe. A Leviatã vence a Advanced, com a Melhor Apresentação Oral, e a Bismarck estreia na Micro.",
+        foto: {
+          src: fotoPremiacao2019,
+          alt: "Integrantes das equipes do ITA no palco da premiação, com o troféu à frente e um avião erguido",
+          legenda: "As equipes do ITA na premiação de 2019, com o troféu da Leviatã.",
+        },
+      },
+      {
+        ano: "2020 e 2021",
+        titulo: "East na Flórida e dois vices à distância",
+        texto:
+          "Com a vaga do título, a Leviatã vai à East de 2020, na Flórida, e fica em 7º lugar. Logo depois vem a pandemia. Em 2020 e 2021 a disputa no Brasil é a Competição de Projeto, com relatório e apresentação, e os aviões são projetados à distância. A Leviatã é vice-campeã nos dois anos.",
+      },
+      // 2022 fecha a fase da Leviatã, e não abre a da Regular: pedido do Gilvan em 19/12/2026.
+      {
+        ano: "2022",
+        titulo: "A última temporada da Leviatã",
+        texto:
+          "A campeã da Advanced de 2021 também tinha vencido a Regular e só podia ir à East por uma das classes. Foi pela Regular, e a vaga da Advanced ficou com a vice-campeã, a Leviatã. No Texas, a equipe fica em 9º lugar, com o 3º melhor desempenho de missão. No Brasil, termina em 5º lugar.",
+        foto: {
+          src: fotoEast2022,
+          alt: "Equipe Leviatã com o avião e a bandeira do Brasil, em um gramado à beira de um lago",
+          legenda: "Leviatã na SAE Aero Design East de 2022.",
+        },
+      },
+    ],
+  },
+  {
+    id: "regular",
+    titulo: "De volta à Regular",
+    inicio: 2023,
+    fim: 2026,
+    momentos: [
+      {
+        ano: "2023",
+        titulo: "Recomeço pelo torneio de acesso",
+        texto: "A Montenegro volta a competir e fica em 4º lugar no torneio de acesso.",
+      },
+      {
+        ano: "2024",
+        titulo: "A Montenegro volta à Regular",
+        texto:
+          "Depois de cinco anos sem um avião do ITA na classe Regular, a Montenegro volta e fica em 18º lugar. Na Micro, a Bismarck leva a menção de Menor Volume de Caixa.",
+      },
+      {
+        ano: "2025",
+        titulo: "A volta da asa voadora",
+        texto:
+          "Com a equipe toda em um só projeto, a Montenegro encara de novo o desafio de uma asa voadora e sobe do 18º para o 7º lugar. É o melhor resultado do ITA na classe Regular desde 2008.",
+      },
+      {
+        ano: "2026",
+        titulo: "Vice-campeã, rumo ao mundial",
+        texto:
+          "A Montenegro fica em 2º lugar entre 61 equipes e leva duas menções: Maior Acuracidade e Maior Eficiência Estrutural, a do avião que mais carrega em relação ao próprio peso. É o melhor resultado na classe Regular desde o título de 2001 e vale a vaga na SAE Aero Design East 2027.",
+        foto: {
+          src: fotoEquipe2026,
+          alt: "Equipe AeroDesign ITA na pista da SAE Brasil AeroDesign 2026, com o avião erguido e a bandeira da equipe",
+          legenda: "Equipe na SAE Brasil AeroDesign de 2026.",
+        },
+        outraFoto: {
+          src: fotoVoo2026,
+          alt: "Avião da equipe em voo baixo sobre a pista durante a competição",
+          legenda: "O avião de 2026 em voo na competição.",
+        },
+      },
+    ],
+  },
+];

@@ -1,0 +1,78 @@
+/* Galeria: uma foto por ano. A abertura vem de src/styles/identidade.module.css. */
+
+.grade {
+  display: grid;
+  align-items: start;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.capa {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* A foto aparece inteira, no formato dela: várias trazem o ano escrito no canto e um corte
+   comeria a legenda original. */
+.moldura {
+  position: relative;
+  display: block;
+  box-shadow: var(--sombra);
+}
+
+.moldura img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* O ano na plaquinha de canto de asa, sobre o canto da foto. */
+.ano {
+  position: absolute;
+  top: -10px;
+  left: -8px;
+  padding: 5px 14px;
+  border-radius: var(--asa-pequena);
+  background: var(--azul);
+  box-shadow: 3px 3px 0 var(--amarelo);
+  color: #fff;
+  font: 700 1.2rem/1.2 var(--titulo);
+}
+
+.legenda {
+  display: block;
+  margin-top: 10px;
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+@media (hover: hover) {
+  .capa:hover .moldura {
+    box-shadow: 0 14px 34px rgba(20, 22, 70, 0.42);
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .moldura {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+}
+
+@media (min-width: 640px) {
+  .grade {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 34px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .grade {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 46px 36px;
+  }
+}

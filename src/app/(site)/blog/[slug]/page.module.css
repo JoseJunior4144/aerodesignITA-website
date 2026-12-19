@@ -1,0 +1,125 @@
+/* Página de um post do blog. A abertura e os botões vêm de src/styles/identidade.module.css. */
+
+/* Título de post é mais comprido que título de página: fica menor na abertura. */
+h1.titulo {
+  max-width: 22em;
+  font-size: clamp(1.6rem, 4.2vw, 2.9rem);
+}
+
+/* O corpo é HTML simples vindo da conversão do WordPress: os estilos valem para as tags dele. */
+.corpo {
+  max-width: 46em;
+  padding-top: 44px;
+  font-size: 1.05rem;
+  overflow-wrap: break-word;
+}
+
+.corpo p {
+  margin: 0 0 18px;
+}
+
+.corpo a,
+.origem a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--amarelo-queimado);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+.corpo h3 {
+  margin: 32px 0 10px;
+  font: 700 1.35rem/1.25 var(--titulo);
+}
+
+.corpo h4 {
+  margin: 26px 0 8px;
+  font: 700 1.15rem/1.3 var(--titulo);
+}
+
+.corpo ul,
+.corpo ol {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 18px;
+  padding-left: 1.3em;
+}
+
+.corpo blockquote {
+  margin: 0 0 18px;
+  padding-left: 16px;
+  border-left: 5px solid var(--amarelo-queimado);
+}
+
+.corpo figure {
+  margin: 26px 0;
+}
+
+.corpo img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.corpo figcaption {
+  margin-top: 10px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.origem {
+  display: grid;
+  gap: 6px;
+  max-width: 46em;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 2px solid var(--linha);
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+}
+
+.origem a {
+  font-weight: 700;
+}
+
+.vizinhos {
+  display: grid;
+  gap: 18px;
+  padding-top: 44px;
+}
+
+.vizinho {
+  display: grid;
+  gap: 2px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.vizinho span {
+  color: var(--texto-suave);
+  font-size: 0.88rem;
+}
+
+.vizinho strong {
+  font: 700 1.05rem/1.3 var(--titulo);
+  text-decoration: underline;
+  text-decoration-color: var(--amarelo-queimado);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+.todos {
+  padding-block: 34px 64px;
+}
+
+@media (min-width: 760px) {
+  .vizinhos {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+
+  .vizinho[data-lado="direito"] {
+    text-align: right;
+  }
+}

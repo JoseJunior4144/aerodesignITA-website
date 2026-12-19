@@ -1,0 +1,100 @@
+/* Página de um ano. A abertura, os títulos, a moldura das fotos e os botões vêm de
+   src/styles/identidade.module.css; as linhas de resultado, de src/components/Resultados. */
+
+/* As duas competições lado a lado em tela larga, quando o ano teve East. */
+.competicoes {
+  display: grid;
+  gap: 34px;
+}
+
+.competicao {
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 4px solid var(--azul);
+  font: 700 1.3rem/1.25 var(--titulo);
+}
+
+/* A frase do blog da equipe, com o traço amarelo ao lado: a mesma da linha do tempo. */
+.citacao {
+  max-width: 34em;
+  margin: 0;
+  padding: 2px 0 2px 16px;
+  border-left: 5px solid var(--amarelo-queimado);
+}
+
+.citacao p {
+  font: 500 1.08rem/1.5 var(--titulo);
+}
+
+.citacao footer {
+  margin-top: 4px;
+  color: var(--texto-suave);
+  font-size: 0.88rem;
+}
+
+.fotos {
+  display: grid;
+  gap: 26px;
+  margin-top: 26px;
+}
+
+/* Vídeos e posts: o título é o link, e ao lado vai a data ou o lugar em que está. */
+.lista {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista li {
+  display: grid;
+  gap: 2px;
+  line-height: 1.4;
+}
+
+.lista a {
+  color: inherit;
+  font: 700 1.08rem/1.4 var(--titulo);
+  text-decoration: underline;
+  text-decoration-color: var(--amarelo-queimado);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+.lista span {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.vizinhos {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 56px 64px;
+}
+
+@media (hover: hover) {
+  .lista a:hover {
+    text-decoration-color: var(--laranja-escuro);
+  }
+}
+
+@media (min-width: 760px) {
+  .fotos {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 48px;
+  }
+
+  /* Uma foto só não ocupa a largura toda. */
+  .fotos[data-uma] {
+    grid-template-columns: minmax(0, 620px);
+  }
+}
+
+@media (min-width: 900px) {
+  .competicoes {
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+  }
+}

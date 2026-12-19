@@ -71,67 +71,101 @@
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
 }
 
+/* No celular: o brasão à esquerda, a vaquinha e o botão "Menu" à direita, e a lista de páginas
+   embaixo, que só aparece com o menu aberto. */
 .barraMiolo {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 4px 12px;
+  gap: 0 14px;
   width: min(100% - 32px, 1180px);
   min-height: 58px;
   margin-inline: auto;
 }
 
+/* O brasão fica à esquerda e empurra o resto para a direita. */
 .ita {
   display: block;
+  margin-right: auto;
   padding-block: 8px;
 }
 
 .itaLogo {
   display: block;
   width: auto;
-  height: 40px;
+  height: 36px;
 }
 
 .menu {
+  display: none;
+  flex: 1 0 100%;
+  flex-direction: column;
+  order: 3;
+  padding-bottom: 10px;
+}
+
+.menu[data-aberto] {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 18px;
 }
 
 .link,
-.destaque {
+.destaque,
+.botaoMenu {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font: 700 1.2rem/1.2 var(--menu);
+  font: 700 1.1rem/1.2 var(--menu);
   text-decoration: none;
 }
 
+/* Na lista aberta do celular cada página é uma linha larga, fácil de tocar. */
 .link {
-  padding: 8px 4px;
+  min-height: 50px;
+  padding: 8px 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
   color: #fff;
+  font-size: 1.3rem;
 }
 
-/* A página em que a pessoa está fica em laranja e um pouco maior, como no site de 2024. */
+/* A página em que a pessoa está fica em laranja, como no site de 2024. */
 .link[aria-current="page"] {
   color: var(--laranja);
-  font-size: 1.45rem;
 }
 
 .destaque {
   min-height: 38px;
-  padding: 6px 16px;
+  padding: 6px 14px;
   border-radius: 999px;
   background: var(--amarelo);
   color: var(--azul);
 }
 
+.botaoMenu {
+  gap: 9px;
+  padding: 8px 2px;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* A setinha do botão: aponta para baixo com o menu fechado e para cima com ele aberto. */
+.seta {
+  width: 9px;
+  height: 9px;
+  border-right: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+}
+
+.botaoMenu[aria-expanded="true"] .seta {
+  transform: translateY(2px) rotate(225deg);
+}
+
 @media (hover: hover) {
-  .link:hover {
+  .link:hover,
+  .botaoMenu:hover {
     color: var(--amarelo);
-    transform: scale(1.07);
   }
 
   .destaque:hover {
@@ -190,28 +224,43 @@
   }
 }
 
-/* Em celular muito estreito tudo encolhe um pouco, para o brasão e o menu caberem na mesma linha. */
-@media (max-width: 359px) {
-  .itaLogo {
-    height: 32px;
+/* ---------- Telas largas ---------- */
+
+/* A partir do tablet as páginas cabem na barra: o botão some e a lista vira a linha do menu. */
+@media (min-width: 700px) {
+  .barraMiolo {
+    gap: 4px 14px;
+  }
+
+  .botaoMenu {
+    display: none;
   }
 
   .menu {
-    gap: 4px 12px;
+    display: flex;
+    flex: 0 1 auto;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 4px 14px;
+    order: 0;
+    padding-bottom: 0;
   }
 
-  .link,
-  .destaque {
+  .link {
+    min-height: 44px;
+    border-top: 0;
     font-size: 1.1rem;
   }
 
+  /* Na barra, a página atual também fica um pouco maior. */
   .link[aria-current="page"] {
-    font-size: 1.25rem;
+    font-size: 1.3rem;
   }
 }
 
-@media (min-width: 760px) {
+@media (min-width: 1000px) {
   .barraMiolo {
+    gap: 4px 28px;
     min-height: 68px;
   }
 
@@ -230,5 +279,12 @@
 
   .link[aria-current="page"] {
     font-size: 1.8rem;
+  }
+}
+
+/* Com mouse, a página sob o cursor cresce um pouco, como no site de 2024. */
+@media (hover: hover) and (min-width: 700px) {
+  .link:hover {
+    transform: scale(1.07);
   }
 }
