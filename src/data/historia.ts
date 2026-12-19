@@ -287,7 +287,7 @@ export const capitulos: Capitulo[] = [
         ano: "2017",
         titulo: "A asa que deu flutter",
         texto:
-          "A asa voadora de 2017 leva oito motores elétricos e toma a largura inteira da pista. Em voo, dá flutter, a vibração da asa que cresce sozinha. O projeto leva o prêmio de Melhor Projeto, e a Leviatã termina em 4º lugar. No mesmo ano a Montenegro volta à classe Regular.",
+          "A asa voadora da Leviatã, com oito motores elétricos, dá flutter em voo. O projeto leva o prêmio de Melhor Projeto e a equipe termina em 4º lugar. No mesmo ano a Montenegro volta à classe Regular.",
         foto: {
           src: fotoAsaVoadora2017,
           alt: "Asa voadora azul, com as pontas amarelas, atravessada na cabeceira de uma pista",
@@ -395,7 +395,7 @@ export const capitulos: Capitulo[] = [
         ano: "2026",
         titulo: "Vice-campeã, rumo ao mundial",
         texto:
-          "A Montenegro fica em 2º lugar entre 61 equipes e leva duas menções: Maior Acuracidade e Maior Eficiência Estrutural, a do avião que mais carrega em relação ao próprio peso. É o melhor resultado na classe Regular desde o título de 2001 e vale a vaga na SAE Aero Design East 2027.",
+          "A Montenegro fica em 2º lugar entre 61 equipes e leva duas menções: Maior Acuracidade e Maior Eficiência Estrutural. É o melhor resultado na classe Regular desde o título de 2001 e vale a vaga na SAE Aero Design East 2027.",
         foto: {
           src: fotoEquipe2026,
           alt: "Equipe AeroDesign ITA na pista da SAE Brasil AeroDesign 2026, com o avião erguido e a bandeira da equipe",

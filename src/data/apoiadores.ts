@@ -87,7 +87,7 @@ export const apoiadores: Apoiador[] = [
     nome: "Lanitz-Prena (Oracover)",
     grupo: "Patrocinadores",
     logos: [{ src: logoLanitz, alt: "Lanitz-Prena (Oracover)", comprido: true }],
-    texto: "A fabricante alemã do Oracover doou a entelagem, o filme que cobre a asa, usada em 2026.",
+    texto: "A fabricante alemã do Oracover doou a entelagem usada no avião de 2026.",
     sites: [{ rotulo: "oracover.de", href: "https://www.oracover.de" }],
   },
   {
