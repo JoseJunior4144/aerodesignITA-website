@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { GRUPOS, apoiadoresDoGrupo } from "@/data/apoiadores";
-import { abertura, contato, formasDeApoiar } from "@/data/patrocinio";
+import { GRUPOS } from "@/data/apoiadores";
+import { carregaApoiadores } from "@/data/apoiadoresDoSite";
+import { NIVEIS, abertura, contato, formasDeApoiar, nivelInclui } from "@/data/patrocinio";
 import { NO_AR } from "@/data/publicado";
 import id from "@/styles/identidade.module.css";
 import styles from "./page.module.css";
@@ -25,8 +26,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Patrocinio() {
+// A lista de apoiadores pode vir do Notion (src/data/apoiadoresDoSite.ts): a página é refeita, no
+// máximo, a cada dez minutos.
+export const revalidate = 600;
+
+export default async function Patrocinio() {
   if (!NO_AR.patrocinio) notFound();
+
+  const apoiadores = await carregaApoiadores();
 
   return (
     <main>
@@ -37,17 +44,19 @@ export default function Patrocinio() {
         </div>
       </section>
 
-      {/* Cada apoiador vem de src/data/apoiadores.ts: logo, o que o apoio é e o site. O logo e o
-          endereço abrem o site dele. A linha tem âncora (/patrocinio#itaex), usada pelos logos da home. */}
+      {/* Cada apoiador traz o logo, o que o apoio é e o site. O logo e o endereço abrem o site
+          dele. A linha tem âncora (/patrocinio#itaex), usada pelos logos da home. */}
       <section className={`${id.miolo} ${id.secao}`}>
         <h2 className={id.secaoTitulo}>Quem apoia a nossa missão</h2>
         <div className={id.regua} />
 
-        {GRUPOS.map((grupo) => (
+        {GRUPOS.filter((grupo) => apoiadores.some((apoiador) => apoiador.grupo === grupo)).map((grupo) => (
           <div key={grupo} className={styles.grupo}>
             <h3 className={id.rotulo}>{grupo}</h3>
             <ul className={styles.apoiadores}>
-              {apoiadoresDoGrupo(grupo).map((apoiador) => (
+              {apoiadores
+                .filter((apoiador) => apoiador.grupo === grupo)
+                .map((apoiador) => (
                 <li
                   key={apoiador.id}
                   id={apoiador.id}
@@ -115,6 +124,40 @@ export default function Patrocinio() {
               {forma.texto.map((paragrafo) => (
                 <p key={paragrafo}>{paragrafo}</p>
               ))}
+              {forma.contrapartidas && (
+                <table className={styles.niveis}>
+                  <caption>O que cada nível de patrocínio dá</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Contrapartida</th>
+                      {NIVEIS.map((nivel) => (
+                        <th key={nivel} scope="col">
+                          {nivel}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {forma.contrapartidas.map((contrapartida) => (
+                      <tr key={contrapartida.texto}>
+                        <th scope="row">{contrapartida.texto}</th>
+                        {NIVEIS.map((nivel) => (
+                          <td key={nivel}>
+                            {/* A marca é um desenho; o "sim" ou "não" fica para quem usa leitor de tela. */}
+                            {nivelInclui(nivel, contrapartida) ? (
+                              <span className={styles.marca}>
+                                <span className={styles.soLeitor}>sim</span>
+                              </span>
+                            ) : (
+                              <span className={styles.soLeitor}>não</span>
+                            )}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
               {forma.acao.href.startsWith("/") ? (
                 <Link href={forma.acao.href} className={`${id.botao} ${id.botaoAzul} ${styles.acao}`}>
                   {forma.acao.rotulo}

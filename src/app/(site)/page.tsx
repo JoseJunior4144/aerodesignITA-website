@@ -50,6 +50,10 @@ function dataPorExtenso(iso: string): string {
   return `${dia}/${mes}/${ano}`;
 }
 
+// Os logos de quem apoia podem vir do Notion (src/data/apoiadoresDoSite.ts): a página é refeita,
+// no máximo, a cada dez minutos.
+export const revalidate = 600;
+
 export default function Home() {
   const titulosRegular = titulosNacionais.filter((r) => r.classe === "Regular");
   const titulosAberta = titulosNacionais.filter((r) => r.classe === "Aberta" || r.classe === "Advanced");
