@@ -1,26 +1,20 @@
-'use client'
-import Button from "@/components/Button";
 import styles from "./page.module.css";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 
+// Os botões "Saiba mais" e "Patrocinadores" saíram em 18/12/2026: levavam a páginas
+// ainda "Em construção". Voltam junto com as páginas Sobre e Patrocínio.
 export default function Home() {
-  const router = useRouter();
-
   return (
     <main className={styles.home}>
         <div className={styles.about}>
-          <h1 className={styles.aboutTitle}> 
-            Explorando os céus com a AeroDesign ITA 
-            <p className={styles.aboutDescription}> 
-              Bem-vindos à Aero, uma equipe apaixonada de estudantes de engenharia prósperos em aeromodelismo. 
-              Nossa jornada é de inovação, trabalho em equipe e pura determinação. 
+          <h1 className={styles.aboutTitle}>
+            Explorando os céus com a AeroDesign ITA
+            <p className={styles.aboutDescription}>
+              Bem-vindos à Aero, uma equipe apaixonada de estudantes de engenharia prósperos em aeromodelismo.
+              Nossa jornada é de inovação, trabalho em equipe e pura determinação.
               Voe conosco!
             </p>
           </h1>
-          <Button onClick={() => router.push('/sobre')}style={{backgroundColor:'var(--secondary-blue)',fontSize:'2vw'}}>
-            Saiba mais
-          </Button>
           <div className={styles.aboutImageContainer}>
             <Image
               src="/east/east2.jpeg"
@@ -31,7 +25,7 @@ export default function Home() {
           </div>
         </div>
         <div className={styles.sponsors}>
-          <p className={styles.sponsorsTitle}> Quem apoia a nossa missão </p> 
+          <p className={styles.sponsorsTitle}> Quem apoia a nossa missão </p>
           <div className={styles.sponsorsLogoContainer}>
             <Image src="/logos/ita.png" alt="ita"  sizes="100vw" width={0} height={0}  className={styles.sponsorsLogo}/>
             <Image src="/patrocinio/labfeng.jpg" alt="feng"  sizes="100vw" width={0} height={0}  className={styles.sponsorsLogo}/>
@@ -42,9 +36,6 @@ export default function Home() {
             <Image src="/patrocinio/tmotor.png" alt="tmotor"  sizes="100vw" width={0} height={0}  className={styles.sponsorsLogo}/>
             <Image src="/patrocinio/scorpion.png" alt="scorpion"  sizes="200vw" width={0} height={0}  className={styles.sponsorsLogo}/>
           </div>
-          <Button onClick={() => router.push('/patrocinio')} style={{backgroundColor:'var(--secondary-yellow)',fontSize:'1.5vw'}}>
-            Patrocinadores
-          </Button>
         </div>
     </main>
   );

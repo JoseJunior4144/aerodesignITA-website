@@ -42,14 +42,10 @@ export default function NavBar() {
                     </Link>
                 </div>
                 <div className={styles.bottomNav}>
-                <Link href='/' className={`${pathname === '/' ? styles.bottomNavIconsActual : styles.bottomNavIcons}`}>Início</Link>
-                    <Link href='/sobre' className={`${pathname === '/sobre' ? styles.bottomNavIconsActual : styles.bottomNavIcons}`}>Sobre</Link>
-                    <Link href='/competicao' className={`${pathname === '/competicao' ? styles.bottomNavIconsActual : styles.bottomNavIcons}`}>Competição</Link>
-                    <Link href='/galeria' className={`${pathname === '/galeria' ? styles.bottomNavIconsActual : styles.bottomNavIcons}`}>Galeria</Link>
-                    <Link href='/membros' className={`${pathname === '/membros' ? styles.bottomNavIconsActual : styles.bottomNavIcons}`}>Membros</Link>
-                    <Link href='/patrocinio' className={`${pathname === '/patrocinio' ? styles.bottomNavIconsActual : styles.bottomNavIcons}`}>Apoio/Patrocínio</Link>
-                    <Link href='/blog' className={`${pathname === '/blog' ? styles.bottomNavIconsActual : styles.bottomNavIcons}`}>Blog</Link>
-                    <Link href='/contato' className={`${pathname === '/contato' ? styles.bottomNavIconsActual : styles.bottomNavIcons}`}>Contato</Link>
+                    {/* Só entram no menu as páginas prontas. Sobre, Competição, Galeria, Membros,
+                        Apoio/Patrocínio, Blog e Contato saíram em 18/12/2026 por estarem "Em construção"
+                        (o Blog nem tinha página). Voltam uma a uma, quando tiverem conteúdo. */}
+                    <Link href='/' className={`${pathname === '/' ? styles.bottomNavIconsActual : styles.bottomNavIcons}`}>Início</Link>
                     <Link href='/vaquinha' className={styles.bottomNavDestaque}>Vaquinha</Link>
                 </div>
             </div>

@@ -17,7 +17,7 @@ export default function Footer() {
                 </Link>
             </div>
             <div className={styles.contact}>
-                <Link href="/contato" style={{textDecoration:'none', color:'white'}}>Entre em contato</Link>
+                <div>Entre em contato</div>
                 <div className={styles.contactInfo}>
                     <div>aerodesign.ita.br@gmail.com</div>
                     <div className={styles.contactMedia}>
