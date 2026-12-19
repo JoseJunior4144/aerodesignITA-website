@@ -288,7 +288,7 @@ export const capitulos: Capitulo[] = [
         ano: "2017",
         titulo: "A asa que deu flutter",
         texto:
-          "A asa voadora de 2017 tinha 6 metros de envergadura (1 metro a mais que o avião de 2013) e foi uma das maiores aeronaves da história da competição. Tinha oito motores elétricos e ficou conhecida pelo flutter. O projeto levou o prêmio de Melhor Projeto, e a Leviatã terminou em 4º lugar. No mesmo ano, a Montenegro voltou à classe Regular.",
+          "A asa voadora de 2017 tinha 6 metros de envergadura e foi uma das maiores aeronaves da história da competição. Tinha oito motores elétricos e ficou conhecida pelo flutter nos ensaios em voo. O projeto levou o prêmio de Melhor Projeto, e a Leviatã terminou em 4º lugar. No mesmo ano, a Montenegro voltou à classe Regular.",
         foto: {
           src: fotoAsaVoadora2017,
           alt: "Asa voadora azul, com as pontas amarelas, atravessada na cabeceira de uma pista",

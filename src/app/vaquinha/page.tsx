@@ -6,7 +6,8 @@ import BankPicker from "@/components/vaquinha/BankPicker";
 import CopyButton from "@/components/vaquinha/CopyButton";
 import ShareButton from "@/components/vaquinha/ShareButton";
 import { bancos } from "@/data/bancos";
-import { GRUPOS_DO_MURAL, anonimos, campanha, comprovante, mural, ranking } from "@/data/vaquinha";
+import { GRUPOS_DO_MURAL, anonimos, campanha, mural, ranking } from "@/data/vaquinha";
+import { CAMINHO_DO_ENVIO, envioLigado } from "@/lib/comprovante";
 import { arimo, oswald } from "@/fonts";
 import { pixCopiaECola } from "@/lib/pix";
 import { enderecoDoSite } from "@/lib/site";
@@ -75,6 +76,9 @@ export default async function Vaquinha() {
   // Progresso: a barra é a rota SJK → LAL e o avião marca onde a arrecadação está.
   const fracao = Math.min(Math.max(arrecadado / meta, 0), 1);
   const posicao = `${(fracao * 100).toFixed(2)}%`;
+
+  // O caminho para enviar o comprovante só aparece quando o envio está ligado (src/lib/comprovante.ts).
+  const envio = envioLigado();
 
   // Ranking das turmas: da que mais doou para a que menos doou.
   const turmas = [...ranking.turmas].sort((a, b) => b.valor - a.valor);
@@ -260,24 +264,21 @@ export default async function Vaquinha() {
           </div>
 
           {/* O Pix cai na conta da ITAEx, e a equipe não recebe a lista de quem doou. Quem quer
-              aparecer no mural manda o comprovante: o destino fica em src/data/vaquinha.ts. */}
-          <div className={`${styles.cartao} ${styles.identificar}`}>
-            <div>
-              <p className={styles.rotulo}>Já doou?</p>
-              <p className={styles.cartaoTexto}>
-                Envie o comprovante com a sua turma. A doação entra no <a href="#turmas">ranking das turmas</a> e, se
-                você quiser, seu nome vai para o <a href="#apoiou">mural de quem já apoiou</a>.
-              </p>
-            </div>
-            <div>
-              <a href={comprovante.href} className={`${styles.botao} ${styles.botaoContorno} ${styles.botaoLargo}`}>
+              contar para a turma ou aparecer no mural envia o comprovante pela página de envio. */}
+          {envio && (
+            <div className={`${styles.cartao} ${styles.identificar}`}>
+              <div>
+                <p className={styles.rotulo}>Já doou?</p>
+                <p className={styles.cartaoTexto}>
+                  Envie o comprovante com a sua turma. A doação entra no <a href="#turmas">ranking das turmas</a> e,
+                  se você quiser, seu nome vai para o <a href="#apoiou">mural de quem já apoiou</a>.
+                </p>
+              </div>
+              <Link href={CAMINHO_DO_ENVIO} className={`${styles.botao} ${styles.botaoContorno} ${styles.botaoLargo}`}>
                 Enviar comprovante
-              </a>
-              <p className={styles.cartaoDica}>
-                Abre o seu e-mail, já endereçado a {comprovante.email}. É só anexar o comprovante.
-              </p>
+              </Link>
             </div>
-          </div>
+          )}
         </section>
 
         {/* Ranking das turmas do ITA: quem doa manda o comprovante com a turma, a equipe confere e
@@ -288,10 +289,12 @@ export default async function Vaquinha() {
           <p className={styles.secaoTexto}>
             A turma do ITA que mais doar <strong>batiza o avião</strong>.
           </p>
-          <p className={styles.secaoTexto}>
-            Para a sua doação contar, <a href={comprovante.href}>envie o comprovante</a> com a turma. A equipe confere
-            cada comprovante antes de somar.
-          </p>
+          {envio && (
+            <p className={styles.secaoTexto}>
+              Para a sua doação contar, <Link href={CAMINHO_DO_ENVIO}>envie o comprovante</Link> com a turma. A equipe
+              confere cada comprovante antes de somar.
+            </p>
+          )}
 
           {turmas.length > 0 ? (
             <ol className={`${styles.mural} ${styles.ranking}`}>
@@ -507,9 +510,11 @@ export default async function Vaquinha() {
             </div>
           )}
 
-          <p className={styles.muralConvite}>
-            Doou e quer aparecer aqui? <a href={comprovante.href}>Envie o comprovante</a>.
-          </p>
+          {envio && (
+            <p className={styles.muralConvite}>
+              Doou e quer aparecer aqui? <Link href={CAMINHO_DO_ENVIO}>Envie o comprovante</Link>.
+            </p>
+          )}
         </section>
       </main>
 

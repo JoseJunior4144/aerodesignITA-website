@@ -1,0 +1,16 @@
+// Envio do comprovante de doação pelo próprio site (página /vaquinha/comprovante).
+//
+// O arquivo e a turma vão para a tabela "Comprovantes de doação", no Notion da equipe, onde cada
+// envio é conferido antes de entrar no ranking das turmas e no mural. Nada vai por e-mail
+// (decisão do Gilvan em 19/12/2026).
+//
+// O envio só liga quando a chave do Notion está no ambiente (Vercel):
+// - NOTION_TOKEN_COMPROVANTES: chave de uma integração do Notion que só insere conteúdo e está
+//   conectada só à tabela dos comprovantes. É segredo: nunca vai para o repositório.
+// Enquanto a chave não existe, a página da vaquinha não mostra o caminho para enviar.
+
+/** Onde fica a página de envio. */
+export const CAMINHO_DO_ENVIO = "/vaquinha/comprovante";
+
+/** O envio de comprovantes está ligado? */
+export const envioLigado = () => Boolean(process.env.NOTION_TOKEN_COMPROVANTES);

@@ -33,23 +33,8 @@ export const campanha = {
   },
 };
 
-/**
- * Para onde vai o comprovante de quem doou e quer aparecer no mural. Hoje é o e-mail da equipe,
- * que já abre com o assunto e as perguntas preenchidos; a pessoa só anexa o comprovante.
- * Para trocar por um formulário, basta pôr o endereço dele em `href`.
- */
-const assunto = "Comprovante de doação: Rumo ao mundial";
-const mensagem = [
-  "Olá! Segue em anexo o comprovante da minha doação para a campanha Rumo ao mundial.",
-  "",
-  "Turma do ITA (para o ranking das turmas):",
-  "Como quero aparecer no mural (nome ou instituição; em branco para não aparecer):",
-].join("\n");
-
-export const comprovante = {
-  email: "aerodesign@ita.br",
-  href: `mailto:aerodesign@ita.br?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(mensagem)}`,
-};
+// O comprovante de quem doou chega pela página /vaquinha/comprovante, não por e-mail: ver
+// src/lib/comprovante.ts.
 
 /** Os grupos do mural "Quem já apoiou", na ordem em que aparecem na página. */
 export const GRUPOS_DO_MURAL = ["Instituições", "Ex-alunos do ITA", "Doadores"] as const;
