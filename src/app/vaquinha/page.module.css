@@ -85,6 +85,56 @@
   white-space: nowrap;
 }
 
+/* Atalhos: ficam presos no topo enquanto a página rola. "Doar" é o único em amarelo. */
+.atalhos {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--linha);
+  background: rgb(255 255 255 / 0.96);
+}
+
+.atalhosLista {
+  display: flex;
+  gap: 6px;
+  padding-block: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.atalhosLista a {
+  flex: 1 0 auto;
+  padding: 8px 10px;
+  border-radius: 999px;
+  color: var(--azul);
+  font: 600 0.85rem/1.2 var(--titulo);
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.atalhosLista a:first-child {
+  background: var(--amarelo);
+}
+
+@media (hover: hover) {
+  .atalhosLista a:not(:first-child):hover {
+    background: var(--fundo-suave);
+  }
+}
+
+@media (min-width: 760px) {
+  .atalhosLista {
+    justify-content: flex-end;
+  }
+
+  .atalhosLista a {
+    flex: 0 0 auto;
+    padding-inline: 16px;
+  }
+}
+
 /* ---------- Botões ---------- */
 
 .botao {
@@ -450,7 +500,7 @@
 
 .secao {
   padding-top: 56px;
-  scroll-margin-top: 8px;
+  scroll-margin-top: 44px; /* a altura dos atalhos, para o título não ficar embaixo deles */
 }
 
 .secaoTitulo {
@@ -517,6 +567,27 @@
 
 .qr {
   text-align: center;
+}
+
+/* No celular ninguém escaneia a própria tela, e os botões dos bancos já copiam o código: lá o QR
+   fica recolhido em "Mostrar QR Code". Em tela grande ou sem toque, o cartão aparece aberto. */
+.qrRecolhido {
+  display: none;
+  padding-block: 14px;
+}
+
+.qrRecolhido summary {
+  cursor: pointer;
+}
+
+@media (pointer: coarse) and (max-width: 899px) {
+  .qr {
+    display: none;
+  }
+
+  .qrRecolhido {
+    display: block;
+  }
 }
 
 .qrCodigo {

@@ -98,6 +98,16 @@ export default async function Vaquinha() {
         </Link>
       </header>
 
+      {/* Atalhos presos no topo: no celular a página passa de oito telas, e cada parte fica a um toque. */}
+      <nav className={styles.atalhos} aria-label="Partes da página">
+        <div className={`${styles.miolo} ${styles.atalhosLista}`}>
+          <a href="#doar">Doar</a>
+          <a href="#turmas">Ranking</a>
+          <a href="#apoiou">Apoiadores</a>
+          <a href="#viagem">A viagem</a>
+        </div>
+      </nav>
+
       <main>
         <section className={styles.hero}>
           <div className={styles.heroDiagonal} aria-hidden="true" />
@@ -209,8 +219,7 @@ export default async function Vaquinha() {
           <p className={styles.secaoTexto}>
             Na mensagem do Pix, escreva <strong>AERODESIGN</strong> e, se você é ex-aluno do ITA, a sua turma:{" "}
             <strong>AERODESIGN&nbsp;T29</strong>. É por essa mensagem que a ITAEx separa a doação para a equipe, e a
-            turma conta no <a href="#turmas">ranking</a>. O QR Code e o código copia e cola já levam AERODESIGN; a
-            turma você acrescenta.
+            turma conta no <a href="#turmas">ranking</a>. O código Pix já leva AERODESIGN; a turma você acrescenta.
           </p>
 
           <div className={styles.pixGrade}>
@@ -242,6 +251,17 @@ export default async function Vaquinha() {
                   mensagem.
                 </p>
               </div>
+
+              {/* No celular o QR fica recolhido: serve para quem tira print e lê pela galeria do banco. */}
+              <details className={`${styles.cartao} ${styles.qrRecolhido}`}>
+                <summary className={styles.rotulo}>Mostrar QR Code</summary>
+                <div
+                  className={styles.qrCodigo}
+                  role="img"
+                  aria-label="QR Code do Pix da campanha"
+                  dangerouslySetInnerHTML={{ __html: qrCode }}
+                />
+              </details>
             </div>
 
             <div className={`${styles.cartao} ${styles.qr}`}>
@@ -355,7 +375,62 @@ export default async function Vaquinha() {
           </div>
         </section>
 
-        <section className={`${styles.miolo} ${styles.secao}`}>
+        {/* O mural de quem já apoiou: instituições, ex-alunos e doadores que mandaram o comprovante.
+            As linhas ficam em src/data/vaquinha.ts. */}
+        <section id="apoiou" className={`${styles.miolo} ${styles.secao}`}>
+          <h2 className={styles.secaoTitulo}>Quem já apoiou</h2>
+          <div className={styles.regua} />
+
+          {GRUPOS_DO_MURAL.filter((grupo) => mural.some((apoio) => apoio.grupo === grupo)).map((grupo) => (
+            <div key={grupo} className={styles.muralGrupo}>
+              <p className={styles.rotulo}>{grupo}</p>
+              <ul className={styles.mural}>
+                {mural
+                  .filter((apoio) => apoio.grupo === grupo)
+                  .map((apoio, i) => (
+                    <li key={`${apoio.nome}-${i}`}>
+                      <span className={styles.muralNome}>
+                        {apoio.nome}
+                        {apoio.turma && <span className={styles.turma}>{apoio.turma}</span>}
+                      </span>
+                      {apoio.detalhe && <span className={styles.muralDetalhe}>{apoio.detalhe}</span>}
+                      {apoio.valor !== undefined && (
+                        <span className={styles.muralValor}>
+                          {(apoio.moeda === "USD" ? emDolares : emReais).format(apoio.valor)}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))}
+
+          {anonimos && (
+            <div className={styles.muralGrupo}>
+              <ul className={styles.mural}>
+                <li>
+                  <span className={styles.muralNome}>Doadores anônimos</span>
+                  {anonimos.quantos !== undefined && (
+                    <span className={styles.muralDetalhe}>
+                      {anonimos.quantos} {anonimos.quantos === 1 ? "pessoa" : "pessoas"}
+                    </span>
+                  )}
+                  {anonimos.valor !== undefined && (
+                    <span className={styles.muralValor}>{emReais.format(anonimos.valor)}</span>
+                  )}
+                </li>
+              </ul>
+            </div>
+          )}
+
+          {envio && (
+            <p className={styles.muralConvite}>
+              Doou e quer aparecer aqui? <Link href={CAMINHO_DO_ENVIO}>Envie o comprovante</Link>.
+            </p>
+          )}
+        </section>
+
+        <section id="viagem" className={`${styles.miolo} ${styles.secao}`}>
           <h2 className={styles.secaoTitulo}>Quem embarca</h2>
           <div className={styles.regua} />
 
@@ -494,61 +569,6 @@ export default async function Vaquinha() {
               </p>
             </div>
           </div>
-        </section>
-
-        {/* O mural de quem já apoiou: instituições, ex-alunos e doadores que mandaram o comprovante.
-            As linhas ficam em src/data/vaquinha.ts. */}
-        <section id="apoiou" className={`${styles.miolo} ${styles.secao}`}>
-          <h2 className={styles.secaoTitulo}>Quem já apoiou</h2>
-          <div className={styles.regua} />
-
-          {GRUPOS_DO_MURAL.filter((grupo) => mural.some((apoio) => apoio.grupo === grupo)).map((grupo) => (
-            <div key={grupo} className={styles.muralGrupo}>
-              <p className={styles.rotulo}>{grupo}</p>
-              <ul className={styles.mural}>
-                {mural
-                  .filter((apoio) => apoio.grupo === grupo)
-                  .map((apoio, i) => (
-                    <li key={`${apoio.nome}-${i}`}>
-                      <span className={styles.muralNome}>
-                        {apoio.nome}
-                        {apoio.turma && <span className={styles.turma}>{apoio.turma}</span>}
-                      </span>
-                      {apoio.detalhe && <span className={styles.muralDetalhe}>{apoio.detalhe}</span>}
-                      {apoio.valor !== undefined && (
-                        <span className={styles.muralValor}>
-                          {(apoio.moeda === "USD" ? emDolares : emReais).format(apoio.valor)}
-                        </span>
-                      )}
-                    </li>
-                  ))}
-              </ul>
-            </div>
-          ))}
-
-          {anonimos && (
-            <div className={styles.muralGrupo}>
-              <ul className={styles.mural}>
-                <li>
-                  <span className={styles.muralNome}>Doadores anônimos</span>
-                  {anonimos.quantos !== undefined && (
-                    <span className={styles.muralDetalhe}>
-                      {anonimos.quantos} {anonimos.quantos === 1 ? "pessoa" : "pessoas"}
-                    </span>
-                  )}
-                  {anonimos.valor !== undefined && (
-                    <span className={styles.muralValor}>{emReais.format(anonimos.valor)}</span>
-                  )}
-                </li>
-              </ul>
-            </div>
-          )}
-
-          {envio && (
-            <p className={styles.muralConvite}>
-              Doou e quer aparecer aqui? <Link href={CAMINHO_DO_ENVIO}>Envie o comprovante</Link>.
-            </p>
-          )}
         </section>
       </main>
 
