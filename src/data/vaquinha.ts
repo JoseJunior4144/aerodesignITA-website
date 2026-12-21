@@ -2,6 +2,10 @@
 //
 // É o único arquivo a editar no dia a dia. Salvar na branch master publica o
 // site de novo em cerca de um minuto, sem mexer em mais nada.
+//
+// Com NOTION_TOKEN_DOACOES na Vercel, o total, o mural e o ranking vêm da tabela "Doações da
+// vaquinha", no Notion da equipe, e os números daqui só valem se o Notion falhar
+// (src/data/vaquinhaDoNotion.ts). A meta, a chave Pix e o resto continuam aqui.
 
 export const campanha = {
   /** Total da viagem, em reais. */

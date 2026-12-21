@@ -6,7 +6,8 @@ import BankPicker from "@/components/vaquinha/BankPicker";
 import CopyButton from "@/components/vaquinha/CopyButton";
 import ShareButton from "@/components/vaquinha/ShareButton";
 import { bancos } from "@/data/bancos";
-import { GRUPOS_DO_MURAL, anonimos, campanha, mural, ranking } from "@/data/vaquinha";
+import { GRUPOS_DO_MURAL, campanha } from "@/data/vaquinha";
+import { carregaVaquinha } from "@/data/vaquinhaDoNotion";
 import { CAMINHO_DO_ENVIO, envioLigado } from "@/lib/comprovante";
 import { arimo, oswald } from "@/fonts";
 import { pixCopiaECola } from "@/lib/pix";
@@ -63,7 +64,9 @@ function IconeAviao({ tamanho = 28 }: { tamanho?: number }) {
 }
 
 export default async function Vaquinha() {
-  const { meta, arrecadado, atualizadoEm, proximaAtualizacao, pix } = campanha;
+  const { meta, proximaAtualizacao, pix } = campanha;
+  // Total, mural e ranking: do Notion, se configurado, ou de src/data/vaquinha.ts (src/data/vaquinhaDoNotion.ts).
+  const { arrecadado, atualizadoEm, mural, anonimos, ranking } = await carregaVaquinha();
 
   const codigoPix = pixCopiaECola(pix);
   const qrCode = await QRCode.toString(codigoPix, {
@@ -376,7 +379,7 @@ export default async function Vaquinha() {
         </section>
 
         {/* O mural de quem já apoiou: instituições, ex-alunos e doadores que mandaram o comprovante.
-            As linhas ficam em src/data/vaquinha.ts. */}
+            As linhas vêm do Notion ou de src/data/vaquinha.ts (src/data/vaquinhaDoNotion.ts). */}
         <section id="apoiou" className={`${styles.miolo} ${styles.secao}`}>
           <h2 className={styles.secaoTitulo}>Quem já apoiou</h2>
           <div className={styles.regua} />
