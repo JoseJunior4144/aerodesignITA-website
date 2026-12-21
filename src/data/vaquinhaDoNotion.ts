@@ -78,12 +78,18 @@ export function resumeDoacoes(linhas: LinhaDoNotion[]): DadosDaVaquinha | undefi
   const anonimosVistos = new Set<string>();
   let anonimosCentavos = 0;
   const porTurma = new Map<string, { centavos: number; doadores: Set<string> }>();
+  const pixVistos = new Set<string>();
 
   for (const linha of linhas) {
     const p = linha.properties ?? {};
     if (p["Baixa"]?.checkbox !== true) continue;
     const valor = p["Valor"]?.number;
     if (typeof valor !== "number" || !Number.isFinite(valor) || valor <= 0) continue;
+
+    // O mesmo Pix lançado duas vezes no Notion conta uma vez só.
+    const pix = texto(p["ID do Pix"]?.rich_text);
+    if (pix && pixVistos.has(pix)) continue;
+    pixVistos.add(pix);
 
     const centavos = Math.round(valor * 100);
     contadas += 1;

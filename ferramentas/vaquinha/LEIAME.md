@@ -6,17 +6,21 @@ Este repositório é público, então os dados ficam fora dele, na pasta `vaquin
 
 ## Rotina diária
 
-1. Baixar o extrato que a ITAEx mandou.
-2. Salvar em `vaquinha-dados\extratos\` com a data na frente do nome, por exemplo `2026-12-22_Recebimentos.xlsx`. Os extratos antigos ficam na pasta: um Pix que aparece em dois extratos conta uma vez, porque a soma usa o REFERENCE_ID.
+O site lê o total, o mural e o ranking da tabela "Doações da vaquinha", no Notion da equipe. Lançar um extrato é pôr nessa tabela os Pix que ainda não estão lá; o site mostra em até dez minutos, sem publicar nada.
+
+1. Salvar o extrato em `vaquinha-dados\extratos\` com a data na frente do nome, por exemplo `2026-12-22_Recebimentos.xlsx`. Os extratos antigos ficam na pasta: um Pix que aparece em dois extratos conta uma vez, porque a soma usa o REFERENCE_ID.
+2. Copiar as linhas da tabela do Notion para `vaquinha-dados\saida\notion-atual.json`, com pelo menos Doação, Valor, Baixa, ID do Pix, Turma e Confiança. A consulta devolve até 100 linhas por página: passe todas as páginas, um arquivo para cada.
 3. Rodar, de dentro da pasta do site:
 
    ```
-   python -I -B -X utf8 ferramentas\vaquinha\vaquinha.py
+   python -I -B -X utf8 ferramentas\vaquinha\vaquinha.py --notion ..\vaquinha-dados\saida\notion-atual.json
    ```
 
-4. Conferir os avisos no fim do relatório antes de usar os números.
-5. Pôr no `turmas.csv` a turma de quem mandou comprovante e rodar de novo.
+4. Conferir os avisos no fim do relatório antes de lançar.
+5. Criar no Notion as linhas de `saida\notion-novas.json`, que só traz os Pix que faltam. O fim do relatório diz o total que o site deve mostrar depois.
 6. Mandar para a ITAEx o arquivo do extrato do dia que está em `saida\itaex\`.
+
+As linhas novas já saem com a turma e a confiança: "Confirmada" se a turma veio no extrato, está no `turmas.csv` ou já foi confirmada no Notion para o mesmo pagador; "Nome igual" se o nome é idêntico ao de um aluno só; "Provável" e "Pista" vão sem turma, com a sugestão ao lado, e só entram no ranking quando alguém confirma no Notion. A ferramenta nunca muda uma linha que já está lá.
 
 O `-I` existe porque os extratos são arquivos baixados. Se a pasta de dados estiver em outro lugar, use `--dados CAMINHO`. `--help` mostra as outras opções.
 
@@ -26,7 +30,7 @@ O `-I` existe porque os extratos são arquivos baixados. Se a pasta de dados est
 
 `por-fora.csv` é o livro-caixa do que não passa pelo Pix: `data;descricao;valor;origem;doador;turma;pode_divulgar;baixa`, com valor em reais e vírgula nos centavos (`10.360,00`). Só a linha com `baixa` = `sim` entra no total; as outras aparecem como pendentes. Doação que vai chegar pelo Pix não entra aqui, senão conta duas vezes. Quando um lançamento tem o mesmo valor e parte do nome de um Pix, a ferramenta avisa.
 
-`turmas.csv` diz a turma de cada doador: `REFERENCE_ID;data;valor;nome_do_pagador;turma;fonte`. A linha com REFERENCE_ID vale só para aquele Pix. A linha com o REFERENCE_ID vazio e o nome do pagador escrito como no extrato vale para todos os Pix dessa pessoa, inclusive os que ainda vão chegar. Se as duas existirem, vale a do REFERENCE_ID. As colunas data, valor e fonte servem só para conferência.
+`turmas.csv` diz a turma de cada doador: `REFERENCE_ID;data;valor;nome_do_pagador;turma;fonte`. A linha com REFERENCE_ID vale só para aquele Pix. A linha com o REFERENCE_ID vazio e o nome do pagador escrito como no extrato vale para todos os Pix dessa pessoa, inclusive os que ainda vão chegar. Se as duas existirem, vale a do REFERENCE_ID. Sem nenhuma das duas, vale a TURMA que veio preenchida no extrato. As colunas data, valor e fonte servem só para conferência.
 
 A turma se escreve `T29`; `t 29`, `T-29` e `2029` viram `T29`. Um `-` marca quem a equipe conferiu e não é ex-aluno: sai da lista de pendentes e não entra no ranking.
 

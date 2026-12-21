@@ -66,6 +66,7 @@ class Avisos(list):
         "turmas": "turmas.csv",
         "alunos": "alunos.csv",
         "site": "resumo-site.json",
+        "notion": "Tabela do Notion",
     }
 
     def add(self, categoria: str, mensagem: str) -> None:
@@ -321,6 +322,7 @@ class Pix:
     pagador: str
     arquivo: str
     linha: int
+    turma_extrato: str = ""  # a TURMA que já veio preenchida no extrato da ITAEx
 
 
 @dataclass
@@ -435,8 +437,16 @@ def ler_extrato(caminho: str, avisos: Avisos) -> Extrato:
         if data is None:
             avisos.add("extrato", f"{nome}, linha {linha}: data '{textos[0]}' ilegível no Pix "
                                   f"{ref}; somei mesmo assim.")
+        turma_bruta = pl.texto(linha, COL_TURMA)
+        turma = normalizar_turma(turma_bruta)
+        if turma == NAO_EX_ALUNO:
+            turma = ""  # traço no extrato é célula vazia, não a conferência da equipe
+        if turma and not TURMA_DO_SITE.fullmatch(turma):
+            avisos.add("extrato", f"{nome}, linha {linha}: não entendi a TURMA '{turma_bruta}' do "
+                                  f"Pix {ref}; ficou sem turma.")
+            turma = ""
         pix.append(Pix(ref, data, textos[0], valor.quantize(CENTAVO, ROUND_HALF_UP),
-                       TIPO_PIX.sub("", tipo).strip(), nome, linha))
+                       TIPO_PIX.sub("", tipo).strip(), nome, linha, turma))
     credits = _decimal_celula(pl.celula(2, 2))
     soma = sum((p.valor for p in pix), Decimal("0"))
     if credits is None:
@@ -483,6 +493,7 @@ def consolidar(extratos: list[Extrato], avisos: Avisos) -> Consolidado:
                 unicos.append(p)
                 continue
             repetidas += 1
+            ant.turma_extrato = ant.turma_extrato or p.turma_extrato
             dif = []
             if p.valor != ant.valor:
                 dif.append(f"valor {brl(ant.valor)} x {brl(p.valor)}")
@@ -657,9 +668,10 @@ def ler_turmas(caminho: str, avisos: Avisos) -> RegrasTurma:
 
 
 def atribuir_turmas(pix: list[Pix], regras: RegrasTurma) -> dict[str, str]:
-    """REFERENCE_ID -> turma. A linha por REFERENCE_ID vale mais que a linha por nome."""
-    return {p.ref: regras.por_ref.get(p.ref) or regras.por_nome.get(chave_nome(p.pagador), "")
-            for p in pix}
+    """REFERENCE_ID -> turma. Vale a linha por REFERENCE_ID, depois a linha por nome e, por
+    último, a TURMA que veio no extrato."""
+    return {p.ref: regras.por_ref.get(p.ref) or regras.por_nome.get(chave_nome(p.pagador))
+            or p.turma_extrato for p in pix}
 
 
 def conferir_regras_sem_uso(regras: RegrasTurma, pix: list[Pix], avisos: Avisos) -> None:
@@ -769,6 +781,106 @@ def sugerir_para_sem_turma(pix: list[Pix], turma_de: dict, alunos: list[Aluno]) 
             por_nome[k] = sugerir_turma(p.pagador, indice)
         saida[p.ref] = por_nome[k]
     return saida
+
+
+# --------------------------------------------------------------------------- Notion
+
+# A tabela "Doações da vaquinha" do Notion é de onde o site lê. A ferramenta não fala com o
+# Notion: recebe uma cópia das linhas de lá e devolve as que faltam lançar.
+TURMA_VALE_NO_SITE = ("Confirmada", "Nome igual")
+
+
+def ler_notion(caminhos: list[str]) -> list[dict]:
+    """Cópia em JSON das linhas da tabela, um arquivo por página da consulta: cada um é uma lista
+    ou {"results": [...], "has_more": ...}. Cópia incompleta para com erro, porque o Pix que falta
+    nela pareceria novo e seria lançado de novo."""
+    linhas, com_mais = [], 0
+    for caminho in caminhos:
+        nome = os.path.basename(caminho)
+        try:
+            with open(caminho, encoding="utf-8-sig") as f:
+                dados = json.load(f)
+        except (OSError, ValueError) as e:
+            raise ErroVaquinha(f"Não consegui ler {nome}: {e}") from e
+        pagina = dados.get("results") if isinstance(dados, dict) else dados
+        if not isinstance(pagina, list) or not all(isinstance(x, dict) for x in pagina):
+            raise ErroVaquinha(f"{nome}: esperava uma lista de linhas da tabela do Notion.")
+        com_mais += bool(isinstance(dados, dict) and dados.get("has_more"))
+        linhas += pagina
+    if com_mais >= len(caminhos):
+        raise ErroVaquinha("A cópia do Notion está incompleta: falta a última página da consulta.")
+    for coluna in ("ID do Pix", "Valor", "Baixa"):
+        if not any(x.get(coluna) for x in linhas):
+            raise ErroVaquinha(f"A cópia do Notion não traz a coluna '{coluna}'.")
+    return linhas
+
+
+def _valor_notion(linha: dict) -> Decimal:
+    return Decimal(str(linha.get("Valor") or 0)).quantize(CENTAVO, ROUND_HALF_UP)
+
+
+def linhas_para_notion(pix: list[Pix], turma_de: dict, alunos: list[Aluno] | None,
+                       notion: list[dict], avisos: Avisos) -> tuple[list[dict], Decimal]:
+    """As linhas que faltam no Notion, no formato da tabela, e o total que o site deve mostrar
+    depois de lançadas. O Pix que já está lá não é tocado: a turma confirmada lá não se perde."""
+    lancados = {}
+    turmas_por_nome = defaultdict(set)
+    for x in notion:
+        ref = _limpar_ref(str(x.get("ID do Pix") or ""))
+        if ref and ref in lancados:
+            avisos.add("notion", f"o Pix {ref} está em duas linhas do Notion; o site conta uma. Apague a repetida.")
+        if ref:
+            lancados[ref] = x
+        if x.get("Turma") and x.get("Confiança") in TURMA_VALE_NO_SITE:
+            turmas_por_nome[chave_nome(str(x.get("Doação") or ""))].add((x["Turma"], x["Confiança"]))
+
+    refs = {p.ref for p in pix}
+    fora = [r for r in lancados if r not in refs]
+    if fora:
+        avisos.add("notion", f"{len(fora)} Pix do Notion não estão em nenhum extrato da pasta: {', '.join(fora)}.")
+
+    indice = indexar_alunos(alunos or [])
+    novas = []
+    for p in sorted(pix, key=lambda p: (p.data or dt.date.min, p.ref)):
+        if p.ref in lancados:
+            la = _valor_notion(lancados[p.ref])
+            if la != p.valor:
+                avisos.add("notion", f"Pix {p.ref}: {brl(la)} no Notion e {brl(p.valor)} no extrato.")
+            continue
+        s = sugerir_turma(p.pagador, indice)
+        antes = turmas_por_nome.get(chave_nome(p.pagador), set())
+        turma = turma_de.get(p.ref) or ""
+        nome_igual = s.nivel == "certo"
+        campos = {"Confiança": "Sem par"}
+        if turma == NAO_EX_ALUNO:
+            campos = {"Turma": "De fora", "Confiança": "Confirmada"}
+        elif TURMA_DO_SITE.fullmatch(turma):
+            so_o_nome = nome_igual and s.candidatos[0].turma == turma and p.turma_extrato != turma
+            campos = {"Turma": turma, "Confiança": "Nome igual" if so_o_nome else "Confirmada"}
+            if p.turma_extrato == turma:
+                campos["Observação"] = "Turma veio no extrato da ITAEx."
+        elif len({t for t, _ in antes}) == 1:
+            t, confianca = sorted(antes)[0]  # "Confirmada" vem antes de "Nome igual"
+            campos = {"Turma": t, "Confiança": confianca,
+                      "Observação": "Turma de outra doação do mesmo pagador."}
+        elif nome_igual:
+            campos = {"Turma": s.candidatos[0].turma, "Confiança": "Nome igual"}
+        elif s.nivel == "provável":
+            campos = {"Confiança": "Provável", "Sugestão da varredura": s.texto_candidatos()}
+        elif s.nivel == "ambíguo":
+            campos = {"Confiança": "Pista",
+                      "Sugestão da varredura": "Mais de um aluno com esse nome: " + s.texto_candidatos()}
+        linha = {"Doação": p.pagador, "Valor": float(p.valor), "Origem": "Pix ITAEx",
+                 "ID do Pix": p.ref, "Baixa": "__YES__", "Divulgar nome": "__NO__", **campos}
+        if p.data:
+            linha.update({"date:Data:start": p.data.isoformat(), "date:Data:is_datetime": 0})
+        novas.append({"properties": linha})
+
+    # Como o site: linha com baixa, e um Pix repetido conta uma vez.
+    contam = [x for x in notion if x.get("Baixa") in ("__YES__", True)]
+    unicos = {_limpar_ref(str(x.get("ID do Pix") or "")) or f"linha {i}": x for i, x in enumerate(contam)}
+    ja = sum((_valor_notion(x) for x in unicos.values()), Decimal("0"))
+    return novas, ja + sum((Decimal(str(n["properties"]["Valor"])) for n in novas), Decimal("0"))
 
 
 # --------------------------------------------------------------------------- gravação
@@ -1162,6 +1274,9 @@ def _args(argv):
     ap.add_argument("--meta", default="128000", help="meta em reais (padrão: %(default)s)")
     ap.add_argument("--gravar-certos", action="store_true",
                     help="acrescenta ao turmas.csv os casamentos 'certo' da lista de alunos")
+    ap.add_argument("--notion", nargs="+",
+                    help="cópia em JSON das linhas da tabela 'Doações da vaquinha', um arquivo por página; "
+                                     "grava em SAIDA\\notion-novas.json as que faltam lançar")
     return ap.parse_args(argv)
 
 
@@ -1178,7 +1293,9 @@ def executar(argv=None, hoje: dt.date | None = None) -> str:
     meta = decimal_br(a.meta)
     if meta is None or meta <= 0:
         raise ErroVaquinha(f"--meta '{a.meta}' ilegível.")
-    conferir_fora_do_repo(dados, extratos_dir, por_fora, turmas, alunos_csv, saida)
+    conferir_fora_do_repo(dados, extratos_dir, por_fora, turmas, alunos_csv, saida,
+                          *(a.notion or []))
+    notion = ler_notion(a.notion) if a.notion else None
 
     avisos = Avisos()
     extratos = [ler_extrato(c, avisos) for c in listar_extratos(extratos_dir, avisos)]
@@ -1235,8 +1352,27 @@ def executar(argv=None, hoje: dt.date | None = None) -> str:
         gravar_planilha_itaex(ex, turma_de, destino)
         gerados.append(destino)
 
+    fim = ""
+    if notion is not None:
+        novas, total = linhas_para_notion(cons.pix, turma_de, alunos, notion, avisos)
+        destino = os.path.join(saida, "notion-novas.json")
+
+        def escrever_novas(tmp):
+            with open(tmp, "w", encoding="utf-8") as f:
+                f.write(json.dumps(novas, ensure_ascii=False, indent=2) + "\n")
+
+        _substituir(destino, escrever_novas)
+        gerados.append(destino)
+        soma = sum((Decimal(str(n["properties"]["Valor"])) for n in novas), Decimal("0"))
+        fim = (f"\n\nNotion: {len(novas)} Pix para lançar, {brl(soma)}. "
+               f"Com eles, o site deve mostrar {brl(total)}.")
+        conhecidas = {x.get("Turma") for x in notion}
+        sem_opcao = sorted({n["properties"].get("Turma") for n in novas} - conhecidas - {None})
+        if sem_opcao:
+            fim += f"\nTurmas que ainda não aparecem na tabela: {', '.join(sem_opcao)}."
+
     return relatorio(r, cons, sugestoes, len(alunos) if alunos is not None else None, avisos,
-                     gerados, saida, hoje)
+                     gerados, saida, hoje) + fim
 
 
 def main(argv=None) -> int:

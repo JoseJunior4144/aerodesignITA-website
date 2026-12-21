@@ -447,6 +447,89 @@ class TestSugestaoPorNome(ComPasta):
             self.assertEqual(len(list(csv.DictReader(f, delimiter=";"))), 1)
 
 
+class TestNotion(ComPasta):
+    """O que falta lançar na tabela "Doações da vaquinha"."""
+
+    PIX = [
+        ("16-12-2026", "JOSE DA SILVA PEREIRA", "700000000001", 100),
+        ("17-12-2026", "MARIA A S LIMA", "700000000002", 40.1),
+        ("17-12-2026", "JOAO C ALMEIDA", "700000000003", 25),
+        ("18-12-2026", "ANTONIO NOGUEIRA", "700000000004", 10.2),
+        ("19-12-2026", "ANTONIO NOGUEIRA", "700000000005", 5),
+        ("19-12-2026", "RITA COMPROVANTE", "700000000006", 7),
+    ]
+
+    def linha(self, ref, nome, valor, turma=None, confianca=None, baixa="__YES__"):
+        return {"Doação": nome, "Valor": valor, "ID do Pix": ref, "Baixa": baixa, "Turma": turma,
+                "Confiança": confianca}
+
+    def preparar(self, notion, turma_no_extrato=None):
+        grade = grade_extrato(self.PIX)
+        for i, turma in (turma_no_extrato or {}).items():
+            grade[4 + i] += [None, None, turma]
+        escrever_xlsx(os.path.join(self.extratos, "a.xlsx"), grade)
+        escrever_csv(os.path.join(self.tmp, "alunos.csv"), ["nome", "turma"], TestSugestaoPorNome.ALUNOS)
+        caminho = os.path.join(self.tmp, "notion.json")
+        with open(caminho, "w", encoding="utf-8") as f:
+            json.dump(notion, f, ensure_ascii=False)
+        relatorio = self.rodar("--notion", caminho)
+        with open(os.path.join(self.tmp, "saida", "notion-novas.json"), encoding="utf-8") as f:
+            return relatorio, {n["properties"]["ID do Pix"]: n["properties"] for n in json.load(f)}
+
+    def test_so_o_que_falta_com_a_turma_de_cada_um(self):
+        relatorio, novas = self.preparar({"results": [
+            self.linha(None, "Passagem", 1000, "T90", "Confirmada"),
+            self.linha(None, "Promessa sem baixa", 5000, baixa="__NO__"),
+            self.linha("700000000004", "ANTONIO NOGUEIRA", 10.2, "T88", "Confirmada"),
+        ]}, {5: "t 98"})
+        self.assertEqual(sorted(novas), [f"70000000000{i}" for i in (1, 2, 3, 5, 6)])
+        resumo = {r[-1]: (n.get("Turma"), n["Confiança"]) for r, n in novas.items()}
+        self.assertEqual(resumo, {
+            "1": ("T29", "Nome igual"),
+            "2": (None, "Provável"),
+            "3": (None, "Pista"),
+            "5": ("T88", "Confirmada"),  # outra doação de quem já foi confirmado no Notion
+            "6": ("T98", "Confirmada"),  # a turma veio no extrato
+        })
+        self.assertIn("T31", novas["700000000002"]["Sugestão da varredura"])
+        self.assertEqual(novas["700000000001"]["date:Data:start"], "2026-12-16")
+        self.assertTrue(all(n["Divulgar nome"] == "__NO__" for n in novas.values()))
+        self.assertIn("5 Pix para lançar, R$ 177,10", relatorio)
+        self.assertIn("o site deve mostrar R$ 1.187,30", relatorio)
+
+    def test_lancar_de_novo_nao_repete(self):
+        todos = [self.linha(ref, nome, valor) for _, nome, ref, valor in self.PIX]
+        relatorio, novas = self.preparar(todos)
+        self.assertEqual(novas, {})
+        self.assertIn("0 Pix para lançar", relatorio)
+
+    def test_avisa_diferenca_entre_notion_e_extrato(self):
+        relatorio, _ = self.preparar([
+            self.linha("700000000001", "JOSE DA SILVA PEREIRA", 101),
+            self.linha("700000000002", "MARIA A S LIMA", 40.1),
+            self.linha("700000000002", "MARIA A S LIMA", 40.1),
+            self.linha("799999999999", "NINGUEM", 1),
+        ])
+        self.assertIn("R$ 101,00 no Notion e R$ 100,00 no extrato", relatorio)
+        self.assertIn("700000000002 está em duas linhas", relatorio)
+        self.assertIn("o site deve mostrar R$ 189,30", relatorio)  # 142,10 já lançados + 47,20 novos
+        self.assertIn("não estão em nenhum extrato da pasta: 799999999999", relatorio)
+
+    def test_copia_do_notion_sem_o_id_para_com_erro(self):
+        incompleta = {"results": [self.linha("700000000001", "JOSE DA SILVA PEREIRA", 100)], "has_more": True}
+        for ruim in ([], [{"Valor": 1, "Baixa": "__YES__"}], {"erro": "limite"}, incompleta):
+            with self.assertRaises(v.ErroVaquinha):
+                self.preparar(ruim)
+
+    def test_turma_do_extrato_ilegivel_avisa_e_fica_sem_turma(self):
+        relatorio, novas = self.preparar([self.linha("700000000001", "JOSE DA SILVA PEREIRA", 100)],
+                                         {3: "AERO", 5: "-"})
+        self.assertIn("não entendi a TURMA 'AERO'", relatorio)
+        self.assertEqual(novas["700000000004"]["Confiança"], "Sem par")
+        self.assertEqual(novas["700000000006"]["Confiança"], "Sem par")
+        self.assertNotIn("TURMA '-'", relatorio)
+
+
 # --------------------------------------------------------------------------- amostra real
 
 @unittest.skipUnless(TEM_AMOSTRA, f"amostra real não encontrada em {AMOSTRA}")
