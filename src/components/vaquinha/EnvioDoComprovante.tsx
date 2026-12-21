@@ -100,7 +100,7 @@ export default function EnvioDoComprovante({ ligado, voltar, classeDoBotao }: Pr
       <div className={styles.campo}>
         <label htmlFor="turma">Turma do ITA</label>
         <input id="turma" name="turma" type="text" autoComplete="off" maxLength={12} placeholder="T98" />
-        <p className={styles.dica}>Para o ranking das turmas.</p>
+        <p className={styles.dica}>Opcional. Se você estudou no ITA, a doação conta para a sua turma.</p>
       </div>
 
       <div className={styles.campo}>
