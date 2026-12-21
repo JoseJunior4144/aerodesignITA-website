@@ -102,8 +102,11 @@ export const ranking = {
   // também aparece.
   turmas: [
     { turma: "T90", valor: 9600, doadores: 1 }, // 3 passagens aéreas
-    // Pix de 16 a 19/12 com o nome do pagador igual, letra por letra, ao da lista do WikITA.
+    // Pix de 16 a 19/12 com o nome do pagador igual, letra por letra, ao da lista do WikITA ou da
+    // lista pública dos convocados do ITA 2027 (T31). A T77 foi conferida pela equipe.
     { turma: "T00", valor: 2000, doadores: 1 },
+    { turma: "T77", valor: 100.01, doadores: 1 },
+    { turma: "T31", valor: 70, doadores: 2 },
     { turma: "T24", valor: 50, doadores: 1 },
     { turma: "T27", valor: 2, doadores: 1 }, // 2 Pix de R$ 1
   ] as { turma: string; valor: number; doadores?: number }[],
