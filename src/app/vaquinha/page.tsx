@@ -309,29 +309,50 @@ export default async function Vaquinha() {
             A equipe confere cada doação antes de somar.
           </p>
 
-          {turmas.length > 0 ? (
-            <ol className={`${styles.mural} ${styles.ranking}`}>
+          {/* O ranking é um painel de partidas: a turma que lidera leva o avião, e a barra de cada
+              linha mostra quanto falta para alcançar a primeira. */}
+          <div className={styles.painel}>
+            <div className={styles.painelTopo}>
+              <p className={styles.painelRotulo}>Painel das turmas</p>
+              {ranking.atualizadoEm && (
+                <p className={styles.painelData}>Atualizado em {dataPorExtenso(ranking.atualizadoEm)}</p>
+              )}
+            </div>
+            <ol className={styles.painelLista}>
               {turmas.map((linha, i) => (
-                <li key={linha.turma}>
-                  <span className={styles.muralNome}>
-                    <span className={styles.posicao}>{i + 1}º</span>
-                    {linha.turma}
+                <li key={linha.turma} className={i === 0 ? styles.painelLider : undefined}>
+                  <span className={styles.painelPosicao}>{i + 1}º</span>
+                  <span className={styles.painelTurma}>{linha.turma}</span>
+                  <span className={styles.painelValor}>{emReais.format(linha.valor)}</span>
+                  <span className={styles.painelInfo}>
+                    {i === 0 && (
+                      <span className={styles.painelSelo}>
+                        <IconeAviao tamanho={14} />
+                        Na liderança
+                      </span>
+                    )}
+                    {linha.doadores !== undefined && (
+                      <span>
+                        {linha.doadores} {linha.doadores === 1 ? "doador" : "doadores"}
+                      </span>
+                    )}
                   </span>
-                  {linha.doadores !== undefined && (
-                    <span className={styles.muralDetalhe}>
-                      {linha.doadores} {linha.doadores === 1 ? "doador" : "doadores"}
-                    </span>
-                  )}
-                  <span className={styles.muralValor}>{emReais.format(linha.valor)}</span>
+                  <span className={styles.painelBarra} aria-hidden="true">
+                    <span style={{ width: `${Math.max(4, (linha.valor / turmas[0].valor) * 100)}%` }} />
+                  </span>
                 </li>
               ))}
+              <li className={styles.painelConvite}>
+                <span className={styles.painelPosicao}>{turmas.length + 1}º</span>
+                <span className={styles.painelTurma}>Sua turma</span>
+                <span className={styles.painelInfo}>
+                  <span>
+                    Doe pelo Pix com <strong>AERODESIGN</strong> e a sua turma na mensagem.
+                  </span>
+                </span>
+              </li>
             </ol>
-          ) : (
-            <p className={styles.rankingVazio}>Ainda não há turmas no ranking.</p>
-          )}
-          {ranking.atualizadoEm && (
-            <p className={styles.proxima}>Atualizado em {dataPorExtenso(ranking.atualizadoEm)}.</p>
-          )}
+          </div>
         </section>
 
         <section className={`${styles.miolo} ${styles.secao}`}>

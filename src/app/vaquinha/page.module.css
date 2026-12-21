@@ -754,24 +754,150 @@
   font-weight: 700;
 }
 
-/* O ranking das turmas usa as linhas do mural, uma embaixo da outra, com a posição na frente. */
-.ranking {
-  max-width: 560px;
-  margin-top: 0;
+/* ---------- Ranking das turmas: painel de partidas ---------- */
+
+/* Azul como o topo da página; a turma da frente acende em amarelo e leva o avião. */
+.painel {
+  max-width: 640px;
+  margin-top: 22px;
+  padding: 18px 18px 8px;
+  border-radius: 18px;
+  background: var(--azul);
+  color: #fff;
 }
 
-.posicao {
-  min-width: 2.2em;
-  color: var(--texto-suave);
-  font: 600 1rem/1.3 var(--titulo);
+.painelTopo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed rgb(255 255 255 / 0.25);
 }
 
-.rankingVazio {
-  max-width: 560px;
-  padding: 14px 16px;
-  border: 2px dashed var(--linha);
-  border-radius: 14px;
-  color: var(--texto-suave);
+.painelRotulo {
+  color: var(--amarelo);
+  font: 600 0.85rem/1.2 var(--titulo);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.painelData {
+  color: rgb(255 255 255 / 0.7);
+  font-size: 0.8rem;
+}
+
+.painelLista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.painelLista li {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr auto;
+  grid-template-areas:
+    "pos turma valor"
+    "pos info info"
+    "pos barra barra";
+  align-items: baseline;
+  column-gap: 12px;
+  padding: 14px 0;
+}
+
+.painelLista li + li {
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+}
+
+.painelPosicao {
+  grid-area: pos;
+  color: rgb(255 255 255 / 0.6);
+  font: 700 1.5rem/1 var(--titulo);
+}
+
+.painelTurma {
+  grid-area: turma;
+  font: 700 1.7rem/1.1 var(--titulo);
+  letter-spacing: 0.04em;
+}
+
+.painelValor {
+  grid-area: valor;
+  font: 700 1.25rem/1.1 var(--titulo);
+  white-space: nowrap;
+}
+
+.painelInfo {
+  grid-area: info;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 4px;
+  color: rgb(255 255 255 / 0.75);
+  font-size: 0.9rem;
+}
+
+.painelSelo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px 3px 8px;
+  border-radius: 999px;
+  background: var(--amarelo);
+  color: var(--azul);
+  font: 600 0.75rem/1.2 var(--titulo);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Quanto a turma tem em relação à primeira. */
+.painelBarra {
+  grid-area: barra;
+  height: 8px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.15);
+  overflow: hidden;
+}
+
+.painelBarra span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.55);
+}
+
+.painelLider .painelPosicao,
+.painelLider .painelTurma {
+  color: var(--amarelo);
+}
+
+.painelLider .painelTurma {
+  font-size: 2.1rem;
+}
+
+.painelLider .painelBarra span {
+  background: var(--amarelo);
+}
+
+/* A última linha é o lugar vago: convite para a próxima turma entrar. A margem negativa deixa o
+   tracejado de fora e alinha a posição com as linhas de cima. */
+.painelLista .painelConvite {
+  margin: 4px -10px 10px;
+  padding: 12px 10px;
+  border: 2px dashed rgb(255 255 255 / 0.3);
+  border-radius: 12px;
+}
+
+.painelConvite .painelTurma {
+  color: rgb(255 255 255 / 0.85);
+  font-size: 1.3rem;
+}
+
+.painelConvite strong {
+  color: var(--amarelo);
 }
 
 .secaoTexto a {
@@ -881,10 +1007,6 @@
 
   .mural {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .ranking {
-    grid-template-columns: 1fr;
   }
 
   /* linha do tempo deitada, com o trilho passando pelos três marcos */
