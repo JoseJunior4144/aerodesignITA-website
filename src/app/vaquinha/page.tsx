@@ -207,8 +207,10 @@ export default async function Vaquinha() {
             Toda contribuição, de qualquer valor, nos deixa mais perto do mundial.
           </p>
           <p className={styles.secaoTexto}>
-            Na mensagem do Pix, escreva <strong>AERODESIGN</strong>. É por ela que a ITAEx separa a doação para a
-            equipe. O QR Code e o código copia e cola já levam a mensagem.
+            Na mensagem do Pix, escreva <strong>AERODESIGN</strong> e, se você é ex-aluno do ITA, a sua turma:{" "}
+            <strong>AERODESIGN&nbsp;T29</strong>. É por essa mensagem que a ITAEx separa a doação para a equipe, e a
+            turma conta no <a href="#turmas">ranking</a>. O QR Code e o código copia e cola já levam AERODESIGN; a
+            turma você acrescenta.
           </p>
 
           <div className={styles.pixGrade}>
@@ -236,7 +238,8 @@ export default async function Vaquinha() {
                   className={`${styles.botao} ${styles.botaoAzul} ${styles.botaoLargo}`}
                 />
                 <p className={styles.cartaoDica}>
-                  No app do banco, abra o Pix, escolha pagar com chave, cole e escreva AERODESIGN na mensagem.
+                  No app do banco, abra o Pix, escolha pagar com chave, cole e escreva AERODESIGN e a sua turma na
+                  mensagem.
                 </p>
               </div>
             </div>
@@ -295,12 +298,16 @@ export default async function Vaquinha() {
           <p className={styles.secaoTexto}>
             A turma do ITA que mais doar <strong>batiza o avião</strong>.
           </p>
-          {envio && (
-            <p className={styles.secaoTexto}>
-              Para a sua doação contar, <Link href={CAMINHO_DO_ENVIO}>envie o comprovante</Link> com a turma. A equipe
-              confere cada comprovante antes de somar.
-            </p>
-          )}
+          <p className={styles.secaoTexto}>
+            Para a sua doação contar, escreva a turma na mensagem do Pix: <strong>AERODESIGN&nbsp;T29</strong>.
+            {envio && (
+              <>
+                {" "}
+                Se esqueceu, <Link href={CAMINHO_DO_ENVIO}>envie o comprovante</Link> com a turma.
+              </>
+            )}{" "}
+            A equipe confere cada doação antes de somar.
+          </p>
 
           {turmas.length > 0 ? (
             <ol className={`${styles.mural} ${styles.ranking}`}>

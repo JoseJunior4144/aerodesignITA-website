@@ -87,8 +87,8 @@ export const anonimos: { quantos?: number; valor?: number } | null = {
 
 /**
  * Ranking das turmas: a turma do ITA que mais doar batiza o avião (ideia do grupo dos ex-alunos,
- * 19/12/2026). A ITAEx não informa quem doou; quem quer contar para a turma manda o comprovante
- * com a turma, a equipe confere um por um e soma aqui.
+ * 19/12/2026). Desde 21/12/2026 quem doa escreve a turma na mensagem do Pix ("AERODESIGN T29"),
+ * e a ITAEx traz a turma no extrato. A equipe confere e soma aqui.
  */
 export const ranking = {
   /** Data da última soma, no formato "AAAA-MM-DD". `null` esconde a data. */
