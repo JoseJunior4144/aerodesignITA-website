@@ -1,4 +1,5 @@
 import { GRUPOS, apoiadores as daCasa, type Apoiador, type Site } from "./apoiadores";
+import { trataFalhaDoNotion } from "@/lib/falhaDoNotion";
 
 // De onde o site tira a lista de patrocinadores e apoiadores (piloto de 19/12/2026, ligado à mesma
 // chave da vaquinha em 21/12/2026).
@@ -15,8 +16,8 @@ import { GRUPOS, apoiadores as daCasa, type Apoiador, type Site } from "./apoiad
 // - O logo não vem do Notion (o link de arquivo de lá expira em uma hora): continua em
 //   public/patrocinio, ligado à linha pela coluna "Código". Linha nova, sem logo no repositório,
 //   aparece na página de patrocínio só com o nome, o texto e o link.
-// - Se o Notion não responder, ou responder sem nenhuma linha publicada, vale a lista da casa:
-//   a página nunca fica vazia por causa do Notion.
+// - Se o Notion não responder, ou responder sem nenhuma linha publicada, o site mantém a última
+//   página boa (src/lib/falhaDoNotion.ts): ela nunca fica vazia por causa do Notion.
 
 /** De quanto em quanto tempo, em segundos, o site relê o Notion. */
 const INTERVALO = 600;
@@ -111,7 +112,7 @@ async function consulta(token: string): Promise<Linha[]> {
   return corpo.results ?? [];
 }
 
-/** A lista de apoiadores que o site mostra: a do Notion, se estiver configurado e responder; senão, a da casa. */
+/** A lista de apoiadores que o site mostra: a do Notion, se estiver configurado; senão, a da casa. */
 export async function carregaApoiadores(): Promise<Apoiador[]> {
   const token = process.env.NOTION_TOKEN_DOACOES;
   if (!token) return daCasa;
@@ -120,9 +121,9 @@ export async function carregaApoiadores(): Promise<Apoiador[]> {
     const linhas = await consulta(token);
     const lista = linhas.map(daLinha).filter((apoiador): apoiador is Apoiador => apoiador !== undefined);
     if (lista.length > 0) return lista;
-    console.error("Patrocinadores: o Notion não trouxe nenhuma linha publicada; vale a lista do repositório.");
+    throw new Error("nenhuma linha publicada na tabela");
   } catch (erro) {
-    console.error("Patrocinadores: o Notion não respondeu; vale a lista do repositório.", erro);
+    trataFalhaDoNotion("Patrocinadores", erro);
   }
   return daCasa;
 }

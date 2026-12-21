@@ -1,12 +1,13 @@
 import { GRUPOS_DO_MURAL, anonimos, campanha, mural, ranking, type Apoio } from "./vaquinha";
+import { trataFalhaDoNotion } from "@/lib/falhaDoNotion";
 
 // De onde a página da vaquinha tira o total, o mural e o ranking (desde 21/12/2026).
 //
 // Com a variável NOTION_TOKEN_DOACOES na Vercel, os números vêm da tabela "Doações da vaquinha",
 // no Notion da equipe (Administrativo › Projetos Administrativos › Planejamento Financeiro — SAE
 // East 2027): uma linha por doação. Quem confirma uma turma ou dá baixa numa doação no Notion vê
-// a mudança no site em até dez minutos. Sem a variável, ou se o Notion falhar, vale o que está em
-// src/data/vaquinha.ts.
+// a mudança no site em até dez minutos. Sem a variável, vale o que está em src/data/vaquinha.ts. Se o
+// Notion falhar, o site mantém a última página boa (src/lib/falhaDoNotion.ts).
 //
 // A tabela tem o nome de quem doou. O site lê tudo no servidor e só põe na página:
 // - o total das linhas com Baixa;
@@ -181,16 +182,16 @@ async function todasAsLinhas(token: string): Promise<LinhaDoNotion[]> {
   return linhas;
 }
 
-/** Os números da vaquinha: os do Notion, se estiver configurado e responder; senão, os do repositório. */
+/** Os números da vaquinha: os do Notion, se estiver configurado; senão, os do repositório. */
 export async function carregaVaquinha(): Promise<DadosDaVaquinha> {
   const token = process.env.NOTION_TOKEN_DOACOES;
   if (!token) return daCasa;
   try {
     const dados = resumeDoacoes(await todasAsLinhas(token));
     if (dados) return dados;
-    console.error("Vaquinha: o Notion não trouxe nenhuma doação com baixa; valem os números do repositório.");
+    throw new Error("nenhuma doação com baixa na tabela");
   } catch (erro) {
-    console.error("Vaquinha: o Notion não respondeu; valem os números do repositório.", erro);
+    trataFalhaDoNotion("Vaquinha", erro);
   }
   return daCasa;
 }
