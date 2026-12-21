@@ -68,8 +68,9 @@ export type Apoio = {
 export const mural: Apoio[] = [
   // R$ 10.360, o que a ITAEx pagou pela inscrição de US$ 1.850 (planilha da ITAEx, 21/12/2026).
   { nome: "ITAEx", grupo: "Instituições", detalhe: "Inscrição da equipe no mundial", valor: 10360 },
-  // Doação direta, fora do Pix da ITAEx (21/12/2026). O nome do doador só entra com o ok dele.
-  { nome: "Passagens aéreas", grupo: "Doadores", detalhe: "3 passagens para a viagem", valor: 9600 },
+  // Doação direta de um ex-aluno da T90, fora do Pix da ITAEx (21/12/2026). Ele não quer o nome
+  // no mural: a linha mostra só a turma, que também conta no ranking.
+  { nome: "Passagens aéreas", grupo: "Ex-alunos do ITA", turma: "T90", detalhe: "3 passagens para a viagem", valor: 9600 },
 ];
 
 /**
@@ -91,11 +92,15 @@ export const anonimos: { quantos?: number; valor?: number } | null = {
  */
 export const ranking = {
   /** Data da última soma, no formato "AAAA-MM-DD". `null` esconde a data. */
-  atualizadoEm: null as string | null,
+  atualizadoEm: "2026-12-21" as string | null,
 
   /**
    * Uma linha por turma, em qualquer ordem: a página ordena pelo valor, em reais.
    * Exemplo: { turma: "T98", valor: 1500, doadores: 4 },
    */
-  turmas: [] as { turma: string; valor: number; doadores?: number }[],
+  // Doação anônima conta para a turma (decisão do Gilvan, 21/12/2026); turma com um doador só
+  // também aparece.
+  turmas: [
+    { turma: "T90", valor: 9600, doadores: 1 }, // 3 passagens aéreas
+  ] as { turma: string; valor: number; doadores?: number }[],
 };
