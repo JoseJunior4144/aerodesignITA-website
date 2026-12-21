@@ -27,8 +27,8 @@ export const metadata: Metadata = {
 };
 
 // A lista de apoiadores pode vir do Notion (src/data/apoiadoresDoSite.ts): a página é refeita, no
-// máximo, a cada dez minutos.
-export const revalidate = 600;
+// máximo, uma vez por dia.
+export const revalidate = 86400;
 
 export default async function Patrocinio() {
   if (!NO_AR.patrocinio) notFound();

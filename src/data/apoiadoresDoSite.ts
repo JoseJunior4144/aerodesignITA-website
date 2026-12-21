@@ -7,7 +7,7 @@ import { trataFalhaDoNotion } from "@/lib/falhaDoNotion";
 // Com a chave NOTION_TOKEN_DOACOES no ambiente (Vercel), a lista vem da tabela "Patrocinadores no
 // site", no Notion da equipe (Administrativo › Captação): uma linha por apoiador, com Nome, Texto,
 // Site, Segundo site, Grupo, Principal, Ordem e a caixa Publicado. Quem edita a linha no Notion vê a
-// mudança no site em até dez minutos, sem mexer em código. Sem a chave, vale a lista de
+// mudança no site em até um dia, sem mexer em código. Sem a chave, vale a lista de
 // src/data/apoiadores.ts.
 //
 // - NOTION_TOKEN_DOACOES: a chave da conexão "Site leitura vaquinha", que só lê e só enxerga esta
@@ -19,8 +19,8 @@ import { trataFalhaDoNotion } from "@/lib/falhaDoNotion";
 // - Se o Notion não responder, ou responder sem nenhuma linha publicada, o site mantém a última
 //   página boa (src/lib/falhaDoNotion.ts): ela nunca fica vazia por causa do Notion.
 
-/** De quanto em quanto tempo, em segundos, o site relê o Notion. */
-const INTERVALO = 600;
+/** De quanto em quanto tempo, em segundos, o site relê o Notion: uma vez por dia (Gilvan, 21/12/2026). */
+const INTERVALO = 86400;
 
 /** O endereço da API. NOTION_API só existe para testar contra um Notion de mentira, em localhost. */
 const NOTION = process.env.NOTION_API ?? "https://api.notion.com";

@@ -4,6 +4,7 @@ import Link from "next/link";
 import Apoiadores from "@/components/Apoiadores";
 import { podiosEast, podiosNacionais, titulosNacionais, type Resultado } from "@/data/resultados";
 import { campanha } from "@/data/vaquinha";
+import { carregaVaquinha } from "@/data/vaquinhaDoNotion";
 import id from "@/styles/identidade.module.css";
 import fotoEast from "../../../public/east/east2022.jpeg";
 import fotoEquipe from "../../../public/vaquinha/equipe-2026.jpg";
@@ -50,11 +51,12 @@ function dataPorExtenso(iso: string): string {
   return `${dia}/${mes}/${ano}`;
 }
 
-// Os logos de quem apoia podem vir do Notion (src/data/apoiadoresDoSite.ts): a página é refeita,
-// no máximo, a cada dez minutos.
+// Os logos de quem apoia podem vir do Notion (src/data/apoiadoresDoSite.ts): o site relê essa
+// tabela uma vez por dia. O total da vaquinha também vem do Notion e muda em até dez minutos.
 export const revalidate = 600;
 
-export default function Home() {
+export default async function Home() {
+  const { arrecadado, atualizadoEm } = await carregaVaquinha();
   const titulosRegular = titulosNacionais.filter((r) => r.classe === "Regular");
   const titulosAberta = titulosNacionais.filter((r) => r.classe === "Aberta" || r.classe === "Advanced");
   const segundosEast = podiosEast.filter((r) => r.posicao === 2);
@@ -189,8 +191,8 @@ export default function Home() {
             essa viagem acontecer, precisamos de ajuda com passagens, hospedagem e o transporte do avião.
           </p>
           <p className={styles.faixaParcial}>
-            <strong>{emReais.format(campanha.arrecadado)}</strong> de {emReais.format(campanha.meta)} arrecadados
-            {campanha.atualizadoEm && <> até {dataPorExtenso(campanha.atualizadoEm)}</>}.
+            <strong>{emReais.format(arrecadado)}</strong> de {emReais.format(campanha.meta)} arrecadados
+            {atualizadoEm && <> até {dataPorExtenso(atualizadoEm)}</>}.
           </p>
           <div className={id.acoes}>
             <Link href="/vaquinha#doar" className={`${id.botao} ${id.botaoAmarelo}`}>
