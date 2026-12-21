@@ -12,6 +12,8 @@ export type DadosPix = {
   valor?: number;
   /** Identificador da cobrança, até 25 letras ou números. "***" quando não há. */
   txid?: string;
+  /** Mensagem que o app do banco mostra e envia junto com o Pix (campo 26-02, "infoAdicional"). */
+  mensagem?: string;
 };
 
 const ASCII_IMPRIMIVEL = /^[\x20-\x7e]*$/;
@@ -38,14 +40,16 @@ export function crc16(texto: string): string {
   return crc.toString(16).toUpperCase().padStart(4, "0");
 }
 
-export function pixCopiaECola({ chave, nome, cidade, valor, txid = "***" }: DadosPix): string {
+export function pixCopiaECola({ chave, nome, cidade, valor, txid = "***", mensagem }: DadosPix): string {
   if (nome.length > 25) throw new Error("Pix: o nome do recebedor passa de 25 caracteres");
   if (cidade.length > 15) throw new Error("Pix: a cidade passa de 15 caracteres");
   if (txid !== "***" && !/^[A-Za-z0-9]{1,25}$/.test(txid)) {
     throw new Error("Pix: o txid aceita só letras e números, até 25 caracteres");
   }
 
-  const conta = campo("00", "br.gov.bcb.pix") + campo("01", chave);
+  // A conta inteira (arranjo + chave + mensagem) cabe em 99 caracteres; campo() confere.
+  const conta =
+    campo("00", "br.gov.bcb.pix") + campo("01", chave) + (mensagem ? campo("02", mensagem) : "");
 
   const semCrc =
     campo("00", "01") + // versão do formato

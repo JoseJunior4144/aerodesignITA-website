@@ -9,20 +9,23 @@ export const campanha = {
 
   /**
    * Quanto já entrou, em reais, até a data de `atualizadoEm`. Move a barra de progresso.
-   * 9.984 são os 7,8 % da meta divulgados no post do Instagram. Segundo a equipe o valor
-   * real é maior; fica este até a atualização de 21/12/2026.
+   * Parcial de 21/12/2026: inscrição paga pela ITAEx (10.360) + 3 passagens aéreas doadas
+   * (9.600) + Pix do extrato da ITAEx de 16 a 19/12 (3.146,01, 20 Pix). É a soma do mural.
    */
-  arrecadado: 9984,
+  arrecadado: 23106.01,
 
   // A página não conta apoiadores: o Pix cai na conta da ITAEx, e a equipe não recebe a lista de
   // quem doou (decisão do Gilvan em 19/12/2026). Quem quer aparecer manda o comprovante, a equipe
   // confere e inclui o nome no mural, mais abaixo neste arquivo.
 
   /** Data da última parcial, no formato "AAAA-MM-DD". `null` esconde a data. */
-  atualizadoEm: "2026-12-17" as string | null,
+  atualizadoEm: "2026-12-21" as string | null,
 
-  /** Data prevista da próxima parcial, no mesmo formato. `null` esconde o aviso. */
-  proximaAtualizacao: "2026-12-21" as string | null,
+  /**
+   * Data prevista da próxima parcial, no mesmo formato. `null` esconde o aviso.
+   * Desde 21/12/2026 a ITAEx manda o extrato todo dia, então a página mostra só a última data.
+   */
+  proximaAtualizacao: null as string | null,
 
   pix: {
     chave: "aerodesignita@itaex.org.br",
@@ -30,6 +33,9 @@ export const campanha = {
     // O banco de quem paga mostra o titular cadastrado na chave, não este nome.
     nome: "AERODESIGN ITA", // até 25 caracteres
     cidade: "SAO JOSE CAMPOS", // até 15 caracteres
+    // Mensagem que o QR e o copia e cola já levam. A ITAEx separa o Pix da equipe pela palavra
+    // "aerodesign" na mensagem (pedido dela em 21/12/2026). Sem acento.
+    mensagem: "AERODESIGN",
   },
 };
 
@@ -60,9 +66,10 @@ export type Apoio = {
  *   { nome: "Empresa X", grupo: "Instituições", valor: 2000 },
  */
 export const mural: Apoio[] = [
-  // US$ 1.850, o valor da inscrição, confirmado pelo Gilvan em 19/12/2026. Quando chegar o
-  // comprovante com a cotação do dia, dá para trocar pelo valor em reais.
-  { nome: "ITAEx", grupo: "Instituições", detalhe: "Inscrição da equipe no mundial", valor: 1850, moeda: "USD" },
+  // R$ 10.360, o que a ITAEx pagou pela inscrição de US$ 1.850 (planilha da ITAEx, 21/12/2026).
+  { nome: "ITAEx", grupo: "Instituições", detalhe: "Inscrição da equipe no mundial", valor: 10360 },
+  // Doação direta, fora do Pix da ITAEx (21/12/2026). O nome do doador só entra com o ok dele.
+  { nome: "Passagens aéreas", grupo: "Doadores", detalhe: "3 passagens para a viagem", valor: 9600 },
 ];
 
 /**
@@ -70,7 +77,12 @@ export const mural: Apoio[] = [
  * opcionais. Com `null`, a linha não aparece.
  * Exemplo: { quantos: 12, valor: 3450 }
  */
-export const anonimos: { quantos?: number; valor?: number } | null = null;
+export const anonimos: { quantos?: number; valor?: number } | null = {
+  // Extrato da ITAEx de 16 a 19/12/2026: 20 Pix de 19 pessoas. Os nomes do extrato não vão para
+  // o site; quem quiser aparecer pelo nome manda o comprovante.
+  quantos: 19,
+  valor: 3146.01,
+};
 
 /**
  * Ranking das turmas: a turma do ITA que mais doar batiza o avião (ideia do grupo dos ex-alunos,

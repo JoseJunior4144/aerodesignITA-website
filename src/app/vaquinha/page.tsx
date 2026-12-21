@@ -206,6 +206,10 @@ export default async function Vaquinha() {
           <p className={styles.secaoTexto}>
             Toda contribuição, de qualquer valor, nos deixa mais perto do mundial.
           </p>
+          <p className={styles.secaoTexto}>
+            Na mensagem do Pix, escreva <strong>AERODESIGN</strong>. É por ela que a ITAEx separa a doação para a
+            equipe. O QR Code e o código copia e cola já levam a mensagem.
+          </p>
 
           <div className={styles.pixGrade}>
             <div className={styles.pixColuna}>
@@ -231,7 +235,9 @@ export default async function Vaquinha() {
                   rotuloCopiado="Chave copiada"
                   className={`${styles.botao} ${styles.botaoAzul} ${styles.botaoLargo}`}
                 />
-                <p className={styles.cartaoDica}>No app do banco, abra o Pix, escolha pagar com chave e cole.</p>
+                <p className={styles.cartaoDica}>
+                  No app do banco, abra o Pix, escolha pagar com chave, cole e escreva AERODESIGN na mensagem.
+                </p>
               </div>
             </div>
 
