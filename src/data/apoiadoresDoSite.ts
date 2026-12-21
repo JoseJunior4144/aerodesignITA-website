@@ -1,16 +1,17 @@
 import { GRUPOS, apoiadores as daCasa, type Apoiador, type Site } from "./apoiadores";
 
-// De onde o site tira a lista de patrocinadores e apoiadores (piloto de 19/12/2026).
+// De onde o site tira a lista de patrocinadores e apoiadores (piloto de 19/12/2026, ligado à mesma
+// chave da vaquinha em 21/12/2026).
 //
-// Sem configuração, vale a lista de src/data/apoiadores.ts, como sempre foi. Com as variáveis
-// NOTION_TOKEN e NOTION_PATROCINADORES no ambiente (Vercel), a lista vem da tabela
-// "Patrocinadores no site", no Notion da equipe: uma linha por apoiador, com Nome, Texto, Site,
-// Segundo site, Grupo, Principal, Ordem e a caixa Publicado. Quem edita a linha no Notion vê a
-// mudança no site em até dez minutos, sem mexer em código.
+// Com a chave NOTION_TOKEN_DOACOES no ambiente (Vercel), a lista vem da tabela "Patrocinadores no
+// site", no Notion da equipe (Administrativo › Captação): uma linha por apoiador, com Nome, Texto,
+// Site, Segundo site, Grupo, Principal, Ordem e a caixa Publicado. Quem edita a linha no Notion vê a
+// mudança no site em até dez minutos, sem mexer em código. Sem a chave, vale a lista de
+// src/data/apoiadores.ts.
 //
-// - NOTION_TOKEN: a chave da integração do Notion que tem acesso só a essa tabela. É segredo:
-//   fica na Vercel, nunca no repositório.
-// - NOTION_PATROCINADORES: o id da tabela. Serve o id da fonte de dados ou o do banco.
+// - NOTION_TOKEN_DOACOES: a chave da conexão "Site leitura vaquinha", que só lê e só enxerga esta
+//   tabela e a "Doações da vaquinha" (src/data/vaquinhaDoNotion.ts). É segredo: fica na Vercel,
+//   nunca no repositório.
 // - O logo não vem do Notion (o link de arquivo de lá expira em uma hora): continua em
 //   public/patrocinio, ligado à linha pela coluna "Código". Linha nova, sem logo no repositório,
 //   aparece na página de patrocínio só com o nome, o texto e o link.
@@ -22,6 +23,9 @@ const INTERVALO = 600;
 
 /** O endereço da API. NOTION_API só existe para testar contra um Notion de mentira, em localhost. */
 const NOTION = process.env.NOTION_API ?? "https://api.notion.com";
+
+/** A fonte de dados da tabela "Patrocinadores no site". O id não muda quando ela troca de lugar. */
+const TABELA = "43bad407-cf07-8158-bc0f-000be0d1c873";
 
 type Pedaco = { plain_text?: string };
 
@@ -86,12 +90,12 @@ function daLinha(linha: Linha): Apoiador | undefined {
   };
 }
 
-async function consulta(caminho: string, versao: string, token: string): Promise<Linha[]> {
-  const resposta = await fetch(`${NOTION}${caminho}`, {
+async function consulta(token: string): Promise<Linha[]> {
+  const resposta = await fetch(`${NOTION}/v1/data_sources/${TABELA}/query`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,
-      "Notion-Version": versao,
+      "Notion-Version": "2025-09-03",
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
@@ -109,19 +113,11 @@ async function consulta(caminho: string, versao: string, token: string): Promise
 
 /** A lista de apoiadores que o site mostra: a do Notion, se estiver configurado e responder; senão, a da casa. */
 export async function carregaApoiadores(): Promise<Apoiador[]> {
-  const token = process.env.NOTION_TOKEN;
-  const tabela = process.env.NOTION_PATROCINADORES;
-  if (!token || !tabela) return daCasa;
+  const token = process.env.NOTION_TOKEN_DOACOES;
+  if (!token) return daCasa;
 
   try {
-    let linhas: Linha[];
-    try {
-      // A API atual do Notion consulta a fonte de dados da tabela.
-      linhas = await consulta(`/v1/data_sources/${tabela}/query`, "2025-09-03", token);
-    } catch {
-      // Se o id for o do banco, e não o da fonte de dados, vale o endereço antigo.
-      linhas = await consulta(`/v1/databases/${tabela}/query`, "2022-06-28", token);
-    }
+    const linhas = await consulta(token);
     const lista = linhas.map(daLinha).filter((apoiador): apoiador is Apoiador => apoiador !== undefined);
     if (lista.length > 0) return lista;
     console.error("Patrocinadores: o Notion não trouxe nenhuma linha publicada; vale a lista do repositório.");
