@@ -102,5 +102,9 @@ export const ranking = {
   // também aparece.
   turmas: [
     { turma: "T90", valor: 9600, doadores: 1 }, // 3 passagens aéreas
+    // Pix de 16 a 19/12 com o nome do pagador igual, letra por letra, ao da lista do WikITA.
+    { turma: "T00", valor: 2000, doadores: 1 },
+    { turma: "T24", valor: 50, doadores: 1 },
+    { turma: "T27", valor: 2, doadores: 1 }, // 2 Pix de R$ 1
   ] as { turma: string; valor: number; doadores?: number }[],
 };
